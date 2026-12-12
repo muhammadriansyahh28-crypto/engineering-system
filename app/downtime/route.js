@@ -8,7 +8,7 @@ import { sesiAdmin, updateTercatat, kopLaporanCetak, namaPabrik } from '@/lib/fu
 import { catatLog } from '@/lib/log';
 import { sekarangWita } from '@/lib/format';
 import { hitungDurasiMenit } from '@/lib/fungsi';
-import { produksiTersambung, downtimeProduksi } from '@/lib/clients/production';
+import { produksiTersambung, downtimeProduksi, barisLaporan } from '@/lib/clients/production';
 
 export const dynamic = 'force-dynamic';
 const nl2br = (s) => h(s).replace(/\r?\n/g, '<br>\n');
@@ -131,27 +131,25 @@ ${blok('DOWNTIME TIDAK MENGGANGGU PRODUKSI', tidak, true, menitTidak, 300, 'Tida
     const sampai = `${thn}-${filterBulan}-${String(new Date(Date.UTC(thn, parseInt(filterBulan, 10), 0)).getUTCDate()).padStart(2, '0')}`;
     const jamWita = (iso) => (iso ? new Date(iso).toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false }).replace('.', ':') : '-');
     const tglWita = (iso) => dmy(new Date(Date.parse(iso) + 8 * 3600000).toISOString());
-    const HASIL = { perbaikan: 'Perbaikan', inspeksi: 'Hanya dicek', bukan_mesin: 'Bukan masalah mesin' };
-    const FPP = { menunggu: 'Menunggu persetujuan', disetujui_kabid: 'Disetujui Kabid', diterima_engineering: 'Diterima Engineering' };
     const angka = (n) => String(Math.round(Number(n || 0) * 10) / 10).replace('.', ',');
-    const judulP = `LAPORAN MESIN BERHENTI DARI PRODUKSI (LINE 1) BULAN ${namaBulanUpper} ${h(filterTahun)}`;
+    const strip = (v) => (v ? nl2br(v) : '-');
+    const judulP = `LAPORAN KERUSAKAN PRODUKSI ${filterLine === '' ? 'LINE 1' : filterLine.toUpperCase()} BULAN ${namaBulanUpper} ${h(filterTahun)}`;
     try {
       const { events } = await downtimeProduksi(dari, sampai);
       const totalP = events.reduce((n, e) => n + Number(e.downtimeMin || 0), 0);
       panelProduksi = `
   <div class="downtime-sheet no-print">
     <div class="sheet-title">${judulP}</div>
-    <p style="margin: 0 0 8px; font-size: 12.5px; color: #64748b;">Dicatat operator lewat aplikasi Laporan Downtime Produksi. Downtime dihitung sejak mulai ditangani sampai mesin jalan lagi, jam istirahat produksi sudah dikurangi. Hanya pembanding: tidak dijumlah dengan tabel di atas.</p>
+    <p style="margin: 0 0 8px; font-size: 12.5px; color: #64748b;">Dicatat operator lewat aplikasi Laporan Downtime Produksi. Kolom Action = tindak lanjut (Pemeriksaan, Perbaikan, Penggantian, Penyetelan, Pembersihan, Pelumasan, Lainnya). Hanya pembanding: tidak dijumlah dengan tabel di atas.</p>
     <table class="dt-table">
-      <thead><tr><th style="width: 90px;">Tanggal</th><th style="width: 140px;">Mesin</th><th style="width: 70px;">Berhenti</th><th style="width: 80px;">Ditangani</th><th style="width: 70px;">Jalan lagi</th><th style="width: 80px;">Downtime (menit)</th><th style="width: 90px;">Tunggu teknisi (menit)</th><th>Hasil cek</th><th>Form perbaikan</th></tr></thead>
-      <tbody>${events.length ? events.map((e, i) => `<tr class="${i % 2 ? 'alt-blue' : 'alt-white'}">
-        <td style="text-align: center;">${tglWita(e.stoppedAt)}</td><td style="text-align: center; font-weight: 600;">${h(e.machine)}</td>
-        <td style="text-align: center;">${jamWita(e.stoppedAt)}</td><td style="text-align: center;">${jamWita(e.handlingAt)}</td>
-        <td style="text-align: center;">${e.openNow ? '<strong style="color: #dc2626;">Masih berhenti</strong>' : jamWita(e.resumedAt)}</td>
-        <td style="text-align: center; font-weight: 700;">${angka(e.downtimeMin)}</td><td style="text-align: center;">${angka(e.waitMin)}</td>
-        <td>${h(HASIL[e.outcome] || 'Belum ditangani')}${e.counted ? '' : ' (tidak dihitung)'}</td><td>${h(FPP[e.fppStatus] || '-')}</td></tr>`).join('')
-    : `<tr><td colspan="9" style="text-align: center; padding: 18px; color: #64748b;">Tidak ada laporan mesin berhenti dari Produksi pada bulan ${BULAN_NAMA[filterBulan]} ${h(filterTahun)}.</td></tr>`}</tbody>
-      <tfoot><tr><td colspan="5" style="text-transform: uppercase;">Total downtime laporan Produksi (${events.length} kejadian)</td><td style="text-align: center; font-size: 13.5px;">${angka(totalP)}</td><td colspan="3"></td></tr></tfoot>
+      <thead><tr><th style="width: 40px;">No.</th><th style="width: 90px;">Tanggal</th><th style="width: 130px;">Location (Mesin)</th><th>Trouble</th><th>Action</th><th>Spare Part</th><th style="width: 58px;">Start</th><th style="width: 58px;">Finish</th><th style="width: 130px;">Status</th><th style="width: 110px;">Nama Teknisi</th><th>Remarks</th></tr></thead>
+      <tbody>${events.length ? events.map((e, i) => { const r = barisLaporan(e); return `<tr class="${i % 2 ? 'alt-blue' : 'alt-white'}">
+        <td style="text-align: center;">${i + 1}</td><td style="text-align: center;">${tglWita(e.stoppedAt)}</td><td style="text-align: center; font-weight: 600;">${h(e.machine)}</td>
+        <td>${strip(r.trouble)}</td><td>${strip(r.action)}</td><td>${strip(r.sparePart)}</td>
+        <td style="text-align: center;">${jamWita(e.handlingAt ?? e.stoppedAt)}</td><td style="text-align: center;">${e.openNow ? '<strong style="color: #dc2626;">Masih berhenti</strong>' : jamWita(e.resumedAt)}</td>
+        <td style="text-align: center;">${strip(r.status)}</td><td style="text-align: center;">${strip(r.teknisi)}</td><td>${strip(r.remarks)}</td></tr>`; }).join('')
+    : `<tr><td colspan="11" style="text-align: center; padding: 18px; color: #64748b;">Tidak ada laporan kerusakan dari Produksi pada bulan ${BULAN_NAMA[filterBulan]} ${h(filterTahun)}.</td></tr>`}</tbody>
+      <tfoot><tr><td colspan="6" style="text-transform: uppercase;">Total downtime laporan Produksi (${events.length} kejadian)</td><td colspan="2" style="text-align: center; font-size: 13.5px;">${angka(totalP)} menit</td><td colspan="3"></td></tr></tfoot>
     </table>
   </div>`;
     } catch (err) {

@@ -63,6 +63,8 @@ Menu yang belum dipindah tetap tampil di sidebar dan membuka halaman "sedang dip
 |---|---|
 | `DATABASE_URL` | connection string Neon dari Langkah 1 |
 | `SESSION_SECRET` | teks acak minimal 32 karakter, misalnya hasil dari https://generate-secret.vercel.app/32 |
+| `PRODUCTION_API_URL` | (opsional) `https://sistemproduksi-axel.vercel.app`, sambungan ke sistem Produksi |
+| `PRODUCTION_API_KEY` | (opsional) kunci API dari admin Produksi. Tanpa dua isian ini, tabel pembanding Produksi di Laporan Downtime tidak tampil |
 
 4. Klik **Deploy**. Setelah selesai, situs bisa dibuka di `https://nama-proyek.vercel.app`.
 
@@ -166,3 +168,13 @@ Jika data di XAMPP bertambah sebelum pindah total:
 - **Upload Foto Laporan via AI** di versi PHP memakai model `gemini-1.5-flash` yang sudah dihentikan Google. Versi ini memakai `gemini-2.5-flash` (bisa diganti lewat variabel `GEMINI_MODEL` di `.env.local` / Vercel).
 - **Cadangan Data** sekarang menghasilkan berkas `.sql` untuk PostgreSQL/Neon. Cara memulihkan: Neon → SQL Editor → (bila database kosong jalankan `database/schema.sql` dulu) → jalankan isi berkas cadangan.
 - **Alamat HP**: saat sudah di Vercel, alamat untuk HP teknisi sama dengan alamat website. Saat dijalankan di komputer sendiri, halaman ini menampilkan alamat IP WiFi/LAN komputer (port 3000).
+
+## Sambungan ke sistem lain (API antar sistem)
+
+Setiap sistem memiliki datanya sendiri. Sistem lain tidak pernah membaca database ini langsung, dan sistem ini tidak membaca database sistem lain: pertukaran data hanya lewat API `/api/v1/*` berkunci (`x-api-key`).
+
+- **Membaca dari Produksi**: `lib/clients/production.js` (batas tunggu 5 detik, kunci dari `PRODUCTION_API_KEY`). Hanya dipanggil dari kode server, tidak pernah dari browser.
+  Dipakai di **Laporan Downtime** (`app/downtime/route.js`): tabel pembanding "Laporan mesin berhenti dari Produksi (Line 1)" di bawah tabel Engineering. Tabel ini tidak dijumlah dengan data Engineering dan tidak ikut Excel / cetak.
+  Daftar endpoint dan field: `docs/API.md` di repo Produksi.
+- **Membuka data Engineering untuk sistem lain** (nanti): buat `app/api/v1/<resource>/route.js`, periksa `x-api-key` terhadap `INTERNAL_API_KEYS` (pasangan `nama:kunci` dipisah koma, bandingkan dengan `crypto.timingSafeEqual`), jawab `{ ok, data, error }`, dan tulis di `docs/API.md`. `middleware.js` sudah melewatkan `/api/v1/*` dari pemeriksaan login.
+- Kunci dibuat dengan `openssl rand -hex 32`, satu kunci per sistem pemanggil, disimpan hanya di Vercel Environment Variables (Production + Preview) dan `.env.local`.

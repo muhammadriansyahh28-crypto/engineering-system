@@ -12,7 +12,9 @@ const HALAMAN_TEKNISI = ['/teknisi-beranda', '/teknisi-hari-ini', '/teknisi-baru
 
 export async function middleware(req) {
   const { pathname } = req.nextUrl;
-  const sesi = await bacaToken(req.cookies.get(NAMA_COOKIE)?.value);
+  // API antar sistem (/api/v1/*) tidak memakai cookie login: route handler-nya memeriksa header x-api-key sendiri.
+  if (pathname === '/api/v1' || pathname.startsWith('/api/v1/')) return NextResponse.next();
+  const sesi =await bacaToken(req.cookies.get(NAMA_COOKIE)?.value);
   const keLogin = (param = '') => {
     const url = new URL('/login' + param, req.url);
     const r = NextResponse.redirect(url);

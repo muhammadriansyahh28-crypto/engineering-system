@@ -1,0 +1,90 @@
+/* RUANG KERJA (app.php v21): gaya utama sidebar AXEL ada di axel.css */
+html, body { height: 100%; overflow: hidden; }
+        body { display: block; margin: 0; background: #0b0f19; }
+        /* ---------- Kolom ikon modul ---------- */
+        .rel { position: fixed; left: 0; top: 0; bottom: 0; width: 78px; background: #070b14; border-right: 1px solid rgba(255,200,0,.12); display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 3px; z-index: 30; }
+        .rel .lg { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #FFC800, #B38600); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 10px; box-shadow: 0 6px 16px rgba(179,134,0,.35); }
+        .rl { width: 64px; padding: 8px 0; border-radius: 11px; text-align: center; color: #64748b; font-size: 17px; position: relative; cursor: pointer; background: none; border: 0; font-family: inherit; }
+        .rl small { display: block; font-size: 9.5px; font-weight: 600; margin-top: 3px; }
+        .rl em { position: absolute; top: 3px; right: 9px; background: #ef4444; color: #fff; font: 700 9px Inter, Arial; border-radius: 8px; padding: 1px 5px; font-style: normal; }
+        .rl:hover { color: #cbd5e1; background: rgba(148,163,184,.08); }
+        .rl.dipilih { background: rgba(255,200,0,.14); color: #FFC800; }
+        .rl.aktif::before { content: ""; position: absolute; left: -7px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: #f7d030; }
+        .rl.bawah { margin-top: auto; }
+        .rl.lipat { margin-bottom: 10px; font-size: 13px; }
+        /* ---------- Panel submenu ---------- */
+        .panel-sub { position: fixed; left: 78px; top: 0; bottom: 0; width: 240px; background: #0b1120; border-right: 1px solid rgba(255,200,0,.12); padding: 16px 14px; z-index: 25; overflow-y: auto; transition: transform .2s ease; }
+        body.panel-terlipat .panel-sub { transform: translateX(-100%); }
+        .panel-sub h2 { font-size: 15px; color: #fff; margin: 4px 2px 2px; display: flex; gap: 8px; align-items: center; }
+        .panel-sub h2 i { color: #FFC800; }
+        .panel-sub .ket { font-size: 11.5px; color: #64748b; margin: 0 2px 14px; }
+        .menu-sub { display: flex; gap: 10px; align-items: center; padding: 9px 11px; border-radius: 9px; color: #cbd5e1; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; cursor: pointer; text-decoration: none; }
+        .menu-sub i { color: #64748b; width: 16px; text-align: center; }
+        .menu-sub:hover { background: rgba(255,200,0,.08); }
+        .menu-sub.aktif { background: rgba(255,200,0,.14); color: #FFC800; }
+        .menu-sub.aktif i { color: #FFC800; }
+        .menu-sub .terbuka { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #FFC800; }
+        .ktg { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #64748b; margin: 18px 2px 8px; }
+        .tips { display: flex; gap: 9px; padding: 9px 10px; border-radius: 9px; background: rgba(148,163,184,.06); font-size: 11.5px; color: #94a3b8; line-height: 1.45; margin-bottom: 6px; }
+        .tips i { color: #f7d030; margin-top: 2px; }
+        .tips b { color: #e2e8f0; }
+        /* ---------- Area kanan: baris tab + header ---------- */
+        .area { position: fixed; left: 318px; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; transition: left .2s ease; }
+        body.panel-terlipat .area { left: 78px; }
+        .atas-tab { height: 52px; display: flex; align-items: flex-end; gap: 10px; background: #070b14; border-bottom: 1px solid rgba(255,200,0,.2); padding: 0 12px 0 10px; flex-shrink: 0; }
+        .baris-tab { flex: 1; display: flex; align-items: flex-end; gap: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; min-width: 0; }
+        .tab { display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 12px; border-radius: 10px 10px 0 0; background: rgba(148,163,184,.06); color: #94a3b8; font-size: 12px; font-weight: 600; border: 1px solid transparent; border-bottom: 0; max-width: 230px; min-width: 120px; white-space: nowrap; cursor: pointer; flex-shrink: 0; user-select: none; }
+        .tab .ik-tab { color: #64748b; }
+        .tab .nm { overflow: hidden; text-overflow: ellipsis; flex: 1; }
+        .tab .titik { width: 7px; height: 7px; border-radius: 50%; background: #f7d030; flex-shrink: 0; box-shadow: 0 0 6px rgba(247,208,48,.7); }
+        .tab .tutup { width: 20px; height: 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; color: #64748b; border: 0; background: none; cursor: pointer; }
+        .tab .tutup:hover { background: rgba(239,68,68,.18); color: #f87171; }
+        .tab:hover { color: #e2e8f0; }
+        .tab.on { background: #0b0f19; color: #fff; border-color: rgba(255,200,0,.3); box-shadow: inset 0 2px 0 #f7d030; }
+        .tab.on .ik-tab { color: #FFC800; }
+        .tab.memuat .ik-tab { animation: putarIkon 1s linear infinite; }
+        @keyframes putarIkon { to { transform: rotate(360deg); } }
+        .tab-baru { margin-bottom: 8px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,200,0,.25); background: rgba(255,200,0,.08); color: #FFD940; cursor: pointer; flex-shrink: 0; }
+        .atas-tab .header-user { padding-bottom: 8px; flex-shrink: 0; }
+        /* Logo & nama akun dipindah ke bawah panel, baris atas khusus untuk tab */
+        .atas-tab .header-user .header-logo-merek, .atas-tab .header-user .header-user-nama { display: none !important; }
+        .atas-tab .tombol-tema .teks-panjang { display: none; }
+        .panel-sub { display: flex; flex-direction: column;
+            background: linear-gradient(180deg, #0b1120 0%, #0b1120 36%, rgba(11,17,32,.55) 62%, rgba(11,17,32,.82) 100%), url(assets/img/latar-sidebar.jpg) 70% bottom / auto 62% no-repeat, #0b1120;
+            box-shadow: inset 0 -5px 0 0 transparent; }
+        .panel-sub::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, #f7d030, #FFC800); pointer-events: none; }
+        .panel-sub .tips { background: rgba(11,17,32,.62); backdrop-filter: blur(6px); border: 1px solid rgba(255,200,0,.08); }
+        .kaki-panel { position: relative; z-index: 2; }
+        html.tema-terang .panel-sub { background: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, rgba(255,255,255,.82) 65%, rgba(255,255,255,.9) 100%), url(assets/img/latar-sidebar.jpg) 70% bottom / auto 62% no-repeat, #ffffff; }
+        html.tema-terang .panel-sub .tips { background: rgba(244,248,252,.85); border-color: #E8EAF0; }
+        #panelSub { flex: 1; }
+        .kaki-panel { border-top: 1px solid rgba(255,200,0,.12); padding-top: 14px; margin-top: 14px; }
+        .kaki-panel img { width: 170px; display: block; margin-bottom: 8px; }
+        .kaki-panel .logo-panel-terang { display: none; }
+        .kaki-panel .akun { font-size: 12px; color: #94a3b8; }
+        .kaki-panel .akun i { color: #FFC800; }
+        html.tema-terang .kaki-panel { border-color: #E8EAF0; }
+        html.tema-terang .kaki-panel .logo-panel-gelap { display: none; }
+        html.tema-terang .kaki-panel .logo-panel-terang { display: block; }
+        /* ---------- Bingkai halaman ---------- */
+        .bingkai { position: relative; flex: 1; background: #0b0f19; }
+        .bingkai iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: #0b0f19; }
+        .bingkai iframe.on { display: block; }
+        .kosong { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #64748b; gap: 10px; }
+        .kosong i { font-size: 38px; color: #FFC800; }
+        /* ---------- Tema terang ---------- */
+        html.tema-terang body, html.tema-terang .bingkai, html.tema-terang .bingkai iframe { background: #F8F9FB !important; }
+        html.tema-terang .rel { background: #ffffff; border-color: #E8EAF0; }
+        html.tema-terang .rl:hover { background: #FFFBEA; color: #8A6800; }
+        html.tema-terang .rl.dipilih { background: #FFF5CC; color: #B38600; }
+        html.tema-terang .panel-sub { background: #ffffff; border-color: #E8EAF0; }
+        html.tema-terang .panel-sub h2 { color: #172033; }
+        html.tema-terang .menu-sub { color: #334155; }
+        html.tema-terang .menu-sub:hover { background: #FFFBEA; }
+        html.tema-terang .menu-sub.aktif { background: #FFF5CC; color: #8A6800; }
+        html.tema-terang .tips { background: #F8F9FB; color: #475569; }
+        html.tema-terang .tips b { color: #0f172a; }
+        html.tema-terang .atas-tab { background: #eef3f8; border-color: #E8EAF0; }
+        html.tema-terang .tab { background: rgba(148,163,184,.12); color: #475569; }
+        html.tema-terang .tab.on { background: #F8F9FB; color: #0f172a; border-color: #FFE88A; }
+        html.tema-terang .tab-baru { background: #ffffff; border-color: #FFE88A; color: #B38600; }

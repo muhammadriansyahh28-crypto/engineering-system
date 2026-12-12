@@ -1,0 +1,40 @@
+/* KPI Maintenance (dari kpi-kerusakan.php) */
+        @media (max-width: 900px) { .pareto-grid { grid-template-columns: 1fr !important; } }
+        .kpi-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+        .kpi-filter label { display: block; font-size: 11px; font-weight: 650; color: var(--sky); margin-bottom: 4px; }
+        .kpi-kartu { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .kk { background: rgba(16,23,38,0.82); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px 18px; }
+        .kk .lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; }
+        .kk .val { font-size: 25px; font-weight: 700; color: #fff; margin: 6px 0 2px; }
+        .kk .sub { font-size: 11px; color: #FFD940; }
+        .kpi-grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 18px; }
+        @media (max-width: 1100px) { .kpi-grid2 { grid-template-columns: 1fr; } }
+        .kpi-panel { background: rgba(16,23,38,0.78); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px 20px; }
+        .kpi-panel h3 { margin: 0 0 12px; font-size: 14.5px; color: #fff; display: flex; align-items: center; gap: 8px; }
+        .kpi-chart { position: relative; height: 290px; }
+        .tabel-kpi { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        .tabel-kpi th { text-align: left; padding: 9px 10px; color: var(--sky); background: rgba(11,15,25,0.7); border-bottom: 1px solid var(--card-border); }
+        .tabel-kpi td { padding: 9px 10px; border-bottom: 1px solid rgba(148,163,184,0.12); color: #e2e8f0; }
+        .tabel-kpi td.num { text-align: right; white-space: nowrap; }
+        .definisi { font-size: 11.5px; color: #94a3b8; line-height: 1.6; }
+        .definisi b { color: #cbd5e1; }
+        .judul-cetak { display: none; }
+
+        /* ===== MODE PRESENTASI / CETAK PDF (A4 LANDSCAPE) ===== */
+        @media print {
+            @page { size: A4 landscape; margin: 8mm; }
+            body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .sidebar, aside.sidebar, header, .no-print { display: none !important; }
+            .main-content { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+            .content-body { padding: 0 !important; }
+            .judul-cetak { display: block; border-bottom: 2px solid #0f172a; margin-bottom: 10px; padding-bottom: 6px; color: #0f172a; }
+            .judul-cetak h1 { font-size: 18pt; margin: 0; }
+            .judul-cetak div { font-size: 10pt; color: #334155; }
+            .kk, .kpi-panel { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+            .kk .val, .kpi-panel h3, .tabel-kpi td { color: #0f172a !important; }
+            .kk .lbl, .definisi, .definisi b { color: #475569 !important; }
+            .kk .sub { color: #8A6800 !important; }
+            .tabel-kpi th { background: #e2e8f0 !important; color: #0f172a !important; }
+            .kpi-grid2 { grid-template-columns: 1.4fr 1fr !important; }
+            .halaman-baru { break-before: page; }
+        }

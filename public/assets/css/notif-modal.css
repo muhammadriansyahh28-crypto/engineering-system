@@ -1,0 +1,126 @@
+/* Modal konfirmasi & notifikasi (dari notif-modal.php) */
+.mantis-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 10, 20, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        padding: 16px;
+        animation: mantisFadeIn 0.18s ease-out;
+    }
+    .mantis-overlay.active {
+        display: flex;
+    }
+    .mantis-modal-box {
+        width: 100%;
+        max-width: 410px;
+        background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+        border: 1px solid rgba(255,200,0, 0.28);
+        border-radius: 16px;
+        padding: 26px 24px 22px 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+        text-align: center;
+        color: #f8fafc;
+        font-family: 'Inter', sans-serif;
+        transform: scale(0.94);
+        animation: mantisPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .mantis-modal-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 14px auto;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    .mantis-icon-danger {
+        background: rgba(239, 68, 68, 0.14);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        box-shadow: 0 0 24px rgba(239, 68, 68, 0.22);
+    }
+    .mantis-icon-success {
+        background: rgba(16, 185, 129, 0.14);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        box-shadow: 0 0 24px rgba(16, 185, 129, 0.22);
+    }
+    .mantis-icon-info {
+        background: rgba(255,200,0, 0.14);
+        color: #FFC800;
+        border: 1px solid rgba(255,200,0, 0.35);
+        box-shadow: 0 0 24px rgba(255,200,0, 0.22);
+    }
+    .mantis-modal-title {
+        font-size: 16.5px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 7px 0;
+        letter-spacing: 0.2px;
+    }
+    .mantis-modal-text {
+        font-size: 13px;
+        color: #94a3b8;
+        line-height: 1.55;
+        margin: 0 0 22px 0;
+    }
+    .mantis-modal-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+    .mantis-btn {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+    }
+    .mantis-btn-cancel {
+        background: rgba(51, 65, 85, 0.65);
+        color: #cbd5e1;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .mantis-btn-cancel:hover {
+        background: rgba(71, 85, 105, 0.85);
+        color: #fff;
+    }
+    .mantis-btn-confirm-danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+    }
+    .mantis-btn-confirm-danger:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+    }
+    .mantis-btn-confirm-primary {
+        background: linear-gradient(135deg, #FFC800 0%, #B38600 100%);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(255,200,0, 0.35);
+    }
+    .mantis-btn-confirm-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+    }
+    @keyframes mantisFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes mantisPopIn {
+        from { opacity: 0; transform: scale(0.92) translateY(6px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }

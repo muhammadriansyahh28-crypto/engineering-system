@@ -1,0 +1,196 @@
+/* Laporan Downtime (dari downtime.php) */
+        .filter-bar {
+            background: rgba(16, 23, 38, 0.85);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .filter-controls {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .filter-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--sky);
+        }
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-excel {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 9px 15px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+        .btn-pdf {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 9px 15px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+        .btn-excel:hover, .btn-pdf:hover {
+            filter: brightness(1.08);
+        }
+        .downtime-sheet {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            overflow-x: auto;
+        }
+        .sheet-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .dt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            min-width: 1020px;
+        }
+        .dt-table th {
+            background: #172033;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+            padding: 9px 8px;
+            border: 1px solid #172033;
+            border-bottom: 3px solid #f7d030;
+            white-space: nowrap;
+        }
+        .dt-table td {
+            border: 1px solid #5b6b82;
+            padding: 8px 9px;
+            vertical-align: middle;
+            color: #000000;
+        }
+        .dt-table tbody tr.alt-blue {
+            background: #f1f4f9;
+        }
+        .dt-table tbody tr.alt-white {
+            background: #ffffff;
+        }
+        .dt-table tfoot td {
+            background: #fdf6d8;
+            border-top: 2px solid #172033;
+            font-weight: 800;
+            color: #000000;
+            border: 1px solid #000000;
+            padding: 9px 10px;
+        }
+        .btn-edit-cell {
+            background: rgba(255,200,0, 0.12);
+            color: #5C4500;
+            border: 1px solid rgba(255,200,0, 0.35);
+            border-radius: 6px;
+            padding: 3px 7px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-edit-cell:hover {
+            background: #8A6800;
+            color: #fff;
+        }
+
+        /* Modal Edit Penyebab & Pencegahan */
+        .modal-analisa-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 20, 0.78);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .modal-analisa-overlay.active { display: flex; }
+        .modal-analisa-box {
+            width: 100%;
+            max-width: 480px;
+            background: #131c31;
+            border: 1px solid rgba(255,200,0, 0.35);
+            border-radius: 14px;
+            padding: 22px;
+            color: #fff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Mode Cetak / Download PDF */
+        .kop-laporan-cetak { display: block; background: #ffffff; border-radius: 14px; padding: 14px 18px 12px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+        .kop-laporan-cetak .kb-bar { border-radius: 4px; }
+        @media print {
+            .kop-laporan-cetak { display: block !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 6px !important; }
+            .kop-laporan-cetak .kb-bar { border-radius: 0 !important; }
+            @page { size: A4 landscape; margin: 7mm; }
+            body { background: #fff !important; color: #000 !important; }
+            .sidebar, header, .filter-bar, .no-print, .modal-analisa-overlay { display: none !important; }
+            .main-content { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+            .content-body { padding: 0 !important; }
+            .downtime-sheet {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin-bottom: 8px !important;
+                page-break-inside: avoid;
+            }
+            .dt-table { font-size: 9.5px !important; min-width: 100% !important; border: 1.5px solid #000 !important; }
+            .dt-table th, .dt-table td { border: 1px solid #000 !important; padding: 3px 5px !important; line-height: 1.25 !important; }
+            .dt-table th { white-space: normal !important; }
+            .dt-table tfoot td { border: 1px solid #000 !important; padding: 3px 6px !important; }
+            .downtime-sheet h2, .downtime-sheet h3 { margin: 4px 0 4px !important; font-size: 12pt !important; }
+            .dt-table th {
+                background: #8A6800 !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .dt-table tbody tr.alt-blue {
+                background: #d9e1f2 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }

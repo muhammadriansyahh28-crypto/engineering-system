@@ -1,0 +1,224 @@
+/* =====================================================================
+   AXEL DESIGN SYSTEM  —  PT. Majuperkasa Indonesia
+   Satu file untuk seluruh halaman (dimuat paling akhir).
+   Palet: kuning AXEL + putih. Hijau / merah hanya untuk status.
+   ===================================================================== */
+@media screen {
+:root{
+  --ax-yellow:#FFC800; --ax-yellow2:#FFD940; --ax-soft:#FFF5CC; --ax-bg:#FFFFFF; --ax-surface:#F8F9FB;
+  --ax-text:#172033; --ax-muted:#687386; --ax-border:#E8EAF0; --ax-gold:#B38600;
+  --ax-radius:16px; --ax-shadow:0 6px 24px rgba(23,32,51,.07); --ax-shadow-sm:0 2px 10px rgba(23,32,51,.06);
+  --sky:#FFC800; --sky-light:#FFD940;
+}
+html.tema-terang{
+  --bg-dark:#F8F9FB; --sidebar-bg:#FFFFFF; --card-bg:#FFFFFF; --card-border:#E8EAF0;
+  --text-main:#172033; --text-muted:#687386; --sky:#B38600; --sky-light:#8A6800;
+}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Tombol (Button Component) ---------- */
+.btn-action,.btn-primary,button.btn-simpan,.btn-pill,.btn-kuning{
+  background:linear-gradient(135deg,#FFC800,#FFD940)!important;color:#172033!important;border:0!important;border-radius:12px!important;
+  font-weight:700!important;box-shadow:0 4px 14px rgba(255,200,0,.35)!important;transition:transform .15s,box-shadow .15s}
+.btn-action:hover,.btn-primary:hover,.btn-pill:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,200,0,.45)!important}
+.btn-action i,.btn-pill i{color:#172033!important}
+.btn-action.hapus,.btn-hapus,.btn-danger{background:#FEE2E2!important;color:#B91C1C!important;box-shadow:none!important}
+.btn-logout{border-radius:12px!important}
+
+/* ---------- Kartu (Statistic Card / Panel) ---------- */
+html.tema-terang .stat-card,html.tema-terang .panel,html.tema-terang .filter-bar{
+  background:#fff!important;border:1px solid var(--ax-border)!important;border-radius:var(--ax-radius)!important;box-shadow:var(--ax-shadow)!important}
+html.tema-terang .stat-card{position:relative;overflow:hidden}
+html.tema-terang .stat-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#FFC800,#FFD940)}
+
+/* ---------- Tabel (Data Table Component) ---------- */
+html.tema-terang .data-table,html.tema-terang table.data-table{border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;border:1px solid var(--ax-border)}
+html.tema-terang .data-table th{background:#FFF5CC!important;color:#172033!important;font-weight:700;border-color:#F1E3A6!important}
+html.tema-terang .data-table td{border-color:var(--ax-border)!important;color:var(--ax-text)}
+html.tema-terang .data-table tbody tr:hover td{background:#FFFBEA!important}
+.data-table th{letter-spacing:.2px}
+
+/* ---------- Form (Input Component) ---------- */
+html.tema-terang .form-control,html.tema-terang select,html.tema-terang input[type=text],html.tema-terang input[type=date],
+html.tema-terang input[type=number],html.tema-terang input[type=search],html.tema-terang input[type=password],html.tema-terang textarea{
+  border:1.5px solid var(--ax-border)!important;border-radius:12px!important;background:#fff!important;color:var(--ax-text)!important}
+html.tema-terang .form-control:focus,html.tema-terang select:focus,html.tema-terang input:focus,html.tema-terang textarea:focus{
+  outline:0!important;border-color:#FFC800!important;box-shadow:0 0 0 4px rgba(255,200,0,.22)!important}
+
+/* ---------- Status Badge ---------- */
+html.tema-terang .badge{border-radius:99px;font-weight:700}
+html.tema-terang .badge-warning{background:#FFF5CC!important;color:#8A6800!important;border-color:#F1E3A6!important}
+
+/* ---------- Header halaman ---------- */
+html.tema-terang header,html.tema-terang .main-content>header{background:#fff!important;border-bottom:1px solid var(--ax-border)!important}
+html.tema-terang header h1{color:var(--ax-text)!important;font-weight:800}
+.header-user-ikon{border-radius:12px!important}
+html.tema-terang .main-content,html.tema-terang .content-body{background:var(--ax-surface)}
+
+/* ---------- Sidebar (halaman tanpa ruang kerja) ---------- */
+html.tema-terang .sidebar{background:#fff;border-right:1px solid var(--ax-border)}
+html.tema-terang .sidebar a.active,html.tema-terang .nav-item.active,html.tema-terang .nav-link.active,html.tema-terang .submenu a.active{
+  background:#FFC800!important;color:#172033!important;border-radius:12px;font-weight:700}
+html.tema-terang .sidebar a.active i,html.tema-terang .nav-item.active i,html.tema-terang .nav-link.active i{color:#172033!important}
+
+/* ---------- Ruang kerja (app.php): kolom ikon, panel submenu, tab ---------- */
+html.tema-terang .rel{background:#fff;border-right:1px solid var(--ax-border)}
+html.tema-terang .rel .lg{background:linear-gradient(135deg,#FFC800,#FFD940)!important;color:#172033!important;box-shadow:0 6px 16px rgba(255,200,0,.4)}
+html.tema-terang .rl{color:#687386;border-radius:14px}
+html.tema-terang .rl:hover{background:#FFFBEA!important;color:#172033!important}
+html.tema-terang .rl.dipilih{background:#FFC800!important;color:#172033!important;box-shadow:0 6px 16px rgba(255,200,0,.35)}
+html.tema-terang .rl.dipilih small,html.tema-terang .rl.dipilih i{color:#172033!important}
+html.tema-terang .panel-sub{background:#fff;border-right:1px solid var(--ax-border)}
+html.tema-terang .panel-sub h2{color:var(--ax-text)}
+html.tema-terang .panel-sub h2 i{color:#FFC800!important}
+html.tema-terang .menu-sub{border-radius:12px;color:#344054}
+html.tema-terang .menu-sub:hover{background:#FFFBEA;color:#172033}
+html.tema-terang .menu-sub.aktif{background:#FFC800!important;color:#172033!important;font-weight:700}
+html.tema-terang .menu-sub.aktif i{color:#172033!important}
+html.tema-terang .panel-sub .tips{background:#FFFBEA;border:1px solid #F7E7A3;border-radius:14px}
+html.tema-terang .panel-sub .tips i{color:#E0AB00}
+html.tema-terang .atas-tab{background:#fff;border-bottom:1px solid var(--ax-border)}
+html.tema-terang .tab{background:#F8F9FB;color:#687386;border-color:var(--ax-border)}
+html.tema-terang .tab.on{background:#F8F9FB!important;color:#172033!important;border-color:var(--ax-border);box-shadow:inset 0 3px 0 #FFC800!important}
+html.tema-terang .tab.on .ik-tab{color:#E0AB00}
+html.tema-terang .tab-baru{background:#FFF5CC;border-color:#F1E3A6;color:#8A6800}
+.panel-sub::after{background:linear-gradient(90deg,#FFC800,#FFD940)!important}
+
+/* ---------- Tema gelap: tetap gelap, aksen kuning ---------- */
+html:not(.tema-terang) .btn-action,html:not(.tema-terang) .btn-pill{color:#172033!important}
+html:not(.tema-terang) .rl.dipilih{background:#FFC800!important;color:#172033!important}
+html:not(.tema-terang) .rl.dipilih small,html:not(.tema-terang) .rl.dipilih i{color:#172033!important}
+html:not(.tema-terang) .menu-sub.aktif{background:#FFC800!important;color:#172033!important}
+html:not(.tema-terang) .menu-sub.aktif i{color:#172033!important}
+
+/* ---------- Banner dashboard (Gambar 2) ---------- */
+.ax-banner{position:relative;min-height:190px;border-radius:22px;overflow:hidden;margin-bottom:22px;padding:28px 34px;border:1px solid #F1E3A6;
+  background:linear-gradient(100deg,#fff 0%,#fff 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 62%),url(../img/login/banner-pabrik.jpg) right center/auto 100% no-repeat #fff;box-shadow:var(--ax-shadow)}
+.ax-banner:before{display:none}
+.ax-banner-teks{position:relative;z-index:2;max-width:560px}
+.ax-hai{font-size:13px;color:#687386}.ax-banner h2{font-size:23px;font-weight:800;color:#172033;margin:2px 0}
+.ax-role{display:inline-block;font-size:13px;color:#8A6800;border-bottom:3px solid #FFC800;padding-bottom:3px;margin-bottom:14px}
+.ax-judul{font-size:28px;font-weight:800;line-height:1.15;color:#172033;letter-spacing:-.4px}.ax-tag{margin-top:10px;font-size:14px;color:#344054}
+.ax-crumb{font-size:12px;color:#687386;margin-bottom:3px;display:flex;gap:6px;align-items:center}.ax-crumb i{color:#E0AB00}.ax-crumb b{color:#C9CFDB}.ax-crumb span{color:#8A6800;font-weight:600}
+.ax-akun{display:inline-flex;flex-direction:column;line-height:1.15;vertical-align:middle}.ax-akun b{font-size:13px;color:#172033}.ax-akun small{font-size:11px;color:#687386}
+html:not(.tema-terang) .ax-banner{background:linear-gradient(100deg,#0f172a 0%,rgba(15,23,42,.8) 50%,rgba(15,23,42,.2) 100%),url(../img/login/banner-pabrik.jpg) right center/auto 100% no-repeat #0f172a}
+html:not(.tema-terang) .ax-banner h2,html:not(.tema-terang) .ax-judul{color:#fff}html:not(.tema-terang) .ax-tag,html:not(.tema-terang) .ax-hai{color:#cbd5e1}
+@media (max-width:700px){.ax-banner{padding:20px}.ax-judul{font-size:21px}}
+
+/* =============== RUANG KERJA: sidebar tunggal (Gambar 2) =============== */
+.ax-side{position:fixed;left:0;top:0;bottom:0;width:276px;background:#fff;border-right:1px solid var(--ax-border);z-index:30;display:flex;flex-direction:column;padding:14px 12px 10px;overflow-y:auto;overflow-x:hidden;transition:width .2s}
+.ax-logo{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:1px solid var(--ax-border);border-radius:20px;padding:14px 10px 12px;box-shadow:var(--ax-shadow-sm);margin-bottom:14px}
+.ax-logo img{width:130px;max-width:100%}.ax-sis{display:inline-block;background:#FFC800;color:#172033;font-weight:800;font-size:11px;letter-spacing:1.2px;padding:5px 12px;border-radius:99px;margin-top:2px}.ax-logo .lg-gelap{display:none}.ax-logo b{font-size:13.5px;line-height:1.2;color:var(--ax-text);letter-spacing:.2px}
+.ax-nav{display:flex;flex-direction:column;gap:3px}
+.ax-item{display:flex;align-items:center;gap:11px;padding:12px 12px;border-radius:16px;color:#344054;font-weight:600;font-size:13.5px;cursor:pointer;position:relative;text-decoration:none;transition:.15s}
+.ax-item>i:first-child{width:22px;text-align:center;font-size:17px;color:#4B5568}.ax-item .tx{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-item .cv{font-size:11px;color:#98A2B3;transition:transform .2s}.ax-grup.buka .cv{transform:rotate(180deg)}
+.ax-item:hover{background:#FFFBEA}
+.ax-item.aktif{background:linear-gradient(135deg,#FFC800,#FFD940);color:#172033;box-shadow:0 8px 18px rgba(255,200,0,.35)}
+.ax-item.aktif>i:first-child,.ax-item.aktif .cv{color:#172033}
+.ax-item .bdg{background:#EF4444;color:#fff;font:700 10px Inter,Arial;border-radius:99px;padding:2px 7px;font-style:normal}
+.ax-sub{display:none;flex-direction:column;gap:2px;margin:2px 0 6px 14px;padding-left:10px;border-left:2px solid #F1E3A6}
+.ax-grup.buka .ax-sub{display:flex}
+.ax-sub .menu-sub{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:12px;color:#475467;font-size:13px;font-weight:600;cursor:pointer;margin:0}
+.ax-sub .menu-sub i{width:16px;color:#98A2B3;font-size:13px}.ax-sub .menu-sub span:nth-child(2){flex:1}
+.ax-sub .menu-sub:hover{background:#FFFBEA;color:#172033}
+.ax-sub .menu-sub.aktif{background:#FFF5CC!important;color:#172033!important}.ax-sub .menu-sub.aktif i{color:#E0AB00!important}
+.ax-sub .terbuka{width:7px;height:7px;border-radius:50%;background:#FFC800}
+.ax-promo{margin-top:auto;position:relative;min-height:150px;border-radius:22px;overflow:hidden;margin-bottom:10px;margin-top:18px;
+  background:linear-gradient(160deg,#FFF5CC 0%,#FFD940 70%),#FFD940}
+.ax-promo:before{content:"";position:absolute;inset:0;background:url(../img/login/pabrik-axel.jpg) 45% 80%/cover;opacity:.35;mix-blend-mode:multiply}
+.ax-promo span{position:absolute;left:16px;top:14px;font:italic 800 19px/1.15 Georgia,'Times New Roman',serif;color:#172033;transform:rotate(-6deg);transform-origin:left top}
+.ax-copy{font-size:11px;color:#687386;line-height:1.4;padding:2px 6px 4px}
+.ax-lipat{position:absolute;right:10px;top:16px;width:26px;height:26px;border-radius:9px;border:1px solid var(--ax-border);background:#fff;color:#687386;cursor:pointer;font-size:11px;display:none}
+.ax-side:hover .ax-lipat{display:block}
+body.panel-terlipat .ax-side{width:78px}
+body.panel-terlipat .ax-side .tx,body.panel-terlipat .ax-side .cv,body.panel-terlipat .ax-side .ax-sub,body.panel-terlipat .ax-side .ax-promo,body.panel-terlipat .ax-side .ax-copy,body.panel-terlipat .ax-side .ax-logo b{display:none}
+body.panel-terlipat .ax-side .ax-logo img{width:46px}body.panel-terlipat .ax-item{justify-content:center;padding:13px 0}
+body.panel-terlipat .ax-lipat{display:block;right:auto;left:26px;top:auto;bottom:14px}
+.area{left:276px!important;transition:left .2s}
+body.panel-terlipat .area{left:78px!important}
+/* ---------- Header: sapaan + aksi (Gambar 2) ---------- */
+.ax-top{height:74px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:relative;overflow:hidden;
+  background:#fff;border-bottom:1px solid var(--ax-border)}
+.ax-top:after{content:"";position:absolute;right:-40px;top:-30px;width:340px;height:140px;background:linear-gradient(135deg,rgba(255,200,0,.85),rgba(255,217,64,.55));transform:skewX(-24deg)}
+.ax-user{display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+.ax-ava{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#FFC800,#FFD940);display:grid;place-items:center;font-weight:800;font-size:22px;color:#172033;box-shadow:0 6px 16px rgba(255,200,0,.4);border:3px solid #fff}
+.ax-user small{display:block;font-size:12px;color:#344054}.ax-user b{display:block;font-size:17px;color:#172033;line-height:1.15}
+.ax-user em{display:inline-block;font-style:normal;font-size:12px;color:#687386;border-bottom:3px solid #FFC800;padding-bottom:1px;margin-top:1px}
+.ax-aksi{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.ax-aksi .header-user{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;gap:10px}
+.ax-aksi .header-user img,.ax-aksi .header-user-nama{display:none!important}
+.ax-aksi .tab-baru{height:38px;padding:0 12px;width:auto;border-radius:12px;background:#fff;border:1px solid var(--ax-border);color:#344054;font-weight:700;font-size:12px;cursor:pointer}
+.ax-aksi .btn-logout,.ax-aksi .header-user-ikon{background:#fff!important;border-radius:50%!important;width:42px;height:42px;display:inline-grid!important;place-items:center;padding:0!important;box-shadow:var(--ax-shadow-sm)}
+.ax-aksi .btn-logout{font-size:0!important}.ax-aksi .btn-logout i{font-size:17px;color:#172033!important}
+.atas-tab{height:44px!important}
+html.tema-terang .atas-tab{background:#fff!important}
+html.tema-terang .bingkai,html.tema-terang .bingkai iframe{background:#F8F9FB!important}
+html:not(.tema-terang) .atas-tab{background:#0b1120!important}
+html:not(.tema-terang) .ax-side{background:#0b1120;border-color:rgba(255,200,0,.15)}
+html:not(.tema-terang) .ax-logo{background:#111a2e;border-color:rgba(255,200,0,.18)}html:not(.tema-terang) .ax-logo b{color:#fff}
+html:not(.tema-terang) .ax-logo .lg-terang{display:none}html:not(.tema-terang) .ax-logo .lg-gelap{display:block}
+html:not(.tema-terang) .ax-item{color:#cbd5e1}html:not(.tema-terang) .ax-item>i:first-child{color:#94a3b8}html:not(.tema-terang) .ax-item:hover{background:rgba(255,200,0,.08)}
+html:not(.tema-terang) .ax-sub .menu-sub{color:#cbd5e1}html:not(.tema-terang) .ax-sub .menu-sub.aktif{background:rgba(255,200,0,.16)!important;color:#FFC800!important}
+html:not(.tema-terang) .ax-top{background:#0b1120}
+html:not(.tema-terang) .ax-user small,html:not(.tema-terang) .ax-user b{color:#fff}
+
+/* =============== DASHBOARD (Gambar 2) =============== */
+.ax-banner{min-height:230px;padding-bottom:56px}
+.ax-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 18px;position:relative;z-index:3}
+.ax-stat{position:relative;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--ax-border);border-radius:20px;padding:18px 18px;box-shadow:var(--ax-shadow);overflow:hidden;min-height:104px}
+.ax-stat .ik{flex:0 0 52px;height:52px;border-radius:50%;background:#FFF5CC;display:grid;place-items:center;color:#E0A800;font-size:22px;box-shadow:inset 0 0 0 6px #FFE88A55}
+.ax-stat small{display:block;color:#344054;font-size:13px;font-weight:500;white-space:nowrap}.ax-stat b{display:block;font-size:26px;font-weight:800;color:#172033;line-height:1.15;letter-spacing:-.5px}.ax-stat b u{text-decoration:none;font-size:17px;font-weight:700}
+.ax-stat em{display:block;font-style:normal;font-size:11.5px;margin-top:3px;font-weight:600}.ax-stat em.ok{color:#16A34A}.ax-stat em.bad{color:#DC2626}.ax-stat em i{font-size:8px}
+.ax-stat .sp{position:absolute;right:12px;bottom:12px;width:78px;height:26px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ax-stat .sp.ok{stroke:#22C55E}.ax-stat .sp.bad{stroke:#EF4444}
+.ax-dua{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:18px}
+.ax-kartu{background:#fff;border:1px solid var(--ax-border);border-radius:22px;padding:18px 20px;box-shadow:var(--ax-shadow)}
+.ax-kh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ax-kh>span{font-size:17px;font-weight:800;color:#172033;display:flex;gap:10px;align-items:center}.ax-kh>span i{color:#FFC800}
+.ax-kh a{font-size:12.5px;font-weight:700;color:#172033;cursor:pointer}
+.ax-rentang{display:flex;gap:6px}.ax-rentang button{border:1px solid var(--ax-border);background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:12.5px;color:#344054;cursor:pointer;font-family:inherit}
+.ax-rentang button.on{background:#FFC800;border-color:#FFC800;color:#172033;font-weight:800}
+.ax-aktif{background:linear-gradient(180deg,#FFD940 0,#FFD940 56px,#fff 56px)}
+.ax-aktif .ax-kh{margin:-18px -20px 8px;padding:15px 20px}.ax-aktif .ax-kh>span i{color:#172033}
+.ax-log{display:flex;gap:12px;align-items:center;padding:10px 0;position:relative}
+.ax-log:not(:last-child):after{content:"";position:absolute;left:20px;top:50px;bottom:-8px;border-left:2px dotted #F1E3A6}
+.ax-log .ik{flex:0 0 42px;height:42px;border-radius:50%;background:#FFF5CC;color:#E0A800;display:grid;place-items:center;font-size:17px}
+.ax-log b{display:block;font-size:14px;color:#172033}.ax-log small{color:#687386;font-size:11.5px}
+.ax-dua.b{grid-template-columns:2fr 1fr}
+.ax-qa{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ax-qa a{background:#fff;border:1px solid var(--ax-border);border-radius:18px;padding:14px 12px 12px;cursor:pointer;position:relative;box-shadow:var(--ax-shadow-sm);transition:.15s;min-height:104px;display:block}
+.ax-qa a:hover{transform:translateY(-3px);border-color:#FFC800;box-shadow:0 10px 22px rgba(255,200,0,.28)}
+.ax-qa a>i{font-size:24px;color:#FFC800;display:block;margin-bottom:8px}.ax-qa a b{font-size:12.5px;line-height:1.25;color:#172033;display:block}
+.ax-qa s{position:absolute;right:10px;bottom:10px;width:24px;height:24px;border-radius:50%;background:#FFC800;display:grid;place-items:center;text-decoration:none}.ax-qa s i{font-size:10px;color:#172033}
+.ax-prof{position:relative;overflow:hidden;min-height:170px;padding:0;border-color:#F1E3A6;
+  background:linear-gradient(90deg,#fff 0%,#fff 35%,rgba(255,255,255,.1) 70%),url(../img/login/pabrik-axel.jpg) 80% 60%/cover}
+.ax-prof:after{content:"";position:absolute;right:-30px;top:-20px;bottom:-20px;width:46%;background:linear-gradient(135deg,rgba(255,200,0,.0),rgba(255,200,0,.55));transform:skewX(-14deg)}
+.ax-prof .tx{position:relative;z-index:2;padding:20px 22px;max-width:62%}.ax-prof b{display:block;font-size:17px;color:#172033;margin-bottom:6px}
+.ax-prof span{display:block;font-size:12.5px;color:#344054;line-height:1.45}
+.ax-prof a{display:inline-block;margin-top:14px;background:#FFC800;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:800;color:#172033;cursor:pointer}
+@media (max-width:1100px){.ax-stats{grid-template-columns:repeat(2,1fr)}.ax-dua,.ax-dua.b{grid-template-columns:1fr}.ax-qa{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.ax-stats{grid-template-columns:1fr;margin-top:12px}.ax-qa{grid-template-columns:repeat(2,1fr)}}
+html:not(.tema-terang) .ax-stat,html:not(.tema-terang) .ax-kartu,html:not(.tema-terang) .ax-qa a{background:#111a2e;border-color:rgba(255,200,0,.18)}
+html:not(.tema-terang) .ax-stat b,html:not(.tema-terang) .ax-kh>span,html:not(.tema-terang) .ax-qa a b,html:not(.tema-terang) .ax-log b,html:not(.tema-terang) .ax-kh a{color:#fff}
+html:not(.tema-terang) .ax-stat small,html:not(.tema-terang) .ax-log small{color:#94a3b8}
+html:not(.tema-terang) .ax-aktif{background:linear-gradient(180deg,#FFD940 0,#FFD940 56px,#111a2e 56px)}html:not(.tema-terang) .ax-aktif .ax-kh>span,html:not(.tema-terang) .ax-aktif .ax-kh a{color:#172033}
+
+/* ---------- Kontras teks pada tema terang (teks warna-gelap-tema di halaman lama) ---------- */
+html.tema-terang [style*="color:#fca5a5"],html.tema-terang [style*="color: #fca5a5"],html.tema-terang [style*="color:#f87171"],html.tema-terang [style*="color: #f87171"]{color:#B91C1C!important}
+html.tema-terang [style*="color:#FFD940"],html.tema-terang [style*="color: #FFD940"],html.tema-terang [style*="color:#fde68a"],html.tema-terang [style*="color: #fde68a"],html.tema-terang [style*="color:#fbbf24"],html.tema-terang [style*="color: #fbbf24"]{color:#8A6800!important}
+html.tema-terang [style*="color:#6ee7b7"],html.tema-terang [style*="color: #6ee7b7"],html.tema-terang [style*="color:#34d399"],html.tema-terang [style*="color: #34d399"]{color:#15803D!important}
+html.tema-terang [style*="color:#e2e8f0"],html.tema-terang [style*="color: #e2e8f0"],html.tema-terang [style*="color:#cbd5e1"],html.tema-terang [style*="color: #cbd5e1"]{color:#344054!important}
+}
+
+@media screen{.ax-eb{font-size:12px;font-weight:800;letter-spacing:4px;color:#8A6800;margin-bottom:6px}.ax-banner{padding-top:34px}.ax-banner .ax-role{display:none}}
+
+@media screen{
+.ax-banner{min-height:250px;aspect-ratio:auto}
+.ax-side{background:linear-gradient(180deg,#fff 0%,#fff 38%,rgba(255,255,255,.55) 62%,rgba(255,255,255,.15) 100%),url(../img/latar-sidebar-axel.jpg) center bottom/100% auto no-repeat #fff}
+html:not(.tema-terang) .ax-side{background:linear-gradient(180deg,#0b1120 0%,#0b1120 36%,rgba(11,17,32,.6) 62%,rgba(11,17,32,.85) 100%),url(../img/latar-sidebar-axel.jpg) center bottom/100% auto no-repeat #0b1120}
+body.panel-terlipat .ax-side{background-image:none}
+}
+
+@media screen{.ax-banner{min-height:260px;padding-bottom:34px}.ax-copy{position:relative;z-index:2}}
+@media (max-width:700px){.ax-banner{background-size:auto 60%;background-position:right bottom}}

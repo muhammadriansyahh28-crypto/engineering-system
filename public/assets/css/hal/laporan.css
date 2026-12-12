@@ -1,0 +1,195 @@
+/* Laporan Kerusakan Mesin (dari laporan.php) */
+        .table-mantis { width: 100%; border-collapse: collapse; font-size: 13px; border-bottom: 2px solid var(--card-border); }
+        .table-mantis th, .table-mantis td { padding: 12px 14px; border-bottom: 1px solid var(--card-border); text-align: left; }
+        .table-mantis th { color: var(--sky); font-weight: 700; background-color: rgba(11, 15, 25, 0.6); }
+        .table-mantis td { color: var(--text-muted); }
+        .table-mantis td.main-text { color: #fff; font-weight: 600; }
+        
+        /* Highlight Abu-Abu di Tampilan Sistem untuk Baris yang Memiliki Dokumen */
+        .table-mantis tr.berkas-abu { background-color: rgba(148, 163, 184, 0.18); }
+        .table-mantis tr.berkas-abu:hover { background-color: rgba(148, 163, 184, 0.25); }
+
+
+        /* Form Input Laporan: pop-up di tengah */
+        .modal-lap-ov { display: none; position: fixed; inset: 0; background: rgba(2, 6, 15, .72); z-index: 9000; align-items: flex-start; justify-content: center; padding: 6vh 16px 16px; overflow-y: auto; }
+        .modal-lap-ov.buka { display: flex; }
+        .modal-lap-box { width: 100%; max-width: 680px; background: var(--card-bg, #0f1a2e); border: 1px solid #FFC800; border-radius: 16px; padding: 20px 22px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+        .modal-lap-box .form-input-cepat { background: transparent; border: 0; padding: 0; margin: 0; }
+        .modal-lap-box .fi-judul { font-size: 16px; color: #fff; margin-bottom: 12px; }
+        .modal-lap-box .fi-grid { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+        .btn-jurnal { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:104px; border-radius:14px; border:2px solid rgba(255,255,255,.1); background:#0b1426; color:#f1f5f9; font-weight:800; font-size:13px; cursor:pointer; text-align:center; font-family:inherit; }
+        .btn-jurnal i { font-size:24px; color:#FFC800; }
+        .btn-jurnal:hover { border-color:rgba(255,200,0,.5); }
+        .btn-jurnal.pilih { border-color:#FFC800; background:linear-gradient(160deg,#172033,#172033); box-shadow:0 0 0 3px rgba(255,200,0,.18); }
+        .modal-lap-box .fi-grid .fi-mesin, .modal-lap-box .fi-grid .fi-teknisi, .modal-lap-box .fi-grid .fi-jurnal { grid-column: span 2; }
+        .modal-lap-box .fi-grid select { padding: 10px; font-size: 13px; }
+        .fi-grid .fi-jurnal { grid-column: span 2; }
+        .modal-lap-box .fi-grid input { padding: 10px; font-size: 13px; }
+        .fi-aksi { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+        .fi-aksi .fi-simpan { padding: 10px 18px; }
+        .fi-hijau { background: linear-gradient(135deg, #059669, #10b981) !important; }
+        .fi-abu { background: rgba(148,163,184,.2) !important; color: #cbd5e1 !important; }
+        @media print { .modal-lap-ov { display: none !important; } }
+        .form-input-cepat { background: rgba(255,200,0, 0.07); border: 1px dashed rgba(255,200,0, 0.45); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+        .fi-judul { font-size: 12px; font-weight: 700; color: #FFD940; margin-bottom: 9px; }
+        .fi-judul kbd { background: rgba(148,163,184,.2); border: 1px solid rgba(148,163,184,.4); border-radius: 4px; padding: 0 5px; font-size: 11px; }
+        .fi-galat { margin-left: 14px; color: #fca5a5; }
+        .fi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 10px; align-items: end; }
+        .fi-grid .fi-mesin { grid-column: span 2; }
+        .fi-grid label { font-size: 10.5px; font-weight: 650; color: var(--text-muted); display: block; }
+        .fi-grid input, .fi-grid select { width: 100%; margin-top: 3px; background: rgba(11,15,25,.7); border: 1px solid var(--card-border); color: #fff; border-radius: 8px; padding: 8px 8px; font-size: 12px; font-family: inherit; }
+        .fi-grid input:focus, .fi-grid select:focus { outline: none; border-color: #FFC800; box-shadow: 0 0 0 3px rgba(255,200,0,.18); }
+        .fi-simpan { background: linear-gradient(135deg,#FFC800,#B38600); color: #fff; border: 0; border-radius: 8px; padding: 9px 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .fi-teknisi { position: relative; }
+        .saran-tk { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 2px; background: #101726; border: 1px solid rgba(255,200,0,.45); border-radius: 8px; z-index: 30; max-height: 180px; overflow-y: auto; box-shadow: 0 12px 28px rgba(0,0,0,.5); }
+        .saran-tk div { padding: 7px 10px; font-size: 12px; color: #e2e8f0; cursor: pointer; }
+        .saran-tk div:hover, .saran-tk div.on { background: rgba(255,200,0,.2); }
+        html.tema-terang .saran-tk { background: #fff; border-color: #FFE88A; } html.tema-terang .saran-tk div { color: #0f172a; }
+        .fi-jenis { display: inline-flex; gap: 4px; margin-left: 14px; background: rgba(11,18,32,.8); border: 1px solid rgba(148,163,184,.25); border-radius: 9px; padding: 3px; vertical-align: middle; }
+        .fi-jenis label { margin: 0; cursor: pointer; }
+        .fi-jenis input { display: none; }
+        .fi-jenis span { display: block; padding: 4px 13px; border-radius: 7px; font-size: 12px; font-weight: 700; color: #94a3b8; }
+        .fi-jenis input:checked + span.sm { background: #FFC800; color: #fff; }
+        .fi-jenis input:checked + span.sl { background: #f59e0b; color: #1a1200; }
+        .lencana { display: inline-block; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; letter-spacing: .3px; }
+        .lencana.lm { background: #5C4500; color: #FFD940; } .lencana.ll { background: #78350f; color: #fcd34d; }
+        .cek-md { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 10.5px; font-weight: 600; color: #fbbf24; cursor: pointer; }
+        @media print { .cek-md { display: none !important; } .lencana { border: 1px solid #999; background: #fff !important; color: #333 !important; } }
+        .fi-info { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
+        .fi-info.ok { color: #34d399; } .fi-info a { color: #FFC800; }
+        .cek-berkas { display: inline-block; cursor: pointer; }
+        .cek-berkas input { display: none; }
+        .cek-berkas .kotak { width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(148,163,184,.5); display: inline-flex; align-items: center; justify-content: center; color: transparent; font-size: 12px; transition: .15s; }
+        .cek-berkas input:checked + .kotak { background: #10b981; border-color: #10b981; color: #fff; }
+        .cek-berkas.simpan .kotak { opacity: .5; }
+        @media (max-width: 900px) { .fi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fi-grid .fi-mesin { grid-column: span 2; } }
+        @media print { .baris-input, .form-input-cepat { display: none !important; } }
+        @media print { .app-card-view > div:nth-of-type(2) { display: none !important; } }
+        /* ===== Status berwarna & tabel sesuai kop Opsi B ===== */
+        .pill-st { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .pill-st.st-navy { background: #172033; color: #fff; border: 1px solid #172033; }
+        .pill-st.st-kuning { background: #f7d030; color: #172033; border: 1px solid #f7d030; }
+        .pill-st.st-garis { background: transparent; color: #FFD940; border: 1px solid #FFD940; }
+        html.tema-terang .pill-st.st-garis { color: #172033; border-color: #172033; }
+        .sd-print { display: none; font-size: 9px; color: #6b7280; }
+        .ket-status { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        @media print {
+            .kol-tglsel { display: none !important; }
+            .sd-print { display: block !important; }
+            .table-mantis { font-size: 8pt !important; }
+            /* OPSI C: judul kolom warna penuh (garis putih), baris selang-seling bernuansa warna line, garis isi abu-abu */
+            .table-mantis th { color: #fff !important; border: 1px solid rgba(255,255,255,.7) !important; padding: 6px 5px !important; font-size: 8.6pt !important; font-weight: 800 !important; letter-spacing: .2px; }
+            .table-mantis td { border-color: #9aa5b1 !important; }
+            .table-mantis.tb-all tr.alt td, .table-mantis.tb-l1 tr.alt td { background: #eaf1fc !important; }
+            .table-mantis.tb-l2 tr.alt td { background: #e7f5ec !important; }
+            .table-mantis.tb-mr tr.alt td { background: #eef0f3 !important; }
+            .table-mantis td { border: 1px solid #c7d0dc !important; color: #111827 !important; padding: 4px 5px !important; background: #fff !important; }
+            .table-mantis tr.alt td { background: #f1f4f9 !important; }
+            .table-mantis tr.berkas-abu td { background: #fff !important; }
+            .table-mantis .pill-st { font-size: 6.8pt !important; padding: 1px 6px !important; border-radius: 3px !important; white-space: normal !important; line-height: 1.2 !important; }
+            .table-mantis td.main-text { font-weight: 700 !important; }
+            .table-mantis .ln-sub { color: #6b7280 !important; font-size: 7pt !important; }
+            .pill-st.st-garis { color: #172033 !important; border-color: #172033 !important; }
+            .ket-status { color: #172033 !important; font-size: 7.5pt !important; margin-top: 7px !important; }
+        }
+        /* Warna judul kolom tabel menurut line: Line 1 biru, Line 2 hijau, Mortar abu-abu */
+        .table-mantis th { color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .table-mantis.tb-all th, .table-mantis.tb-l1 th { background: #8A6800 !important; }
+        .table-mantis.tb-l2 th { background: #2e8b57 !important; }
+        .table-mantis.tb-mr th { background: #6b7280 !important; }
+        /* Layar: header tabel polos (tanpa blok biru). Cetak PDF tetap berwarna. */
+        @media screen {
+            #tabelLaporan thead th, #tabelLaporan.tb-all thead th, #tabelLaporan.tb-l1 thead th, #tabelLaporan.tb-l2 thead th, #tabelLaporan.tb-mr thead th {
+                background: #0d1424 !important; background-image: none !important; color: var(--sky) !important;
+                border: 0 !important; border-bottom: 2px solid #172033 !important; }
+            html.tema-terang #tabelLaporan thead th { background: #FFFBEA !important; border-bottom-color: #FFE88A !important; }
+        }
+        .print-kop-container { display: none; }
+
+        /* PENGATURAN CETAK PDF / PRINT (ANTI-POTONG, FULL LANDSCAPE, GARIS PENUTUP, & WARNA ABU-ABU) */
+        @media print {
+            @page { 
+                size: A4 landscape !important; 
+                margin: 4mm !important; 
+            }
+            body { 
+                background: #fff !important; 
+                color: #000 !important; 
+                width: 100% !important; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            sidebar, header, .filter-box, .app-card-view header, .user-profile, .btn-action, .app-sidebar, .aksi-kolom, .kolom-berkas { 
+                display: none !important; 
+            }
+            .main-content, .content-body, .panel { 
+                margin: 0 !important; 
+                padding: 0 !important; 
+                width: 100% !important; 
+                box-shadow: none !important;
+                background: #fff !important;
+                overflow: visible !important;
+            }
+            div[style*="overflow-x"] {
+                overflow-x: visible !important;
+                width: 100% !important;
+            }
+            .print-kop-container { 
+                display: block !important; 
+                width: 100% !important; 
+                margin-bottom: 4px !important; 
+            }
+            .print-kop-table { 
+                width: 100% !important; 
+                border-collapse: collapse !important; 
+                border: 2px solid #000 !important; 
+            }
+            .print-kop-table td { 
+                border: 1px solid #000 !important; 
+                padding: 2px 5px !important; 
+                color: #000 !important; 
+            }
+            .panel > h2 { display: none !important; }
+
+            .table-mantis { 
+                width: 100% !important; 
+                table-layout: fixed !important; 
+                font-size: 6.5pt !important; 
+                border-collapse: collapse !important; 
+                border-bottom: 2px solid #000 !important; 
+            }
+            .table-mantis th, .table-mantis td { 
+                color: #000 !important; 
+                border: 1px solid #000 !important; 
+                padding: 2px 3px !important; 
+                word-wrap: break-word !important;
+                overflow: hidden !important;
+            }
+            .table-mantis td.main-text { color: #000 !important; }
+            .table-mantis tr { 
+                page-break-inside: auto !important; 
+            }
+        }
+        /* Layar: kolom Trouble/Action diberi lebar minimum agar teks tidak memanjang ke bawah */
+        @media screen {
+            #tabelLaporan { min-width: 1250px; }
+            #tabelLaporan th, #tabelLaporan td { padding: 8px 10px; }
+            #tabelLaporan tbody td:nth-child(3) { min-width: 130px; }
+            #tabelLaporan tbody td:nth-child(4) { min-width: 140px; }
+            #tabelLaporan tbody td:nth-child(5) { min-width: 320px; line-height: 1.4; }
+            #tabelLaporan tbody td:nth-child(6) { min-width: 90px; }
+            #tabelLaporan tbody td { vertical-align: top; }
+        }
+        /* ===== OPSI C (final, menimpa semua aturan cetak lama): sama dengan gambar contoh ===== */
+        @media print {
+            table.table-mantis { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; font-size: 7pt !important; border-bottom: 1px solid #9aa5b1 !important; }
+            table.table-mantis th, table.table-mantis td { padding: 1.5px 4px !important; line-height: 1.18 !important; vertical-align: middle !important; word-wrap: break-word !important; overflow: hidden !important; }
+            table.table-mantis th { color: #fff !important; font-size: 8pt !important; font-weight: 800 !important; text-align: center !important; border: 1px solid rgba(255,255,255,.7) !important; letter-spacing: .2px; }
+            table.table-mantis td { color: #111827 !important; border: 1px solid #9aa5b1 !important; font-size: 7pt !important; }
+            table.table-mantis td.main-text { font-weight: 700 !important; color: #111827 !important; }
+            table.table-mantis .ln-sub { display: none !important; }
+            table.table-mantis .sd-print { font-size: 6pt !important; color: #6b7280 !important; }
+            table.table-mantis .pill-st { font-size: 6pt !important; padding: 0 5px !important; line-height: 1.3 !important; }
+            table.table-mantis tr { page-break-inside: avoid !important; }
+            table.table-mantis thead { display: table-header-group; }
+        }

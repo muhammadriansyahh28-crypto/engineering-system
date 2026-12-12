@@ -1,0 +1,300 @@
+/* Gaya Dashboard Utama (dipindah dari dashboard-utama.php) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: rgba(16, 23, 38, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+            text-decoration: none;
+        }
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,200,0, 0.45);
+        }
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .kpi-val {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .kpi-sub {
+            font-size: 11.5px;
+            color: #FFD940;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+            gap: 22px;
+        }
+        @media (max-width: 768px) {
+            .module-grid { grid-template-columns: 1fr; }
+        }
+        .module-card {
+            background: rgba(16, 23, 38, 0.78);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .module-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        .mini-table th {
+            text-align: left;
+            padding: 9px 10px;
+            color: #FFC800;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .mini-table td {
+            padding: 10px 10px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            color: #e2e8f0;
+            vertical-align: top;
+        }
+        .mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .badge-pill {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* ===== PANEL 3D PABRIK (PALING ATAS, FULL LEBAR, BISA DIGESER) ===== */
+        .p3d-card {
+            background: rgba(16, 23, 38, 0.78);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px 18px 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            margin-bottom: 24px;
+        }
+        .p3d-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .p3d-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .p3d-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            touch-action: pan-y;
+        }
+        .p3d-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(11, 15, 25, 0.55);
+            color: #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .p3d-tab:hover { border-color: rgba(255,200,0, 0.55); color: #fff; }
+        .p3d-tab.aktif {
+            background: #B38600;
+            border-color: #FFC800;
+            color: #fff;
+        }
+        .p3d-tab .dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #10b981;
+        }
+        .p3d-tab .dot.kosong { background: #64748b; }
+        .p3d-tools { display: flex; gap: 6px; align-items: center; }
+        .btn-mini-3d {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 10px;
+            min-width: 32px;
+            font-size: 11.5px;
+            font-weight: 600;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid rgba(255,200,0, 0.35);
+            background: rgba(255,200,0, 0.16);
+            color: #FFD940;
+        }
+        .btn-mini-3d:hover { background: rgba(255,200,0, 0.28); color: #fff; }
+
+        .p3d-body { overflow: hidden; }
+        .p3d-card.tertutup .p3d-body,
+        .p3d-card.tertutup .p3d-dots { display: none; }
+
+        /* viewport + track geser */
+        .p3d-viewport {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: height 0.35s ease;
+            touch-action: pan-y;
+        }
+        .p3d-track {
+            display: flex;
+            align-items: flex-start;
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+        .p3d-slide {
+            flex: 0 0 100%;
+            min-width: 0;
+            position: relative;
+        }
+        .p3d-frame {
+            display: block;
+            width: 100%;
+            height: 900px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            color-scheme: dark;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .p3d-frame.siap { opacity: 1; }
+        .p3d-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 140px;
+            color: #94a3b8;
+            font-size: 13px;
+            pointer-events: none;
+        }
+        .p3d-slide.siap .p3d-loading { display: none; }
+        .p3d-loading { z-index: 5; }
+        .p3d-loading .p3d-mulai { pointer-events: auto; }
+        .p3d-kosong {
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            border: 1px dashed rgba(148, 163, 184, 0.35);
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 20px;
+            user-select: none;
+        }
+        .p3d-kosong i { font-size: 34px; color: #475569; }
+        .p3d-kosong strong { color: #fbbf24; }
+
+        .p3d-dots {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 12px;
+        }
+        .p3d-dots button {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            background: #475569;
+            transition: all 0.2s ease;
+        }
+        .p3d-dots button.aktif { width: 26px; border-radius: 6px; background: #FFC800; }
+
+        .judul-ringkasan {
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 12px 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+                .pg-card { background: rgba(16,23,38,0.85); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; }
+                .pg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: #fff; font-size: 14px; }
+                .pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 9px; }
+                .pg-item { display: flex; gap: 11px; align-items: center; padding: 9px 12px; border-radius: 10px; background: rgba(148,163,184,.07); text-decoration: none; border-left: 3px solid var(--w); transition: .15s; }
+                .pg-item:hover { background: rgba(255,200,0,.1); }
+                .pg-item i.ik { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; background: color-mix(in srgb, var(--w) 18%, transparent); color: var(--w); flex-shrink: 0; }
+                .pg-item b { display: block; font-size: 12.5px; color: #fff; } .pg-item small { font-size: 11px; color: #94a3b8; }
+                .pg-item .go { margin-left: auto; color: #FFD940; font-size: 11px; font-weight: 700; white-space: nowrap; }
+                html.tema-terang .pg-card { background: #fff !important; } html.tema-terang .pg-head, html.tema-terang .pg-item b { color: #0f172a !important; }

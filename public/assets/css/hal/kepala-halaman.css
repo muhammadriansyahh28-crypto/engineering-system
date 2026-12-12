@@ -1,0 +1,15 @@
+/* Gaya bersama halaman baru (dari includes/kepala-halaman.php) */
+.flt { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .flt label { display: block; font-size: 11px; font-weight: 650; color: var(--sky); margin-bottom: 4px; }
+    .tb { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .tb th { text-align: left; padding: 10px 12px; color: var(--sky); background: rgba(11,15,25,0.7); border-bottom: 1px solid var(--card-border); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+    .tb td { padding: 9px 12px; border-bottom: 1px solid rgba(148,163,184,0.12); color: #e2e8f0; vertical-align: top; }
+    .bdg { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 700; background: rgba(255,200,0,.14); color: #FFD940; white-space: nowrap; }
+    .bdg.h { background: rgba(239,68,68,.15); color: #fca5a5; } .bdg.o { background: rgba(16,185,129,.15); color: #6ee7b7; }
+    .selisih { font-size: 11.5px; line-height: 1.6; } .selisih b { color: #fff; } .selisih .lama { color: #fca5a5; text-decoration: line-through; } .selisih .baru { color: #6ee7b7; }
+    .btn-sm { padding: 5px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--card-border); background: rgba(255,200,0,.1); color: #FFD940; font-family: inherit; }
+    .btn-sm.merah { background: rgba(239,68,68,.12); color: #fca5a5; border-color: rgba(239,68,68,.35); }
+    html.tema-terang .selisih b { color: #0f172a !important; } html.tema-terang .selisih .lama { color: #dc2626 !important; } html.tema-terang .selisih .baru { color: #059669 !important; }
+    html.tema-terang .bdg { background: #FFF5CC; color: #8A6800; } html.tema-terang .bdg.h { background: #fee2e2; color: #b91c1c; } html.tema-terang .bdg.o { background: #d1fae5; color: #047857; }
+    html.tema-terang .btn-sm { background: #FFF5CC; color: #8A6800; border-color: #FFE88A; } html.tema-terang .btn-sm.merah { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+    html.tema-terang .tb td { color: #1e293b !important; } html.tema-terang .tb th { background: #FFFBEA !important; color: #8A6800 !important; }

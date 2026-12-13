@@ -27,7 +27,7 @@ export async function GET(req) {
     @media print { body { background: #fff; } .bar { display: none; } .kertas { margin: 0; box-shadow: none; } iframe { break-inside: avoid; } }
 </style></head><body>
 <div class="bar"><span><b>${ids.length}</b> ${h(nama)} siap dicetak. Gunakan kertas <b>A4</b>, skala 100%, aktifkan <b>Background graphics</b>.</span>
-    <span style="display:flex;gap:8px"><a class="k" href="javascript:window.close()">Tutup</a><button onclick="window.print()">🖨 Cetak semua</button></span></div>
+    <span style="display:flex;gap:8px"><a class="k" href="/laporan" onclick="if(window.opener){window.close();return false}if(history.length>1){history.back();return false}">← Kembali</a><button onclick="window.print()">🖨 Cetak semua</button></span></div>
 <div class="kertas">
 ${ids.map((id) => `<iframe src="${url}?id=${id}&massal=1" scrolling="no" onload="try{this.style.height=this.contentDocument.documentElement.scrollHeight+'px'}catch(e){}"></iframe>`).join('\n')}
 </div>

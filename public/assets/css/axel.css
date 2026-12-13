@@ -300,3 +300,20 @@ html.app-admin header .user-profile>div:first-child{background:rgba(255,255,255,
   header .ax-crumb i,header .ax-crumb b{display:none!important}
   header .ax-crumb span{display:block;font-size:14px!important;line-height:1.25;white-space:normal}
 }
+.ax-kembali{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 16px;border-radius:12px;background:#fff;color:#172033;font:700 13px Inter,sans-serif;text-decoration:none;border:1px solid #d9deea;box-shadow:0 1px 3px rgba(23,32,51,.08)}
+.ax-kembali:hover{background:#FFF6CC;border-color:#FFC800}
+html.app-admin .ax-kembali{background:#0b2a5b;color:#fff;border-color:#0b2a5b}
+html.app-admin .ax-kembali i{color:#FFC800}
+@media print{.ax-kembali{display:none!important}}
+@media (max-width:700px){
+  .sp-bar{display:grid!important;grid-template-columns:1fr;gap:10px!important}
+  .sp-bar .sp-tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  .sp-bar .sp-tab{justify-content:center;text-align:center}
+  .sp-bar .btn-action{width:100%;justify-content:center}
+}
+@media screen and (max-width:700px){
+  .kopb .kb-atas{flex-wrap:wrap!important}
+  .kopb .kb-atas img{width:42mm!important;max-width:42mm!important;flex-basis:42mm!important}
+  .kopb .kb-pt{flex:1 1 100%!important;border-left:0!important;padding-left:0!important;border-top:3px solid #f7d030;padding-top:6px}
+  .kopb .kb-bar{flex-wrap:wrap;gap:4px}
+}

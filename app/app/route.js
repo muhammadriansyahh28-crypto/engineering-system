@@ -53,7 +53,8 @@ export async function GET(req) {
     <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
     <link rel="stylesheet" href="/assets/css/mantis-tema.css?v=${V}">
-    <link rel="stylesheet" href="/assets/css/axel.css?v=20261213a">
+    <script>try{if(window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('app-admin')}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/axel.css?v=20261213c">
     <script src="/assets/js/axel.js?v=20261212" defer></script>
     <link rel="stylesheet" href="/assets/css/ruang-kerja.css?v=${V}">
 </head>

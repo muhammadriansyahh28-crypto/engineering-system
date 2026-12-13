@@ -229,3 +229,51 @@ body.panel-terlipat .ax-side{background-image:none}
   .ax-rentang{flex-wrap:wrap}.ax-rentang button{padding:6px 11px}
   .downtime-sheet,.kop-laporan-cetak{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+
+/* =====================================================================
+   APLIKASI ADMIN (terpasang di HP, mode standalone) -> tampilan BIRU TUA + putih, aksen kuning.
+   Dibuat berbeda dari aplikasi Teknisi/Workshop yang kuning-putih. Tidak berlaku di browser biasa / komputer.
+   ===================================================================== */
+@media screen{
+html.app-admin{--navy:#0f2a4a;--navy2:#1d4e89;--ax-surface:#eef2f7;--ax-border:#d6dfeb;--ax-text:#0f2a4a;--ax-gold:#1d4e89;--sky:#1d4e89;--sky-light:#0f2a4a}
+html.app-admin body,html.app-admin .main-content,html.app-admin .content-body{background:#eef2f7!important}
+/* tombol */
+html.app-admin .btn-action,html.app-admin .btn-primary,html.app-admin button.btn-simpan,html.app-admin .btn-pill,html.app-admin .btn-kuning{
+  background:linear-gradient(135deg,#0f2a4a,#1d4e89)!important;color:#fff!important;box-shadow:0 4px 14px rgba(15,42,74,.30)!important}
+html.app-admin .btn-action i,html.app-admin .btn-pill i{color:#FFC800!important}
+html.app-admin .btn-action.hapus,html.app-admin .btn-hapus,html.app-admin .btn-danger{background:#FEE2E2!important;color:#B91C1C!important;box-shadow:none!important}
+/* header & menu */
+html.app-admin header,html.app-admin .main-content>header{background:#0f2a4a!important;border-bottom:3px solid #FFC800!important}
+html.app-admin header h1,html.app-admin header .judul,html.app-admin header *{color:#fff}
+html.app-admin header a{color:#cfe0f7!important}html.app-admin header a:last-of-type{color:#FFC800!important}
+html.app-admin header .btn-logout,html.app-admin header .btn-logout *{color:#fff!important}
+html.app-admin .tombol-menu-hp{background:#FFC800!important;color:#0f2a4a!important;box-shadow:0 6px 16px rgba(0,0,0,.35)!important}
+html.app-admin .tombol-menu-hp i{color:#0f2a4a!important}
+html.app-admin .sidebar{background:#0f2a4a!important;border-right:0!important}
+html.app-admin .sidebar,html.app-admin .sidebar a,html.app-admin .sidebar .nav-group-title,html.app-admin .sidebar .group-label,html.app-admin .sidebar-brand-teks{color:#d8e5f8!important}
+html.app-admin .sidebar i{color:#8fb0de!important}
+html.app-admin .sidebar a.active,html.app-admin .nav-item.active,html.app-admin .nav-link.active,html.app-admin .submenu a.active{background:#FFC800!important;color:#0f2a4a!important}
+html.app-admin .sidebar a.active i{color:#0f2a4a!important}
+html.app-admin .sidebar a:hover{background:rgba(255,255,255,.08)!important}
+/* tabel & kartu */
+html.app-admin .data-table th{background:#0f2a4a!important;color:#fff!important;border-color:#1d4e89!important}
+html.app-admin .data-table tbody tr:hover td{background:#eaf1fb!important}
+html.app-admin .stat-card:before{background:linear-gradient(180deg,#0f2a4a,#1d4e89)}
+html.app-admin .ax-stat .ik{background:#e3ecf9;color:#1d4e89;box-shadow:inset 0 0 0 6px #c9daf2aa}
+html.app-admin .ax-kartu,html.app-admin .ax-stat{border-color:#d6dfeb}
+html.app-admin .ax-kh>span i{color:#1d4e89}
+html.app-admin .ax-rentang button.on{background:#0f2a4a;border-color:#0f2a4a;color:#fff}
+html.app-admin .badge-warning{background:#e3ecf9!important;color:#0f2a4a!important;border-color:#c9daf2!important}
+html.app-admin .sheet-title,html.app-admin .dt-table th{background:#0f2a4a;color:#fff}
+html.app-admin a{color:#1d4e89}
+}
+
+@media screen{
+html.app-admin .sidebar-brand-teks,html.app-admin .sidebar-brand-teks span{color:#fff!important}
+html.app-admin .sidebar-brand-teks small{color:#FFC800!important}
+html.app-admin .header-user-ikon{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important}
+html.app-admin .header-user-ikon i{color:#FFC800!important}
+html.app-admin header .btn-logout{background:rgba(220,38,38,.18)!important;border:1px solid #f87171!important;color:#fecaca!important}
+html.app-admin header .btn-logout *{color:#fecaca!important}
+html.app-admin header .user-profile>div:first-child{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important}
+}

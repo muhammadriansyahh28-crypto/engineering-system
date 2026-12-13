@@ -22,8 +22,8 @@ export default async function AdminLayout({ children }) {
         <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
         <link rel="stylesheet" href="/assets/css/style.css" />
         <link rel="stylesheet" href="/assets/css/mantis-tema.css" />
-        <link rel="stylesheet" href="/assets/css/axel.css?v=20261213a" />
-        <script dangerouslySetInnerHTML={{ __html: "try{if(window.top!==window.self&&window.top.MANTIS_SHELL)document.documentElement.classList.add('dalam-tab')}catch(e){}" }} />
+        <link rel="stylesheet" href="/assets/css/axel.css?v=20261213c" />
+        <script dangerouslySetInnerHTML={{ __html: "try{if(window.top!==window.self&&window.top.MANTIS_SHELL)document.documentElement.classList.add('dalam-tab')}catch(e){}try{if(window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('app-admin')}catch(e){}" }} />
       </head>
       <body>
         <Suspense><Sidebar jmlAlert={jmlAlert} /></Suspense>

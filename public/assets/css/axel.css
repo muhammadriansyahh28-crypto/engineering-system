@@ -277,3 +277,26 @@ html.app-admin header .btn-logout{background:rgba(220,38,38,.18)!important;borde
 html.app-admin header .btn-logout *{color:#fecaca!important}
 html.app-admin header .user-profile>div:first-child{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important}
 }
+
+/* ===== HP: hanya mode terang, header satu baris, tombol rapi ===== */
+@media (max-width:900px){
+  .tombol-tema{display:none!important}
+  header .header-logo-merek,header .header-user-nama{display:none!important}
+  header{flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}
+  header h1,header .judul-header,header>div:first-of-type{min-width:0}
+  header .user-profile,header .header-user{margin-left:auto!important;flex:0 0 auto!important;display:flex!important;gap:8px!important;padding:0!important;background:none!important;border:0!important}
+  header .header-user-ikon,header .btn-logout{width:38px!important;height:38px!important;padding:0!important;display:inline-grid!important;place-items:center;font-size:0!important}
+  header .btn-logout i,header .header-user-ikon i{font-size:16px!important}
+  .main-content .content-body .btn,.content-body a.btn,.content-body button.btn{max-width:100%}
+  .content-body .ax-filter a,.content-body .ax-tab a{white-space:normal}
+}
+@media (max-width:900px){
+  .content-body .card,.content-body .panel,.content-body .tabel-bungkus,.content-body .table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .content-body table.data td a,.content-body table.data td .btn{white-space:nowrap}
+  .content-body table th{white-space:nowrap}
+}
+@media (max-width:900px){
+  header .ax-crumb{flex:1 1 auto!important;min-width:0!important;margin:0!important;font-size:0!important;display:block!important}
+  header .ax-crumb i,header .ax-crumb b{display:none!important}
+  header .ax-crumb span{display:block;font-size:14px!important;line-height:1.25;white-space:normal}
+}

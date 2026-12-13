@@ -53,8 +53,8 @@ export async function GET(req) {
     <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
     <link rel="stylesheet" href="/assets/css/mantis-tema.css?v=${V}">
-    <script>try{if(window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('app-admin')}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/axel.css?v=20261213c">
+    <script>try{if(window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('app-admin');if(window.matchMedia('(max-width:900px)').matches)document.documentElement.classList.add('tema-terang','hp-terang')}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/axel.css?v=20261213f">
     <script src="/assets/js/axel.js?v=20261212" defer></script>
     <link rel="stylesheet" href="/assets/css/ruang-kerja.css?v=${V}">
 </head>

@@ -12,9 +12,9 @@ function TombolMasuk() {
   );
 }
 
-export default function FormLogin({ next, timeout }) {
+export default function FormLogin({ next, timeout, app = '' }) {
   const [state, aksi] = useActionState(prosesLogin, { error: '', mode: '' });
-  const [mode, setMode] = useState(state.mode || 'admin');
+  const [mode, setMode] = useState(app === 'teknisi' ? 'teknisi' : app === 'admin' ? 'admin' : (state.mode || 'admin'));
   const [lihat, setLihat] = useState(false);
   const [caps, setCaps] = useState(false);
   const cekCaps = (e) => e.getModifierState && setCaps(e.getModifierState('CapsLock'));
@@ -25,10 +25,10 @@ export default function FormLogin({ next, timeout }) {
       {timeout && !state.error && (
         <div className="alert alert-kuning"><i className="fa-solid fa-clock" /> <span>Anda keluar otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.</span></div>
       )}
-      <div className="pilih-mode" role="tablist">
+      {!app && <div className="pilih-mode" role="tablist">
         <button type="button" role="tab" aria-selected={mode === 'admin'} className={mode === 'admin' ? 'on' : ''} onClick={() => pilih('admin')}><i className="fa-solid fa-user-shield" /> Admin</button>
         <button type="button" role="tab" aria-selected={mode === 'teknisi'} className={mode === 'teknisi' ? 'on' : ''} onClick={() => pilih('teknisi')} id="tabTeknisi"><i className="fa-solid fa-helmet-safety" /> Teknisi Workshop</button>
-      </div>
+      </div>}
       {state.error && <div className="alert alert-merah"><i className="fa-solid fa-circle-exclamation" /> <span>{state.error}</span></div>}
       <form action={aksi} id="formLogin" key={mode}>
         <input type="hidden" name="next" value={next} />

@@ -1,8 +1,9 @@
 {
-  "name": "Workshop - DIGITAL-ENGINEERING",
-  "short_name": "Workshop",
-  "description": "Catat pekerjaan workshop dari HP",
-  "start_url": "/teknisi-beranda",
+  "id": "/teknisi-beranda",
+  "name": "Workshop - Teknisi",
+  "short_name": "Teknisi",
+  "description": "Aplikasi Teknisi / Kasie Workshop: catat pekerjaan harian dari HP",
+  "start_url": "/teknisi-beranda?app=teknisi",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

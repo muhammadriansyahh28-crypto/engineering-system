@@ -8,12 +8,24 @@ function toast(teks, ids, tipe){
   $('toastBatal').style.display = lastIds.length ? '' : 'none';
   tmToast = setTimeout(() => $('toast').classList.remove('b'), lastIds.length ? 9000 : 4500);
 }
+const OFFLINE_OK = ['baru', 'lanjut_simpan'];   // hanya dua jenis input ini yang boleh antri saat tanpa sinyal
+const uidBaru = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2);
+function simpanDiHp(o){
+  if (!window.TkAntrian) return null;
+  window.TkAntrian.tambah(o);
+  return {ok:true, offline:true, ids:[], id_log:null, job:{kode:'', akum:o.jam || 0, target:o.target || 0, selesai:false, hari:0}};
+}
 async function kirim(o){
   if (sibuk) return null; sibuk = true; document.body.style.pointerEvents = 'none';
+  const bisaAntri = OFFLINE_OK.includes(o.aksi); if (bisaAntri && !o.uid) o.uid = uidBaru();
   try {
+    if (bisaAntri && !navigator.onLine) return simpanDiHp(o);
     const r = await fetch('/teknisi-hari-ini', {method:'POST', headers:{'Content-Type':'application/json','X-Requested-With':'fetch'}, body: JSON.stringify(o)});
     return await r.json();
-  } catch (e) { toast('Tidak tersambung. Cek sinyal lalu coba lagi.', [], 'err'); return null; }
+  } catch (e) {
+    if (bisaAntri) { const h = simpanDiHp(o); if (h) return h; }
+    toast('Tidak tersambung. Cek sinyal lalu coba lagi.', [], 'err'); return null;
+  }
   finally { sibuk = false; document.body.style.pointerEvents = ''; }
 }
 function setAktif(box, v){ box.querySelectorAll('.ch').forEach(x => x.classList.toggle('a', x.dataset.v === String(v))); }

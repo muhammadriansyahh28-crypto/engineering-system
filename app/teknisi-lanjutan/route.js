@@ -1,5 +1,5 @@
 // PEKERJAAN LANJUTAN (HP teknisi) — terjemahan teknisi-lanjutan.php v17.
-import { hariKe, levelIngat } from '@/lib/ingat-pekerjaan';
+import { hariTanpaInput, levelIngat } from '@/lib/ingat-pekerjaan';
 // Daftar pekerjaan yang belum mencapai target. Pilih satu, tambah jam, SIMPAN. Jam >= target => otomatis Selesai.
 import { qp, qpNilai } from '@/lib/db';
 import { htmlRes, alihkan, js } from '@/lib/php';
@@ -79,6 +79,11 @@ $('simpan').addEventListener('click', async () => {
   if (tambah < 1 && !tg) { toast('Ketuk jam dulu, atau ubah target.', [], 'err'); return; }
   const j = await kirim({aksi:'lanjut_simpan', tanggal:TGL_ISO, kode:J.kode, jam:tambah, target:tg, uraian: tambah > 0 ? $('iUraian').value.trim() : ''});
   if (!j) return; if (!j.ok) { toast(j.pesan || 'Gagal menyimpan', [], 'err'); return; }
+  if (j.offline) {
+    toast('Tersimpan di HP (tidak ada sinyal). Otomatis terkirim saat sinyal kembali · ' + tglPanjang(TGL_ISO), [], 'ok');
+    J.akum += tambah; J.hari += tambah; if (tg) J.target = tg; tambah = 0; targetBaru = 0; $('iJam').value = ''; gambar();
+    return;
+  }
   const info = j.job;
   if (info.selesai && !J.sudahSelesai) {
     toast('Selesai! [' + info.kode + '] ' + info.akum + ' dari ' + info.target + ' jam. Otomatis hilang dari Pekerjaan Lanjutan · ' + tglPanjang(TGL_ISO), j.ids, 'ok');
@@ -99,12 +104,12 @@ gambar();
         COUNT(*) OVER (PARTITION BY kode_pekerjaan) AS n, MIN(tanggal) OVER (PARTITION BY kode_pekerjaan) AS awal FROM laporan_workshop
         WHERE ${BLN} AND kode_pekerjaan <> '' AND id_pembuat = ? ORDER BY kode_pekerjaan, tanggal DESC, id_workshop DESC) t
       WHERE keterangan <> 'Selesai' AND awal <= ?::date`, [+bln, +thn, idK, tgl]);
-  for (const r of list) { r.hari = hariKe(String(r.awal).slice(0, 10), hariIni); r.level = levelIngat(r.hari); }
-  list.sort((a, b) => b.hari - a.hari || String(a.kode_pekerjaan).localeCompare(String(b.kode_pekerjaan), undefined, { numeric: true, sensitivity: 'base' }));
+  for (const r of list) { r.tanpa = hariTanpaInput(String(r.tgl).slice(0, 10), hariIni); r.level = levelIngat(r.tanpa); }
+  list.sort((a, b) => b.tanpa - a.tanpa || String(a.kode_pekerjaan).localeCompare(String(b.kode_pekerjaan), undefined, { numeric: true, sensitivity: 'base' }));
   const kartu = list.map((r) => {
     const t = +r.target_jam || 0, a = +r.akumulasi_jam || 0, pr = t > 0 ? Math.min(100, Math.round((a * 100) / t)) : 0;
     return `<a class="card" href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}${tq}" style="display:block;text-decoration:none;color:var(--txt);padding:14px;border:2px solid var(--cardb)">
-    ${r.level ? `<span class="tag" style="margin-bottom:6px;background:${r.level === 'lewat' ? '#fee2e2' : r.level === 'h4' ? '#FFE0B2' : '#FFF4C2'};color:${r.level === 'lewat' ? '#b91c1c' : '#8A4B00'}"><i class="fa-solid fa-bell"></i> Hari ke-${r.hari}${r.level === 'lewat' ? ' · lewat batas' : r.level === 'h4' ? ' · batas terakhir' : ' · besok batas'}</span><br>` : `<span class="mut" style="font-size:12px">Hari ke-${r.hari}</span><br>`}<b style="font-size:17px">[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b>
+    ${r.level ? `<span class="tag" style="margin-bottom:6px;background:${r.level === 'lewat' ? '#fee2e2' : r.level === 'h4' ? '#FFE0B2' : '#FFF4C2'};color:${r.level === 'lewat' ? '#b91c1c' : '#8A4B00'}"><i class="fa-solid fa-bell"></i> ${r.tanpa} hari belum diinput${r.level === 'lewat' ? ' · lewat batas' : r.level === 'h4' ? ' · batas terakhir' : ' · besok batas'}</span><br>` : `<span class="mut" style="font-size:12px">${r.tanpa === 0 ? 'Sudah diinput hari ini' : r.tanpa + ' hari belum diinput'}</span><br>`}<b style="font-size:17px">[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b>
     <div style="height:11px;border-radius:99px;background:var(--ring);overflow:hidden;margin:10px 0 4px"><i style="display:block;height:100%;width:${pr}%;border-radius:99px;background:linear-gradient(90deg,#FFC800,#FFD84D)"></i></div>
     <div class="mut">${a} / ${t} jam · sisa ${Math.max(0, t - a)} · terakhir ${tkE(tkTglPanjang(r.tgl))}</div>
     <div style="color:var(--acc);font-weight:800;margin-top:8px">Pilih pekerjaan ini ›</div>

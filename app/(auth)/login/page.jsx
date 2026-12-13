@@ -3,9 +3,23 @@ import FormLogin from './FormLogin';
 
 export const dynamic = 'force-dynamic';
 
+// Aplikasi dibagi dua: Teknisi dan Admin. Penentu: ?app=... atau tujuan setelah login (next).
+function tentukanApp(sp) {
+  const next = typeof sp.next === 'string' ? sp.next : '';
+  if (sp.app === 'teknisi' || sp.app === 'admin') return sp.app;
+  if (next.startsWith('/teknisi')) return 'teknisi';
+  if (next.includes('app=admin')) return 'admin';
+  return '';
+}
+export async function generateMetadata({ searchParams }) {
+  const app = tentukanApp(await searchParams);
+  return { manifest: app === 'teknisi' ? '/assets/manifest-teknisi.webmanifest' : '/assets/manifest-admin.webmanifest' };
+}
+
 export default async function HalamanLogin({ searchParams }) {
   const sp = await searchParams;
   const next = typeof sp.next === 'string' ? sp.next : '';
+  const app = tentukanApp(sp);
   return (
     <>
       <div className="foto" aria-hidden="true" />
@@ -24,9 +38,9 @@ export default async function HalamanLogin({ searchParams }) {
       </div>
 
       <div className="kartu">
-        <h2>Masuk ke Sistem</h2>
-        <p className="sub">Silakan login untuk melanjutkan</p>
-        <FormLogin next={next} timeout={'timeout' in sp} />
+        <h2>{app === 'teknisi' ? 'Aplikasi Teknisi' : app === 'admin' ? 'Aplikasi Admin' : 'Masuk ke Sistem'}</h2>
+        <p className="sub">{app === 'teknisi' ? 'Masuk dengan PIN Teknisi / Kasie Workshop' : 'Silakan login untuk melanjutkan'}</p>
+        <FormLogin next={next} timeout={'timeout' in sp} app={app} />
         <div className="aman"><i className="fa-solid fa-circle-info" /><span>Akses terbatas untuk pengguna resmi<br />PT. Majuperkasa Indonesia</span></div>
       </div>
 

@@ -54,5 +54,5 @@ export async function middleware(req) {
 
 export const config = {
   // Lewati file statis (assets, gambar, halaman 3D) dan file internal Next.js
-  matcher: ['/((?!_next/|assets/|favicon|pabrik-3d.*\\.html).*)'],
+  matcher: ['/((?!_next/|assets/|favicon|sw\\.js|\\.well-known/|pabrik-3d.*\\.html).*)'],
 };

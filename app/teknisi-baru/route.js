@@ -58,6 +58,11 @@ $('simpan').addEventListener('click', async () => {
   const j = await kirim({aksi:'baru', tanggal:TGL_ISO, jenis, target, jam:jamBaru, uraian:$('iUraian').value.trim(), teknisi:[...tek].join(', ')});
   if (!j) return;
   if (!j.ok) { toast(j.pesan || 'Gagal menyimpan', [], 'err'); return; }
+  if (j.offline) {
+    toast('Tersimpan di HP (tidak ada sinyal). Otomatis terkirim saat sinyal kembali · ' + tglPanjang(TGL_ISO), [], 'ok');
+    const b0 = $('simpan'); b0.onclick = null; b0.replaceWith(Object.assign(document.createElement('a'), {className:'btn', href:'/teknisi-beranda', innerHTML:'<i class="fa-solid fa-house"></i> Kembali ke Beranda', style:'padding:16px;font-size:18px;display:block;text-align:center'}));
+    return;
+  }
   const info = j.job, selesai = info.selesai;
   toast(selesai ? 'Selesai! [' + info.kode + '] ' + info.akum + ' dari ' + info.target + ' jam tercapai · ' + tglPanjang(TGL_ISO)
     : 'Tersimpan [' + info.kode + ']. Baru ' + info.akum + ' dari ' + info.target + ' jam, otomatis masuk Pekerjaan Lanjutan dan Riwayat · ' + tglPanjang(TGL_ISO), [j.id_log], selesai ? 'ok' : '');

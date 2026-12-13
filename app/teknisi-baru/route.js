@@ -32,7 +32,7 @@ export async function GET(req) {
     <div class="chs" id="cNama"></div>
   </div>
 </div>
-<div class="sticky-simpan"><div><button type="button" class="btn" id="simpan" style="background:linear-gradient(135deg,#059669,#10b981);padding:16px;font-size:18px">SIMPAN</button></div></div>
+<div class="sticky-simpan"><div><button type="button" class="btn" id="simpan" style="background:linear-gradient(135deg,#FFC800,#FFD84D);color:#111;padding:16px;font-size:18px">SIMPAN</button></div></div>
 ` + tkToast() + tkJsBersama() + `<script>
 const D = ${js({ jenis: form.jenis, nama: form.nama, saya: namaT })};
 let jamBaru = 0, tek = new Set([D.saya]);
@@ -61,7 +61,7 @@ $('simpan').addEventListener('click', async () => {
   const info = j.job, selesai = info.selesai;
   toast(selesai ? 'Selesai! [' + info.kode + '] ' + info.akum + ' dari ' + info.target + ' jam tercapai · ' + tglPanjang(TGL_ISO)
     : 'Tersimpan [' + info.kode + ']. Baru ' + info.akum + ' dari ' + info.target + ' jam, otomatis masuk Pekerjaan Lanjutan dan Riwayat · ' + tglPanjang(TGL_ISO), [j.id_log], selesai ? 'ok' : '');
-  const bt = $('simpan'); bt.onclick = null; bt.replaceWith(Object.assign(document.createElement('a'), {className:'btn', href:'/teknisi-beranda', innerHTML:'<i class="fa-solid fa-house"></i> Kembali ke Beranda', style:'padding:16px;font-size:18px;display:block;text-align:center;background:linear-gradient(135deg,#0369a1,#0ea5e9)'}));
+  const bt = $('simpan'); bt.onclick = null; bt.replaceWith(Object.assign(document.createElement('a'), {className:'btn', href:'/teknisi-beranda', innerHTML:'<i class="fa-solid fa-house"></i> Kembali ke Beranda', style:'padding:16px;font-size:18px;display:block;text-align:center;background:linear-gradient(135deg,#1f2937,#374151)'}));
 });
 function gantiTanggal(){}   // pada halaman ini tanggal cukup disimpan di TGL_ISO (tanpa muat ulang agar isian tidak hilang)
 function sesudahBatal(){ location.reload(); }

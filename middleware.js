@@ -8,7 +8,7 @@
 import { NextResponse } from 'next/server';
 import { NAMA_COOKIE, bacaToken, buatToken, batasDiamDetik, opsiCookie } from './lib/session';
 
-const HALAMAN_TEKNISI = ['/teknisi-beranda', '/teknisi-hari-ini', '/teknisi-baru', '/teknisi-lanjutan', '/teknisi-kode', '/teknisi-workshop', '/teknisi-riwayat'];
+const HALAMAN_TEKNISI = ['/teknisi-beranda', '/teknisi-hari-ini', '/teknisi-baru', '/teknisi-lanjutan', '/teknisi-kode', '/teknisi-workshop', '/teknisi-riwayat', '/teknisi-laporan'];
 
 export async function middleware(req) {
   const { pathname } = req.nextUrl;

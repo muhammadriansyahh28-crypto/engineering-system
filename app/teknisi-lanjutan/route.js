@@ -30,7 +30,7 @@ export async function GET(req) {
   ${tkChipTanggal(tgl, hariIni)}
   <div class="card" style="padding:14px">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><b id="progTeks" style="font-size:26px;color:var(--acc)"></b><span class="tag y">${ke < 1 ? 'Pekerjaan Baru' : 'Lanjutan ke-' + ke}</span></div>
-    <div style="height:12px;border-radius:99px;background:var(--ring);overflow:hidden;margin-top:10px;position:relative"><i id="barLama" style="position:absolute;left:0;top:0;height:100%;border-radius:99px;z-index:2;transition:width .35s,background .35s;background:#f97316"></i><i id="barBaru" style="position:absolute;left:0;top:0;height:100%;border-radius:99px;z-index:1;transition:width .35s,background .35s;background:#fdba74"></i></div>
+    <div style="height:12px;border-radius:99px;background:var(--ring);overflow:hidden;margin-top:10px;position:relative"><i id="barLama" style="position:absolute;left:0;top:0;height:100%;border-radius:99px;z-index:2;transition:width .35s,background .35s;background:#FFC800"></i><i id="barBaru" style="position:absolute;left:0;top:0;height:100%;border-radius:99px;z-index:1;transition:width .35s,background .35s;background:#FFE27A"></i></div>
     <div class="mut" id="progSisa" style="margin-top:6px"></div>
     <div class="mut" style="margin-top:2px" id="infoHari"></div>
     <div style="margin-top:8px"><a href="#" id="ubahTarget" style="color:var(--acc);font-weight:700;font-size:14px"><i class="fa-solid fa-pen"></i> Ubah target</a></div>
@@ -47,15 +47,15 @@ export async function GET(req) {
     <div style="display:flex;gap:8px"><textarea id="iUraian" rows="2" style="flex:1"></textarea><button type="button" class="mic" id="micU" title="Bicara" hidden><i class="fa-solid fa-microphone"></i></button></div>
   </div>
 </div>
-<div class="sticky-simpan"><div><button type="button" class="btn" id="simpan" style="background:linear-gradient(135deg,#059669,#10b981);padding:16px;font-size:18px">SIMPAN</button></div></div>
+<div class="sticky-simpan"><div><button type="button" class="btn" id="simpan" style="background:linear-gradient(135deg,#FFC800,#FFD84D);color:#111;padding:16px;font-size:18px">SIMPAN</button></div></div>
 ` + tkToast() + tkJsBersama() + `<script>
 let J = ${js(job)};
 let tambah = 0, targetBaru = 0, tutup = false;
 function gambar(){
   const tg = targetBaru || J.target, total = J.akum + tambah, pr = tg > 0 ? Math.min(100, Math.round(total * 100 / tg)) : 0, pl = tg > 0 ? Math.min(100, Math.round(J.akum * 100 / tg)) : 0;
   const lewat = total > tg; $('progTeks').style.color = lewat ? '#dc2626' : ''; const cap = total >= tg; const wR = J.akum > tg, wH = J.akum >= tg;   // warna: oranye = belum, hijau penuh = tepat target, merah = melebihi
-  $('barBaru').style.background = lewat ? '#dc2626' : cap ? '#10b981' : '#fdba74';
-  $('barLama').style.background = wR || lewat ? '#dc2626' : (wH || cap) ? '#10b981' : '#f97316'; $('progTeks').innerHTML = total + ' <span style="font-size:15px">/ ' + tg + ' jam' + (lewat ? ' · lebih ' + (total - tg) : '') + '</span>';
+  $('barBaru').style.background = lewat ? '#dc2626' : cap ? '#10b981' : '#FFE27A';
+  $('barLama').style.background = wR || lewat ? '#dc2626' : (wH || cap) ? '#10b981' : '#FFC800'; $('progTeks').innerHTML = total + ' <span style="font-size:15px">/ ' + tg + ' jam' + (lewat ? ' · lebih ' + (total - tg) : '') + '</span>';
   $('barLama').style.width = pl + '%'; $('barBaru').style.width = pr + '%';
   $('progSisa').textContent = J.sudahSelesai ? (total > tg ? 'Melebihi target +' + (total - tg) + ' jam (lembur). Pekerjaan tetap SELESAI, selisih tercatat di admin.' : 'Pekerjaan sudah SELESAI. Jam tambahan dicatat sebagai lanjutan.') : total >= tg ? 'Target tercapai: setelah SIMPAN, pekerjaan ini otomatis SELESAI.' : 'Sisa ' + (tg - total) + ' jam';
   $('infoHari').textContent = J.hari > 0 ? 'Hari ini sudah tersimpan: ' + J.hari + ' jam' : '';
@@ -81,7 +81,7 @@ $('simpan').addEventListener('click', async () => {
   const info = j.job;
   if (info.selesai && !J.sudahSelesai) {
     toast('Selesai! [' + info.kode + '] ' + info.akum + ' dari ' + info.target + ' jam. Otomatis hilang dari Pekerjaan Lanjutan · ' + tglPanjang(TGL_ISO), j.ids, 'ok');
-    tutup = true; const bt = $('simpan'); bt.replaceWith(Object.assign(document.createElement('a'), {className:'btn', href:'/teknisi-lanjutan', innerHTML:'Kembali ke Pekerjaan Lanjutan', style:'padding:16px;font-size:17px;display:block;text-align:center;background:linear-gradient(135deg,#0369a1,#0ea5e9)'}));
+    tutup = true; const bt = $('simpan'); bt.replaceWith(Object.assign(document.createElement('a'), {className:'btn', href:'/teknisi-lanjutan', innerHTML:'Kembali ke Pekerjaan Lanjutan', style:'padding:16px;font-size:17px;display:block;text-align:center;background:linear-gradient(135deg,#1f2937,#374151)'}));
   } else {
     toast('Tersimpan: ' + info.akum + ' dari ' + info.target + ' jam. ' + (J.sudahSelesai ? 'Melebihi target, status tetap Selesai' : 'Masih lanjut, tetap ada di Pekerjaan Lanjutan') + ' · ' + tglPanjang(TGL_ISO), j.ids);
     J.akum = info.akum; J.target = info.target; J.hari = info.hari; tambah = 0; targetBaru = 0; $('iJam').value = ''; gambar();
@@ -103,7 +103,7 @@ gambar();
     const t = +r.target_jam || 0, a = +r.akumulasi_jam || 0, pr = t > 0 ? Math.min(100, Math.round((a * 100) / t)) : 0;
     return `<a class="card" href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}${tq}" style="display:block;text-decoration:none;color:var(--txt);padding:14px;border:2px solid var(--cardb)">
     <b style="font-size:17px">[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b>
-    <div style="height:11px;border-radius:99px;background:var(--ring);overflow:hidden;margin:10px 0 4px"><i style="display:block;height:100%;width:${pr}%;border-radius:99px;background:linear-gradient(90deg,#f97316,#fb923c)"></i></div>
+    <div style="height:11px;border-radius:99px;background:var(--ring);overflow:hidden;margin:10px 0 4px"><i style="display:block;height:100%;width:${pr}%;border-radius:99px;background:linear-gradient(90deg,#FFC800,#FFD84D)"></i></div>
     <div class="mut">${a} / ${t} jam · sisa ${Math.max(0, t - a)} · terakhir ${tkE(tkTglPanjang(r.tgl))}</div>
     <div style="color:var(--acc);font-weight:800;margin-top:8px">Pilih pekerjaan ini ›</div>
   </a>`;

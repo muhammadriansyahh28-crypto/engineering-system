@@ -30,7 +30,7 @@ export async function GET(req) {
     no++; const rs = r.keterangan === 'Selesai', a = +r.akumulasi_jam || 0, t = +r.target_jam || 0;
     return `<div class="ev"><div class="dot ${rs ? 's' : no === 1 ? 'b' : ''}"></div>
     <div class="card" style="padding:13px;margin:0;${rs ? 'border-color:#10b981' : ''}">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><span class="tag ${rs ? '' : 'y'}" style="${no === 1 && !rs ? 'background:#e0f0fb;color:#1d6fa5' : ''}">${no === 1 ? 'Pekerjaan Baru' : 'Lanjutan ke-' + (no - 1)}</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><span class="tag ${rs ? '' : 'y'}" style="${no === 1 && !rs ? 'background:#FFF4C2;color:#8A6800' : ''}">${no === 1 ? 'Pekerjaan Baru' : 'Lanjutan ke-' + (no - 1)}</span>
         <span style="display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:800;background:var(--ikbg);color:var(--ikt)">${+r.waktu_progres || 0} jam</span></div>
       <b style="font-size:16px">${tkE(tkTglPanjang(r.tgl))}</b>
       <div class="mut" style="margin:4px 0">Total ${a > t ? `<b style="color:#dc2626">${a} jam (lebih ${a - t})</b>` : `${a} jam`} · <span class="${rs ? 'st-s' : 'st-p'}">${rs ? 'SELESAI ✓' : 'PROSES'}</span></div>
@@ -42,9 +42,9 @@ export async function GET(req) {
   let berikut = '';
   if (!sel) {
     let besok = tambahHariIso(last.tgl, 1); if (besok <= now.tanggal) besok = tambahHariIso(now.tanggal, 1);
-    berikut = `<div class="ev"><div class="dot" style="background:var(--bg);box-shadow:0 0 0 2px #0ea5e9;border-color:var(--bg)"></div>
-    <div class="card" style="padding:13px;margin:0;border:2px dashed #0ea5e9;background:var(--ikbg)">
-      <span class="tag" style="background:#0ea5e9;color:#fff">Berikutnya · Lanjutan ke-${no}</span>
+    berikut = `<div class="ev"><div class="dot" style="background:var(--bg);box-shadow:0 0 0 2px #B38600;border-color:var(--bg)"></div>
+    <div class="card" style="padding:13px;margin:0;border:2px dashed #B38600;background:var(--ikbg)">
+      <span class="tag" style="background:#B38600;color:#fff">Berikutnya · Lanjutan ke-${no}</span>
       <div style="font-size:16px;font-weight:800;margin:8px 0 4px">${tkE(tkTglPanjang(besok))}</div>
       <div class="mut">Belum selesai (sisa ${Math.max(0, target - akum)} jam). Otomatis tersedia di <b>Pekerjaan Lanjutan</b>.</div></div></div>`;
   }
@@ -54,21 +54,21 @@ export async function GET(req) {
   const html = tkHead('Detail ' + kode) + `<style>
 .tl{position:relative;margin:4px 0 14px 14px;padding-left:24px;border-left:4px solid var(--cardb)}
 .ev{position:relative;margin-bottom:12px}
-.dot{position:absolute;left:-38px;top:16px;width:20px;height:20px;border-radius:50%;background:#f97316;border:4px solid var(--bg);box-shadow:0 0 0 2px #f97316}
-.dot.s{background:#10b981;box-shadow:0 0 0 2px #10b981}.dot.b{background:#0ea5e9;box-shadow:0 0 0 2px #0ea5e9}
+.dot{position:absolute;left:-38px;top:16px;width:20px;height:20px;border-radius:50%;background:#FFC800;border:4px solid var(--bg);box-shadow:0 0 0 2px #FFC800}
+.dot.s{background:#10b981;box-shadow:0 0 0 2px #10b981}.dot.b{background:#B38600;box-shadow:0 0 0 2px #B38600}
 .st-p{font-weight:800;color:#b45309}.st-s{font-weight:800;color:#047857}
 </style>
 <div class="tk-isi">
   ${tkBar('[' + kode + '] ' + last.jenis_pekerjaan, rows.length + ' hari kerja · target ' + target + ' jam', sel ? 'Selesai' : 'Proses', kembali)}
   <div class="card" style="padding:14px;${sel ? 'border:2px solid #10b981;background:var(--okbg)' : ''}">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:26px;color:${akum > target ? '#dc2626' : sel ? '#047857' : 'var(--acc)'}">${akum} <span style="font-size:15px">${sel ? 'jam' : '/ ' + target + ' jam'}</span></b><span class="tag ${sel ? '' : 'y'}">${sel ? 'SELESAI' : 'PROSES'}</span></div>
-    <div style="height:12px;border-radius:99px;background:var(--ring);overflow:hidden;margin-top:10px"><i style="display:block;height:100%;width:${pr}%;border-radius:99px;background:${sel ? '#10b981' : 'linear-gradient(90deg,#f97316,#fb923c)'}"></i></div>
+    <div style="height:12px;border-radius:99px;background:var(--ring);overflow:hidden;margin-top:10px"><i style="display:block;height:100%;width:${pr}%;border-radius:99px;background:${sel ? '#10b981' : 'linear-gradient(90deg,#FFC800,#FFD84D)'}"></i></div>
     <div class="mut" style="margin-top:6px">${sel ? 'Ditutup Selesai pada ' + tkE(tkTglPanjang(tglSelesai)) : 'Sisa ' + Math.max(0, target - akum) + ' jam'}</div>
   </div>
   <div class="judul-kecil">REKAM JEJAK PER HARI</div>
   <div class="tl">${jejak}${berikut}</div>
   ${lain}
-  ${bulanIni ? `<a class="btn" href="/teknisi-lanjutan?kode=${encodeURIComponent(kode)}" style="padding:17px;font-size:17px;background:linear-gradient(135deg,#0369a1,#0ea5e9)"><i class="fa-solid fa-play"></i> ${sel ? 'Tambah jam lanjutan (melebihi target)' : 'Lanjutan'}</a>` : ''}
+  ${bulanIni ? `<a class="btn" href="/teknisi-lanjutan?kode=${encodeURIComponent(kode)}" style="padding:17px;font-size:17px;background:linear-gradient(135deg,#1f2937,#374151)"><i class="fa-solid fa-play"></i> ${sel ? 'Tambah jam lanjutan (melebihi target)' : 'Lanjutan'}</a>` : ''}
   ${bisaHapus ? `<button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;margin-top:10px;padding:14px;font-size:15px" onclick='mintaHapus(${tkE(js(kode))}, ${tkE(js(last.jenis_pekerjaan))}, ${tkE(js(bln))}, ${thn}, ${rows.length}, ${akum})'><i class="fa-solid fa-trash-can"></i> Hapus pekerjaan ini</button>` : ''}
   <a class="btn abu" href="${kembali}" style="margin-top:10px"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
 </div>

@@ -32,7 +32,7 @@ export async function GET(req) {
       <div style="color:var(--acc);font-weight:700;font-size:14px;margin-top:8px">Lihat detail <i class="fa-solid fa-chevron-right"></i></div>
     </a>
     ${r.bisa_hapus ? `<div style="padding:0 14px 14px"><button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;padding:12px;font-size:14px" onclick='mintaHapus(${tkE(js(r.kode_pekerjaan))}, ${tkE(js(r.jenis_pekerjaan))}, ${tkE(js(bln))}, ${thn}, ${+r.hari || 0}, ${+r.jam || 0})'><i class="fa-solid fa-trash-can"></i> Hapus pekerjaan</button></div>` : ''}
-    ${bulanIni && !sel ? `<div style="padding:0 14px 14px"><a class="btn" href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}" style="background:linear-gradient(135deg,#0369a1,#0ea5e9);padding:15px;font-size:16px"><i class="fa-solid fa-play"></i> Lanjutan</a></div>` : ''}
+    ${bulanIni && !sel ? `<div style="padding:0 14px 14px"><a class="btn" href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}" style="background:linear-gradient(135deg,#1f2937,#374151);padding:15px;font-size:16px"><i class="fa-solid fa-play"></i> Lanjutan</a></div>` : ''}
   </div>`;
   }).join('');
   const html = tkHead('Riwayat Pekerjaan') + `<div class="tk-isi">

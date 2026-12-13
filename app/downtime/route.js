@@ -4,11 +4,12 @@
 import { q, qp } from '@/lib/db';
 import { h, js, qs, dmy, jam5, BULAN_NAMA, bacaPost, htmlRes, alihkan } from '@/lib/php';
 import { halaman, kepala } from '@/lib/kerangka';
-import { sesiAdmin, updateTercatat, kopLaporanCetak, namaPabrik } from '@/lib/fungsi';
+import { sesiAdmin, updateTercatat, kopLaporanCetak, namaPabrik, lineBaku } from '@/lib/fungsi';
 import { catatLog } from '@/lib/log';
 import { sekarangWita } from '@/lib/format';
 import { hitungDurasiMenit } from '@/lib/fungsi';
-import { produksiTersambung, downtimeProduksi, barisLaporan } from '@/lib/clients/production';
+import { produksiTersambung } from '@/lib/clients/production';
+import { ambilLaporanProduksi, setAnalisa, STATUS_GANGGU, STATUS_TIDAK } from '@/lib/produksi-laporan';
 
 export const dynamic = 'force-dynamic';
 const nl2br = (s) => h(s).replace(/\r?\n/g, '<br>\n');
@@ -58,6 +59,18 @@ export async function GET(req) {
   sql += ' ORDER BY r.tanggal_mulai ASC, r.waktu_mulai ASC NULLS FIRST';
   const semua = await qp(sql, params);
 
+  // Laporan dari Produksi yang statusnya Mengganggu / Tidak Mengganggu Produksi (diatur di Laporan Kerusakan Mesin 2) ikut masuk di sini
+  if (produksiTersambung()) {
+    try {
+      for (const p of await ambilLaporanProduksi(filterBulan, parseInt(filterTahun, 10) || now.tahun)) {
+        if (p.status !== STATUS_GANGGU && p.status !== STATUS_TIDAK) continue;
+        if (filterLine !== '' && lineBaku(filterLine) !== p.line) continue;
+        semua.push({ id_perbaikan: 'p:' + p.id, nama_unit: p.mesin, lokasi_line: p.line, tanggal_mulai: p.tglIso, tanggal_selesai: p.tglSelIso, waktu_mulai: p.mulai ? p.mulai + ':00' : null, waktu_selesai: p.selesai ? p.selesai + ':00' : null,
+          trouble: p.trouble, action: p.action, status: p.status, technician: p.teknisi, penyebab_masalah: p.penyebab, tindakan_pencegahan: p.pencegahan, dariProduksi: true });
+      }
+      semua.sort((a, b) => String(a.tanggal_mulai).localeCompare(String(b.tanggal_mulai)) || String(a.waktu_mulai ?? '').localeCompare(String(b.waktu_mulai ?? '')));
+    } catch { /* Produksi tidak terjangkau: tampilkan data Engineering saja */ }
+  }
   const ganggu = [], tidak = [];
   let menitGanggu = 0, menitTidak = 0;
   for (const r of semua) {
@@ -113,53 +126,13 @@ ${blok('DOWNTIME TIDAK MENGGANGGU PRODUKSI', tidak, true, menitTidak, 300, 'Tida
         <td style="text-align: center;">${dmy(r.tanggal_mulai)}</td><td style="text-align: center; font-weight: 600;">${h(r.nama_unit ?? '-')}</td>
         <td>${nl2br(r.trouble ?? '')}</td><td>${nl2br(r.action ?? '-')}</td><td style="text-align: center;">${jam5(r.waktu_mulai)}</td><td style="text-align: center;">${jam5(r.waktu_selesai)}</td>
         <td style="text-align: center; font-weight: 700;">${r.durasi_menit}</td>
-        <td>${nl2br(r.penyebab_masalah ?? '')}<div class="no-print"><button type="button" class="btn-edit-cell" onclick='bukaModalAnalisa(${Number(r.id_perbaikan)}, ${h(js(r.nama_unit ?? ''))}, ${h(js(r.penyebab_masalah ?? ''))}, ${h(js(r.tindakan_pencegahan ?? ''))})'><i class="fa-solid fa-pen"></i> Isi / Edit</button></div></td>
+        <td>${nl2br(r.penyebab_masalah ?? '')}<div class="no-print"><button type="button" class="btn-edit-cell" onclick='bukaModalAnalisa(${h(js(String(r.id_perbaikan)))}, ${h(js(r.nama_unit ?? ''))}, ${h(js(r.penyebab_masalah ?? ''))}, ${h(js(r.tindakan_pencegahan ?? ''))})'><i class="fa-solid fa-pen"></i> Isi / Edit</button></div></td>
         <td>${nl2br(r.tindakan_pencegahan ?? '')}</td><td style="text-align: center;">${h(r.technician ?? '-')}</td></tr>`).join('')
     : `<tr><td colspan="10" style="text-align: center; padding: 18px; color: #64748b;">Tidak ada data kerusakan berstatus <strong>${teksKosong}</strong> pada bulan ${BULAN_NAMA[filterBulan]} ${h(filterTahun)}.</td></tr>`}</tbody>
       <tfoot><tr><td colspan="2"></td><td colspan="2" style="text-transform: uppercase;">${totalLabel}</td><td colspan="2"></td>
         <td style="text-align: center; font-size: 13.5px; color: ${total > target ? '#dc2626' : '#000000'};">${total}</td><td></td><td style="text-align: center;">TARGET = ${target} MENIT</td><td></td></tr></tfoot>
     </table>
   </div>`;
-
-  // ---------- Pembanding: laporan mesin berhenti dari sistem Produksi (Line 1, API v1) ----------
-  // Hanya untuk dibandingkan, tidak dijumlah dengan tabel di atas dan tidak ikut Excel / cetak.
-  let panelProduksi = '';
-  const lineSatu = filterLine === '' || filterLine === 'LINE 1' || filterLine === 'Line 01';
-  if (lineSatu && produksiTersambung()) {
-    const thn = parseInt(filterTahun, 10) || now.tahun;
-    const dari = `${thn}-${filterBulan}-01`;
-    const sampai = `${thn}-${filterBulan}-${String(new Date(Date.UTC(thn, parseInt(filterBulan, 10), 0)).getUTCDate()).padStart(2, '0')}`;
-    const jamWita = (iso) => (iso ? new Date(iso).toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false }).replace('.', ':') : '-');
-    const tglWita = (iso) => dmy(new Date(Date.parse(iso) + 8 * 3600000).toISOString());
-    const angka = (n) => String(Math.round(Number(n || 0) * 10) / 10).replace('.', ',');
-    const strip = (v) => (v ? nl2br(v) : '-');
-    const judulP = `LAPORAN KERUSAKAN PRODUKSI ${filterLine === '' ? 'LINE 1' : filterLine.toUpperCase()} BULAN ${namaBulanUpper} ${h(filterTahun)}`;
-    try {
-      const { events } = await downtimeProduksi(dari, sampai);
-      const totalP = events.reduce((n, e) => n + Number(e.downtimeMin || 0), 0);
-      panelProduksi = `
-  <div class="downtime-sheet no-print">
-    <div class="sheet-title">${judulP}</div>
-    <p style="margin: 0 0 8px; font-size: 12.5px; color: #64748b;">Dicatat operator lewat aplikasi Laporan Downtime Produksi. Kolom Action = tindak lanjut (Pemeriksaan, Perbaikan, Penggantian, Penyetelan, Pembersihan, Pelumasan, Lainnya). Hanya pembanding: tidak dijumlah dengan tabel di atas.</p>
-    <table class="dt-table">
-      <thead><tr><th style="width: 40px;">No.</th><th style="width: 90px;">Tanggal</th><th style="width: 130px;">Location (Mesin)</th><th>Trouble</th><th>Action</th><th>Spare Part</th><th style="width: 58px;">Start</th><th style="width: 58px;">Finish</th><th style="width: 130px;">Status</th><th style="width: 110px;">Nama Teknisi</th><th>Remarks</th></tr></thead>
-      <tbody>${events.length ? events.map((e, i) => { const r = barisLaporan(e); return `<tr class="${i % 2 ? 'alt-blue' : 'alt-white'}">
-        <td style="text-align: center;">${i + 1}</td><td style="text-align: center;">${tglWita(e.stoppedAt)}</td><td style="text-align: center; font-weight: 600;">${h(e.machine)}</td>
-        <td>${strip(r.trouble)}</td><td>${strip(r.action)}</td><td>${strip(r.sparePart)}</td>
-        <td style="text-align: center;">${jamWita(e.handlingAt ?? e.stoppedAt)}</td><td style="text-align: center;">${e.openNow ? '<strong style="color: #dc2626;">Masih berhenti</strong>' : jamWita(e.resumedAt)}</td>
-        <td style="text-align: center;">${strip(r.status)}</td><td style="text-align: center;">${strip(r.teknisi)}</td><td>${strip(r.remarks)}</td></tr>`; }).join('')
-    : `<tr><td colspan="11" style="text-align: center; padding: 18px; color: #64748b;">Tidak ada laporan kerusakan dari Produksi pada bulan ${BULAN_NAMA[filterBulan]} ${h(filterTahun)}.</td></tr>`}</tbody>
-      <tfoot><tr><td colspan="6" style="text-transform: uppercase;">Total downtime laporan Produksi (${events.length} kejadian)</td><td colspan="2" style="text-align: center; font-size: 13.5px;">${angka(totalP)} menit</td><td colspan="3"></td></tr></tfoot>
-    </table>
-  </div>`;
-    } catch (err) {
-      panelProduksi = `
-  <div class="downtime-sheet no-print">
-    <div class="sheet-title">${judulP}</div>
-    <p style="margin: 0; padding: 14px; font-size: 13px; color: #64748b; text-align: center;">Data dari Produksi belum bisa dibaca: ${h(err.message)} Coba muat ulang halaman.</p>
-  </div>`;
-    }
-  }
 
   const isi = `${kepala(sesi, 'Laporan Downtime Kerusakan Mesin')}
 <div class="content-body">
@@ -182,7 +155,6 @@ ${blok('DOWNTIME TIDAK MENGGANGGU PRODUKSI', tidak, true, menitTidak, 300, 'Tida
   </div>
   ${tabel('DOWNTIME MENGGANGGU PRODUKSI', ganggu, false, menitGanggu, 400, 'Mengganggu Produksi', 'TOTAL DOWNTIME MENGGANGGU PRODUKSI')}
   ${tabel('DOWNTIME TIDAK MENGGANGGU PRODUKSI', tidak, true, menitTidak, 300, 'Tidak Mengganggu Produksi', 'TOTAL DOWNTIME TIDAK MENGGANGGU PRODUKSI')}
-  ${panelProduksi}
 </div>`;
 
   const akhir = `

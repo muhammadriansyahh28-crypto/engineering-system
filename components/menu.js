@@ -2,7 +2,7 @@
 export const MENU = [
   { id: 'kerusakan', judul: 'Kerusakan Mesin', ikon: 'fa-gear', sub: [
     ['Tampilan Awal & Grafik', '/kerusakan', 'fa-chart-pie'], ['Riwayat Permesinan', '/riwayat-mesin', 'fa-industry'],
-    ['Laporan Kerusakan Mesin', '/laporan', 'fa-file-lines'], ['Downtime', '/downtime', 'fa-stopwatch'], ['KPI MTTR / MTBF', '/kpi-kerusakan', 'fa-gauge-high']] },
+    ['Laporan Kerusakan Mesin', '/laporan', 'fa-file-lines'], ['Laporan Kerusakan Mesin 2', '/laporan-2', 'fa-cloud-arrow-down'], ['Downtime', '/downtime', 'fa-stopwatch'], ['KPI MTTR / MTBF', '/kpi-kerusakan', 'fa-gauge-high']] },
   { id: 'permintaan', judul: 'Permintaan Barang', ikon: 'fa-cart-flatbed', sub: [
     ['Unggah & Gabungkan PDF', '/permintaan-barang', 'fa-file-import'], ['Rekapan Permintaan & Beli Barang', '/permintaan-barang?tab=rekapan', 'fa-table-list']] },
   { id: 'workshop', judul: 'Workshop', ikon: 'fa-screwdriver-wrench', sub: [

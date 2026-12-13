@@ -222,3 +222,10 @@ body.panel-terlipat .ax-side{background-image:none}
 
 @media screen{.ax-banner{min-height:260px;padding-bottom:34px}.ax-copy{position:relative;z-index:2}}
 @media (max-width:700px){.ax-banner{background-size:auto 60%;background-position:right bottom}}
+
+/* ===== Tampilan HP (Admin): tidak boleh melebar melebihi layar ===== */
+@media (max-width:700px){
+  .ax-kh{flex-wrap:wrap}
+  .ax-rentang{flex-wrap:wrap}.ax-rentang button{padding:6px 11px}
+  .downtime-sheet,.kop-laporan-cetak{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}

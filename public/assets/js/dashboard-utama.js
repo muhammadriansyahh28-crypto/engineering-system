@@ -133,6 +133,20 @@ window.mantisSiap = window.mantisSiap || function (fn) { if (window.__mantisSuda
             try {
                 const doc = frame.contentDocument;
                 const win = frame.contentWindow;
+                // Dashboard 3D baru (layar penuh, #app): berdiri sendiri, tinggi tetap, tanpa CSS/panel tambahan
+                if (doc.getElementById('app')) {
+                    const atur = () => {
+                        const h = Math.max(560, Math.min(860, window.innerHeight - 110));
+                        frame.style.height = h + 'px';
+                        if (p3dSlides[p3dIdx] === slide) aturTinggiViewport();
+                    };
+                    atur();
+                    window.addEventListener('resize', atur);
+                    frame.classList.add('siap');
+                    slide.classList.add('siap');
+                    aturTinggiViewport();
+                    return;
+                }
                 if (!doc.getElementById('mantis-embed-css')) {
                     const st = doc.createElement('style');
                     st.id = 'mantis-embed-css';

@@ -17,7 +17,7 @@ const nl = (s) => h(s ?? '').replace(/\r?\n/g, '<br>');
 
 function kelasStatus(st) {
   const s = String(st ?? '').toLowerCase();
-  return s.includes('preventive') || s.includes('tidak') ? 'st-garis' : s.includes('ganggu') ? 'st-kuning' : 'st-navy';
+  return s.includes('preventive') || s.includes('tidak') ? 'st-garis' : s.includes('ganggu') ? 'st-kuning' : 'st-navy'; // Perbaikan/Perawatan/Pasang Baru = navy
 }
 
 async function ambil(bulan, tahun) {

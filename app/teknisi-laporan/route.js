@@ -27,25 +27,26 @@ export async function GET(req) {
   const baris = data.map((r, i) => {
     const st = String(r.status_pekerjaan ?? '').trim().toLowerCase(), target = +r.target_jam || 0, akum = +r.akumulasi_jam || 0;
     const selesai = target > 0 && akum >= target;
+    const [y, m, d] = String(r.tanggal).split('-');
     return `<tr>
-      <td class="c">${i + 1}</td><td class="c">${tkDmy(r.tanggal)}</td>
-      <td class="c p">${st === 'baru' ? 'P' : ''}</td><td class="c p">${st === 'lanjutan' ? 'P' : ''}</td>
-      <td class="jn">[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</td>
+      <td class="c">${i + 1}</td><td class="c">${d}/${m}<br><span class="th">${y}</span></td>
+      <td class="jn"><b>[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b>${r.uraian_pekerjaan ? `<div class="ur">${tkE(r.uraian_pekerjaan)}</div>` : ''}${r.teknisi && r.teknisi !== '-' ? `<div class="tk2">${tkE(r.teknisi)}</div>` : ''}</td>
+      <td class="c bl"><span class="${st === 'baru' ? 'bb' : 'bl2'}">${st === 'baru' ? 'Baru' : 'Lanj.'}</span></td>
       <td class="c">${target}</td><td class="c">${+r.waktu_progres || 0}</td><td class="c p">${akum}</td><td class="c">${akum > target ? '+' + (akum - target) : '-'}</td>
-      <td class="ur">${tkE(r.uraian_pekerjaan)}</td>
-      <td class="c"><span class="tag ${selesai ? '' : 'y'}">${selesai ? 'Selesai' : 'Proses'}</span></td>
-      <td class="c">${tkE(r.teknisi || '-')}</td></tr>`;
+      <td class="c"><span class="ket ${selesai ? 's' : 'y'}">${selesai ? 'Selesai' : 'Proses'}</span></td></tr>`;
   }).join('');
 
   const html = tkHead('Laporan Pekerjaan Workshop') + `<style>
-.tw{overflow:auto;border:1px solid var(--cardb);border-radius:14px;background:var(--card);box-shadow:var(--sh);-webkit-overflow-scrolling:touch;max-height:68vh}
-table.lap{border-collapse:separate;border-spacing:0;min-width:900px;width:100%;font-size:13px}
-table.lap th{position:sticky;top:0;z-index:2;background:#FFF4C2;color:#7a5c00;font-weight:800;padding:9px 8px;border-bottom:2px solid #FFC800;border-right:1px solid #f4e7ad;text-align:center;line-height:1.2}
-table.lap th.sub{top:36px}
-table.lap td{padding:9px 8px;border-bottom:1px solid #f4edc8;border-right:1px solid #faf3d3;vertical-align:middle}
+.tw{border:1px solid var(--cardb);border-radius:12px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+table.lap{border-collapse:collapse;table-layout:fixed;width:100%;font-size:11px;line-height:1.25}
+table.lap th{background:#FFF4C2;color:#7a5c00;font-weight:800;padding:6px 2px;border-bottom:2px solid #FFC800;text-align:center;font-size:10px;line-height:1.15}
+table.lap td{padding:6px 3px;border-bottom:1px solid #f1e8bd;vertical-align:middle;word-wrap:break-word;overflow-wrap:anywhere}
 table.lap tr:nth-child(even) td{background:#fffcf0}
-table.lap td.c{text-align:center;white-space:nowrap;color:var(--mut)}table.lap td.p{font-weight:800;color:var(--txt)}
-table.lap td.jn{font-weight:800;min-width:210px}table.lap td.ur{color:var(--mut);min-width:200px}
+table.lap td.c{text-align:center;color:var(--mut)}table.lap td.p{font-weight:800;color:var(--txt)}
+table.lap td.jn{padding-left:5px}table.lap td.jn b{font-size:11.5px;color:var(--txt)}
+.ur{color:var(--mut);font-size:10.5px;margin-top:2px}.tk2{color:#9a7400;font-size:10px;font-weight:700;margin-top:1px}.th{font-size:9px;color:#9ca3af}
+.bb{background:#FFC800;color:#111;border-radius:6px;padding:2px 4px;font-weight:800;font-size:9.5px;display:inline-block}.bl2{background:#e5e7eb;color:#374151;border-radius:6px;padding:2px 4px;font-weight:800;font-size:9.5px;display:inline-block}
+.ket{border-radius:6px;padding:2px 3px;font-weight:800;font-size:9.5px;display:inline-block}.ket.s{background:#d1fae5;color:#047857}.ket.y{background:#FFF1B8;color:#8A6800}
 </style>
 <div class="tk-isi">
   ${tkBar('Laporan Pekerjaan Workshop', 'CATATAN PEKERJAAN WORKSHOP - BULAN ' + BULAN_NAMA[bln].toUpperCase() + ' ' + thn, nKode + ' pekerjaan · ' + jam + ' jam', '/teknisi-beranda')}
@@ -58,11 +59,11 @@ table.lap td.jn{font-weight:800;min-width:210px}table.lap td.ur{color:var(--mut)
     <div class="card" style="text-align:center;margin:0"><div class="angka">${nKode - nSelesai}</div><div class="mut">Proses</div></div>
     <div class="card" style="text-align:center;margin:0"><div class="angka">${jam}</div><div class="mut">Total jam</div></div>
   </div>
-  <div class="mut" style="margin-bottom:8px"><i class="fa-solid fa-eye"></i> Hanya untuk dilihat. Geser tabel ke kanan untuk kolom lainnya. Untuk menambah jam gunakan <b>Pekerjaan Lanjutan</b>; perubahan tercatat di <a href="/teknisi-riwayat" style="color:var(--acc);font-weight:700">Riwayat</a>.</div>
+  <div class="mut" style="margin-bottom:8px"><i class="fa-solid fa-eye"></i> Hanya untuk dilihat. Tgt = target, Akum = akumulasi, +/- = selisih (semua dalam jam). Untuk menambah jam gunakan <b>Pekerjaan Lanjutan</b>; perubahan tercatat di <a href="/teknisi-riwayat" style="color:var(--acc);font-weight:700">Riwayat</a>.</div>
   <div class="tw"><table class="lap">
-    <thead><tr><th rowspan="2">No.</th><th rowspan="2">Hari / Tanggal</th><th colspan="2">Status</th><th rowspan="2">Jenis Pekerjaan</th><th rowspan="2">Target (Jam)</th><th colspan="3">Progres</th><th rowspan="2">Uraian Pengerjaan</th><th rowspan="2">Keterangan</th><th rowspan="2">Teknisi</th></tr>
-    <tr><th class="sub">Baru</th><th class="sub">Lanjutan</th><th class="sub">Waktu (Jam)</th><th class="sub">Akumulasi</th><th class="sub">Selisih</th></tr></thead>
-    <tbody>${baris || '<tr><td colspan="12" class="c" style="padding:22px">Belum ada catatan pekerjaan pada bulan ini.</td></tr>'}</tbody>
+    <colgroup><col style="width:6%"><col style="width:11%"><col><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:13%"></colgroup>
+    <thead><tr><th>No.</th><th>Tanggal</th><th>Jenis Pekerjaan<br>/ Uraian</th><th>Status</th><th>Tgt</th><th>Jam</th><th>Akum</th><th>+/-</th><th>Ket.</th></tr></thead>
+    <tbody>${baris || '<tr><td colspan="9" class="c" style="padding:22px">Belum ada catatan pekerjaan pada bulan ini.</td></tr>'}</tbody>
   </table></div>
 </div>
 ` + tkNav('laporan');

@@ -29,11 +29,16 @@ export async function GET(req) {
     const selesai = target > 0 && akum >= target;
     const [y, m, d] = String(r.tanggal).split('-');
     return `<tr>
-      <td class="c">${i + 1}</td><td class="c">${d}/${m}<br><span class="th">${y}</span></td>
-      <td class="jn"><b>[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b>${r.uraian_pekerjaan ? `<div class="ur">${tkE(r.uraian_pekerjaan)}</div>` : ''}${r.teknisi && r.teknisi !== '-' ? `<div class="tk2">${tkE(r.teknisi)}</div>` : ''}</td>
-      <td class="c bl"><span class="${st === 'baru' ? 'bb' : 'bl2'}">${st === 'baru' ? 'Baru' : 'Lanj.'}</span></td>
-      <td class="c">${target}</td><td class="c">${+r.waktu_progres || 0}</td><td class="c p">${akum}</td><td class="c">${akum > target ? '+' + (akum - target) : '-'}</td>
-      <td class="c"><span class="ket ${selesai ? 's' : 'y'}">${selesai ? 'Selesai' : 'Proses'}</span></td></tr>`;
+      <td class="c">${d}/${m}<br><span class="th">${y}</span></td>
+      <td class="jn"><b>[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b></td>
+      <td class="c"><span class="ket ${selesai ? 's' : 'y'}">${selesai ? 'Selesai' : 'Proses'}</span><br><button type="button" class="dtl" onclick="var x=document.getElementById('dt${i}');x.style.display=x.style.display==='table-row'?'none':'table-row'">Lihat detail</button></td></tr>
+      <tr id="dt${i}" style="display:none"><td colspan="3" class="dd">
+        ${r.uraian_pekerjaan ? `<div><span>Uraian</span> ${tkE(r.uraian_pekerjaan)}</div>` : ''}
+        ${r.teknisi && r.teknisi !== '-' ? `<div><span>Teknisi</span> ${tkE(r.teknisi)}</div>` : ''}
+        <div><span>Status</span> ${st === 'baru' ? 'Baru' : 'Lanjutan'}</div>
+        <div><span>Target</span> ${target} jam</div><div><span>Jam pekerjaan</span> <b>${+r.waktu_progres || 0} jam</b></div>
+        <div><span>Akumulasi</span> ${akum} jam</div><div><span>Selisih</span> ${akum > target ? '+' + (akum - target) + ' jam' : '-'}</div>
+      </td></tr>`;
   }).join('');
 
   const html = tkHead('Laporan Pekerjaan Workshop') + `<style>
@@ -47,6 +52,8 @@ table.lap td.jn{padding-left:5px}table.lap td.jn b{font-size:11.5px;color:var(--
 .ur{color:var(--mut);font-size:10.5px;margin-top:2px}.tk2{color:#9a7400;font-size:10px;font-weight:700;margin-top:1px}.th{font-size:9px;color:#9ca3af}
 .bb{background:#FFC800;color:#111;border-radius:6px;padding:2px 4px;font-weight:800;font-size:9.5px;display:inline-block}.bl2{background:#e5e7eb;color:#374151;border-radius:6px;padding:2px 4px;font-weight:800;font-size:9.5px;display:inline-block}
 .ket{border-radius:6px;padding:2px 3px;font-weight:800;font-size:9.5px;display:inline-block}.ket.s{background:#d1fae5;color:#047857}.ket.y{background:#FFF1B8;color:#8A6800}
+.dtl{margin-top:4px;border:1px solid #FFC800;background:#fff;color:#7a5c00;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:800}
+td.dd{background:#fffcf0!important;font-size:11.5px;text-align:left;color:var(--txt)}td.dd div{padding:2px 0}td.dd span{display:inline-block;min-width:92px;color:var(--mut)}
 </style>
 <div class="tk-isi">
   ${tkBar('Laporan Pekerjaan Workshop', 'CATATAN PEKERJAAN WORKSHOP - BULAN ' + BULAN_NAMA[bln].toUpperCase() + ' ' + thn, nKode + ' pekerjaan · ' + jam + ' jam', '/teknisi-beranda')}
@@ -59,11 +66,10 @@ table.lap td.jn{padding-left:5px}table.lap td.jn b{font-size:11.5px;color:var(--
     <div class="card" style="text-align:center;margin:0"><div class="angka">${nKode - nSelesai}</div><div class="mut">Proses</div></div>
     <div class="card" style="text-align:center;margin:0"><div class="angka">${jam}</div><div class="mut">Total jam</div></div>
   </div>
-  <div class="mut" style="margin-bottom:8px"><i class="fa-solid fa-eye"></i> Hanya untuk dilihat. Tgt = target, Akum = akumulasi, +/- = selisih (semua dalam jam). Untuk menambah jam gunakan <b>Pekerjaan Lanjutan</b>; perubahan tercatat di <a href="/teknisi-riwayat" style="color:var(--acc);font-weight:700">Riwayat</a>.</div>
   <div class="tw"><table class="lap">
-    <colgroup><col style="width:6%"><col style="width:11%"><col><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:13%"></colgroup>
-    <thead><tr><th>No.</th><th>Tanggal</th><th>Jenis Pekerjaan<br>/ Uraian</th><th>Status</th><th>Tgt</th><th>Jam</th><th>Akum</th><th>+/-</th><th>Ket.</th></tr></thead>
-    <tbody>${baris || '<tr><td colspan="9" class="c" style="padding:22px">Belum ada catatan pekerjaan pada bulan ini.</td></tr>'}</tbody>
+    <colgroup><col style="width:16%"><col><col style="width:27%"></colgroup>
+    <thead><tr><th>Tanggal</th><th>Jenis Pekerjaan</th><th>Ket.</th></tr></thead>
+    <tbody>${baris || '<tr><td colspan="3" class="c" style="padding:22px">Belum ada catatan pekerjaan pada bulan ini.</td></tr>'}</tbody>
   </table></div>
 </div>
 ` + tkNav('laporan');

@@ -43,8 +43,6 @@ export async function GET(req) {
     <a class="btn-besar b" href="/teknisi-lanjutan">${tertunda ? `<span class="bdg">${tertunda}</span>` : ''}<i class="fa-solid fa-play"></i><b>PEKERJAAN LANJUTAN</b><small>Meneruskan kerjaan sebelumnya</small></a>
     <div class="card" style="text-align:center;font-size:16px">Tersimpan hari ini: <b>${Number(s.n)} pekerjaan</b> · <b>${Number(s.jam)} jam</b></div>
     ${list.map((h) => `<div class="item"><div class="ic"><i class="fa-solid fa-${h.keterangan === 'Selesai' ? 'circle-check' : 'gears'}"></i></div><div style="flex:1;min-width:0"><b style="font-size:14px">[${tkE(h.kode_pekerjaan)}] ${tkE(h.jenis_pekerjaan)}</b><div class="mut">+${+h.waktu_progres || 0} jam${h.tgl !== now.tanggal ? ' · untuk ' + tkE(tkTglPanjang(h.tgl)) : ' hari ini'}</div></div><span class="tag ${h.keterangan === 'Selesai' ? '' : 'y'}">${tkE(h.keterangan)}</span></div>`).join('')}
-    <a class="btn abu" href="/teknisi-laporan" style="padding:18px;font-size:17px;margin-bottom:10px"><i class="fa-solid fa-table-list"></i>&nbsp; Laporan Pekerjaan Workshop</a>
-    <a class="btn abu" href="/teknisi-riwayat" style="padding:18px;font-size:17px"><i class="fa-solid fa-clipboard-list"></i>&nbsp; Riwayat Pekerjaan</a>
   </div>
 </div>
 ` + tkNav('beranda');

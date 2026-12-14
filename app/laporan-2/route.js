@@ -126,9 +126,6 @@ export async function GET(req) {
       <button onclick="window.print()" class="btn-action" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><i class="fa-solid fa-file-pdf"></i> Cetak PDF</button>
     </div>
   </div>
-  <div class="panel no-print" style="margin-bottom:14px;padding:12px 16px;font-size:13px;background:rgba(255,200,0,.10);border:1px solid #FFC800;border-radius:10px;">
-    <i class="fa-solid fa-link" style="color:#B38600"></i> Data ditarik <b>otomatis</b> dari aplikasi Produksi setiap halaman dibuka. Klik <i class="fa-solid fa-pen"></i> untuk mengubah. Bila <b>Status</b> diubah menjadi <b>Mengganggu Produksi</b> / <b>Tidak Mengganggu Produksi</b>, laporan otomatis masuk ke menu <a href="/downtime?bulan=${bulan}&tahun=${tahun}"><b>Downtime</b></a> sesuai statusnya. Jam <b>Start</b> = saat Engineering mulai menangani.
-  </div>
   <div class="panel app-card-view">
     <div class="print-kop-container">${kopExcel('LAPORAN KERUSAKAN PRODUKSI ' + labelLineKop(line), [['No. Dok.', 'FR-ENG-PS05-04'], ['Tgl. Pembuatan', '18-Mei-22'], ['Revisi', '1'], ['Halaman', '1 dari 1']], [{ html: 'BULAN ' + h(namaBulan + ' ' + tahun) }])}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px;">

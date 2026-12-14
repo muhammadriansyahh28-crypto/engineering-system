@@ -108,18 +108,39 @@ gambar();
   list.sort((a, b) => b.tanpa - a.tanpa || String(a.kode_pekerjaan).localeCompare(String(b.kode_pekerjaan), undefined, { numeric: true, sensitivity: 'base' }));
   const kartu = list.map((r) => {
     const t = +r.target_jam || 0, a = +r.akumulasi_jam || 0, pr = t > 0 ? Math.min(100, Math.round((a * 100) / t)) : 0;
-    return `<a class="card" href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}${tq}" style="display:block;text-decoration:none;color:var(--txt);padding:14px;border:2px solid var(--cardb)">
-    ${r.level ? `<span class="tag" style="margin-bottom:6px;background:${r.level === 'lewat' ? '#fee2e2' : r.level === 'h4' ? '#FFE0B2' : '#FFF4C2'};color:${r.level === 'lewat' ? '#b91c1c' : '#8A4B00'}"><i class="fa-solid fa-bell"></i> ${r.tanpa} hari belum diinput${r.level === 'lewat' ? ' · lewat batas' : r.level === 'h4' ? ' · batas terakhir' : ' · besok batas'}</span><br>` : `<span class="mut" style="font-size:12px">${r.tanpa === 0 ? 'Sudah diinput hari ini' : r.tanpa + ' hari belum diinput'}</span><br>`}<b style="font-size:17px">[${tkE(r.kode_pekerjaan)}] ${tkE(r.jenis_pekerjaan)}</b>
-    <div style="height:11px;border-radius:99px;background:var(--ring);overflow:hidden;margin:10px 0 4px"><i style="display:block;height:100%;width:${pr}%;border-radius:99px;background:linear-gradient(90deg,#FFC800,#FFD84D)"></i></div>
-    <div class="mut">${a} / ${t} jam · sisa ${Math.max(0, t - a)} · terakhir ${tkE(tkTglPanjang(r.tgl))}</div>
-    <div style="color:var(--acc);font-weight:800;margin-top:8px">Pilih pekerjaan ini ›</div>
-  </a>`;
+    const sisa = Math.max(0, t - a), kd = tkE(r.kode_pekerjaan);
+    return `<div class="card kj" data-kode="${kd}" data-cari="${tkE((r.kode_pekerjaan + ' ' + r.jenis_pekerjaan).toLowerCase())}" style="padding:14px;border:2px solid var(--cardb)">
+    ${r.level ? `<span class="tag" style="margin-bottom:6px;background:${r.level === 'lewat' ? '#fee2e2' : r.level === 'h4' ? '#FFE0B2' : '#FFF4C2'};color:${r.level === 'lewat' ? '#b91c1c' : '#8A4B00'}"><i class="fa-solid fa-bell"></i> ${r.tanpa} hari belum diinput${r.level === 'lewat' ? ' · lewat batas' : r.level === 'h4' ? ' · batas terakhir' : ' · besok batas'}</span><br>` : `<span class="mut" style="font-size:12px">${r.tanpa === 0 ? 'Sudah diinput hari ini' : r.tanpa + ' hari belum diinput'}</span><br>`}<a href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}${tq}" style="text-decoration:none;color:var(--txt);display:block"><b style="font-size:17px">[${kd}] ${tkE(r.jenis_pekerjaan)}</b></a>
+    <div style="height:11px;border-radius:99px;background:var(--ring);overflow:hidden;margin:10px 0 4px"><i class="bar" style="display:block;height:100%;width:${pr}%;border-radius:99px;background:linear-gradient(90deg,#FFC800,#FFD84D)"></i></div>
+    <div class="mut inf">${a} / ${t} jam · sisa ${sisa} · terakhir ${tkE(tkTglPanjang(r.tgl))}</div>
+    <div class="jrow" style="margin-top:10px;gap:6px">${[1, 2, 4, 8].map((n) => `<button type="button" class="jb" data-cepat="${n}">+${n}</button>`).join('')}${sisa > 0 && ![1, 2, 4, 8].includes(sisa) && sisa <= 24 ? `<button type="button" class="jb" data-cepat="${sisa}" style="background:#d1fae5;color:#047857">Selesai +${sisa}</button>` : ''}</div>
+    <a href="/teknisi-lanjutan?kode=${encodeURIComponent(r.kode_pekerjaan)}${tq}" style="color:var(--acc);font-weight:800;margin-top:6px;display:block;text-decoration:none">Atur detail / uraian ›</a>
+  </div>`;
   }).join('');
   return htmlRes(tkHead('Pekerjaan Lanjutan') + tkCssInput() + `<div class="tk-isi">
   ${tkBar('Pekerjaan Lanjutan', 'Ketuk pekerjaan yang dilanjutkan', list.length + ' belum selesai', '/teknisi-beranda')}
   ${tkChipTanggal(tgl, hariIni)}
   ${list.length ? '' : '<div class="card mut" style="text-align:center;padding:26px 14px">Tidak ada pekerjaan yang belum selesai.<br>Gunakan <b>Pekerjaan Baru</b> di beranda.</div>'}
-  ${kartu}
+  ${list.length > 4 ? '<input id="cari" type="search" placeholder="Cari kode / nama pekerjaan…" style="margin-bottom:10px">' : ''}
+  <div class="mut" style="margin-bottom:8px">Ketuk <b>+jam</b> untuk langsung menyimpan tanpa membuka halaman lain. Salah ketuk? tekan BATAL.</div>
+  <div id="daftar">${kartu}</div>
 </div>
+` + tkToast() + tkJsBersama() + `<script>
+const cari = $('cari'); if (cari) cari.addEventListener('input', () => { const q = cari.value.trim().toLowerCase(); document.querySelectorAll('.kj').forEach(k => k.style.display = !q || k.dataset.cari.includes(q) ? '' : 'none'); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-cepat]'); if (!b || b.disabled) return;
+  const k = b.closest('.kj'), n = +b.dataset.cepat; b.disabled = true;
+  const j = await kirim({aksi:'lanjut_simpan', tanggal:TGL_ISO, kode:k.dataset.kode, jam:n, target:0, uraian:''});
+  b.disabled = false; if (!j) return;
+  if (!j.ok) { toast(j.pesan || 'Gagal menyimpan', [], 'err'); return; }
+  if (j.offline) { toast('Tersimpan di HP (tidak ada sinyal), terkirim otomatis saat sinyal kembali · +' + n + ' jam [' + k.dataset.kode + ']', [], 'ok'); return; }
+  const i = j.job, pr = i.target > 0 ? Math.min(100, Math.round(i.akum * 100 / i.target)) : 0;
+  k.querySelector('.bar').style.width = pr + '%'; k.querySelector('.inf').textContent = i.akum + ' / ' + i.target + ' jam · sisa ' + Math.max(0, i.target - i.akum);
+  if (i.selesai) { toast('Selesai! [' + i.kode + '] ' + i.akum + ' dari ' + i.target + ' jam', j.ids, 'ok'); k.style.opacity = .45; k.querySelectorAll('button').forEach(x => x.disabled = true); }
+  else toast('Tersimpan [' + i.kode + '] +' + n + ' jam → ' + i.akum + ' / ' + i.target, j.ids);
+});
+function sesudahBatal(){ location.reload(); }
+</script>
 ` + tkNav('beranda'));
+
 }

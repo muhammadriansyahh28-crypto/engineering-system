@@ -18,6 +18,21 @@ window.mantisSiap = window.mantisSiap || function (fn) {
     };
     document.addEventListener('keydown', e => { if (e.key === 'Escape') window.mantisToggleMenu(false); });
 
+    // ---------- 1a. SIDEBAR BISA DILIPAT / DIBUKA (semua halaman admin yang punya .sidebar) ----------
+    (function () {
+        const sb = document.querySelector('.sidebar'); if (!sb || document.getElementById('tombolSidebar')) return;
+        const KUNCI = 'mantis_sidebar_tutup', b = document.body;
+        const atur = (tutup) => { b.classList.toggle('sidebar-tutup', tutup); try { localStorage.setItem(KUNCI, tutup ? '1' : '0'); } catch (e) {} window.dispatchEvent(new Event('resize')); };
+        try { if (localStorage.getItem(KUNCI) === '1') b.classList.add('sidebar-tutup'); } catch (e) {}
+        const t = document.createElement('button');
+        t.type = 'button'; t.id = 'tombolSidebar'; t.className = 'tombol-sidebar'; t.title = 'Lipat / buka menu samping';
+        t.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+        t.addEventListener('click', () => atur(!b.classList.contains('sidebar-tutup')));
+        b.appendChild(t);
+        // saat terlipat, klik ikon grup menu = buka kembali sidebar
+        sb.addEventListener('click', (e) => { if (b.classList.contains('sidebar-tutup') && e.target.closest('.nav-group-title')) atur(false); }, true);
+    })();
+
     // ---------- 1b. GANTI TEMA GELAP / TERANG (disimpan per akun) ----------
     window.mantisGantiTema = function () {
         const terang = !document.documentElement.classList.contains('tema-terang');

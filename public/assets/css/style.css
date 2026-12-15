@@ -569,7 +569,7 @@ input.flatpickr-input[readonly] { cursor: pointer; }
 /* Nama sistem DIGITAL-ENGINEERING lebih panjang: muat 1 baris */
 .sidebar-brand-teks span { font-size: 15px !important; white-space: nowrap; letter-spacing: .2px; }
 
-/* ==================== SIDEBAR BISA DITUTUP (layar lebar) ==================== */
+/* ==================== SIDEBAR BISA DILIPAT (layar lebar): rel ikon 78px, sama seperti panel di /app ==================== */
 .tombol-sidebar { display: none; }
 @media screen and (min-width: 1025px) {
     .tombol-sidebar {
@@ -577,12 +577,22 @@ input.flatpickr-input[readonly] { cursor: pointer; }
         width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 1px solid #FFC800; background: #fff; color: #8A6800;
         box-shadow: 0 2px 8px rgba(0,0,0,.25); font-size: 12px; transition: left .25s ease;
     }
-    .sidebar { transition: transform .25s ease; }
+    .sidebar { transition: width .25s ease; overflow-x: hidden; }
     .main-content { transition: margin-left .25s ease; }
-    body.sidebar-tutup .sidebar { transform: translateX(-100%); }
-    body.sidebar-tutup .main-content { margin-left: 0; }
-    body.sidebar-tutup .tombol-sidebar { left: 12px; }
+    body.sidebar-tutup .sidebar { width: 78px; }
+    body.sidebar-tutup .main-content { margin-left: 78px; }
+    body.sidebar-tutup .tombol-sidebar { left: 64px; }
     body.sidebar-tutup .tombol-sidebar i { transform: rotate(180deg); }
-    body.sidebar-tutup .main-content > header { padding-left: 56px; }
+    body.sidebar-tutup .sidebar-brand { justify-content: center; padding: 22px 0; }
+    body.sidebar-tutup .sidebar-brand-teks,
+    body.sidebar-tutup .nav-item span,
+    body.sidebar-tutup .nav-group-title .group-label > span:first-of-type,
+    body.sidebar-tutup .nav-group-title .arrow-icon,
+    body.sidebar-tutup .nav-group-title > i,
+    body.sidebar-tutup .nav-submenu { display: none !important; }
+    body.sidebar-tutup .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+    body.sidebar-tutup .nav-group-title { justify-content: center; padding-left: 0; padding-right: 0; }
+    body.sidebar-tutup .nav-group-title .group-label { justify-content: center; gap: 4px; }
 }
 @media print { .tombol-sidebar { display: none !important; } }
+html.dalam-tab .tombol-sidebar { display: none !important; }

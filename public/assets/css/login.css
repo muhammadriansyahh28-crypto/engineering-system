@@ -11,7 +11,7 @@ body{background:#fff;color:var(--tx);overflow-x:hidden;min-height:100vh;position
 .kuning1{position:fixed;right:-8%;top:-18%;width:58%;height:78%;background:linear-gradient(135deg,var(--y2),var(--y));transform:skewX(-18deg);border-radius:0 0 0 80px;opacity:.96}
 .kuning2{position:fixed;right:22%;top:-10%;width:16%;height:56%;background:linear-gradient(135deg,#FFF1B3,#FFE680);transform:skewX(-18deg);opacity:.75}
 .kuning3{position:fixed;right:6%;bottom:-24%;width:62%;height:34%;background:linear-gradient(135deg,var(--y),var(--y2));transform:skewX(-18deg) rotate(-3deg);opacity:.95}
-.kuning4{position:fixed;left:32%;bottom:-18%;width:28%;height:22%;background:linear-gradient(135deg,#FFF1B3,#FFE680);transform:skewX(-18deg);opacity:.8}
+.kuning4{position:fixed;left:42%;bottom:-18%;width:28%;height:22%;background:linear-gradient(135deg,#FFF1B3,#FFE680);transform:skewX(-18deg);opacity:.8}
 .atas{position:absolute;left:5.4%;top:5.5%;display:flex;align-items:center;gap:22px;z-index:3}
 .atas img{height:68px;width:auto;display:block}
 .atas .sp{width:1px;height:62px;background:#C9CFDB}
@@ -20,8 +20,8 @@ body{background:#fff;color:var(--tx);overflow-x:hidden;min-height:100vh;position
 .eyebrow:after{content:"";width:100px;height:4px;border-radius:4px;background:var(--y)}
 .hero h1{font-size:clamp(38px,4.4vw,66px);line-height:1.04;font-weight:800;margin:20px 0 14px;letter-spacing:-1.2px}
 .hero p{display:inline-block;font-size:clamp(17px,1.5vw,23px);color:#2A3347;background:rgba(255,255,255,.94);padding:10px 22px 10px 18px;border-radius:99px;border-left:6px solid var(--y);box-shadow:0 6px 18px rgba(15,23,42,.12)}.hero p b{color:#F0B400;font-weight:800}
-.nilai{position:absolute;left:5.4%;bottom:2.2%;display:flex;gap:26px;align-items:center;z-index:3;font-weight:600;font-size:15px}
-.nilai span{display:flex;align-items:center;gap:10px}.nilai i{color:#E8A900;font-size:24px}.nilai .g{width:1px;height:30px;background:#D3D8E3}
+.nilai{position:absolute;left:5.4%;bottom:2.2%;display:flex;gap:16px;align-items:center;z-index:3;font-weight:600;font-size:15px}
+.nilai span{display:flex;align-items:center;gap:10px}.nilai i{color:#E8A900;font-size:22px}.nilai .g{width:1px;height:30px;background:#D3D8E3}
 .hak{position:absolute;right:4.5%;bottom:2.2%;font-size:13px;color:#4B5568;z-index:3}
 /* ----- kartu login ----- */
 .kartu{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(500px,38vw);min-width:380px;background:#fff;border-radius:30px;padding:46px 48px 38px;

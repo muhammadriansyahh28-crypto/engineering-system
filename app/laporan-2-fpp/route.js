@@ -71,10 +71,10 @@ export async function GET(req) {
     const sg = f.signatures || [], jml = sg.filter(sudah).length;
     return `<tr>
       <td style="text-align:center;font-weight:700">${i + 1}</td>
+      <td style="text-align:center"><a href="/laporan-2-fpp?bulan=${bulan}&tahun=${tahun}&cetak=${encodeURIComponent(f.id)}" target="_blank" title="Cetak FPP" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;border:1px solid rgba(148,163,184,.55);border-radius:8px;color:inherit;text-decoration:none"><i class="fa-solid fa-print"></i></a></td>
       <td style="white-space:nowrap"><b>${dmy(f.tanggal)}</b><div style="font-size:12px;color:var(--text-muted);margin-top:2px">${h(f.nomor)}</div></td>
       <td><b>${h(f.mesin)}</b><div style="font-size:12px;color:var(--text-muted);margin-top:2px">${h([f.line, f.pemohon || f.bagian].filter(Boolean).join(' · '))}</div></td>
-      <td><div style="display:flex;align-items:center;gap:0">${rantai(sg)}</div><div style="font-size:12px;margin-top:5px;color:${jml === sg.length && sg.length ? '#10b981' : '#d97706'}">${jml}/${sg.length} ditandatangani</div></td>
-      <td style="text-align:center"><a href="/laporan-2-fpp?bulan=${bulan}&tahun=${tahun}&cetak=${encodeURIComponent(f.id)}" target="_blank" title="Cetak FPP" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;border:1px solid rgba(148,163,184,.55);border-radius:8px;color:inherit;text-decoration:none"><i class="fa-solid fa-print"></i></a></td></tr>`;
+      <td><div style="display:flex;align-items:center;gap:0">${rantai(sg)}</div><div style="font-size:12px;margin-top:5px;color:${jml === sg.length && sg.length ? '#10b981' : '#d97706'}">${jml}/${sg.length} ditandatangani</div></td></tr>`;
   }).join('') : `<tr><td colspan="5" style="text-align:center;padding:30px">${galat ? 'Data dari Produksi belum bisa dibaca: ' + h(galat) : 'Tidak ada FPP untuk filter ini.'}</td></tr>`;
   const nLengkap = data.filter((f) => !lewat(f).length).length;
 
@@ -93,7 +93,7 @@ export async function GET(req) {
   <div class="panel">
     <h2 style="font-size:16px;color:#fff;margin:0 0 6px"><i class="fa-solid fa-file-signature" style="color:var(--sky)"></i> FPP ${BULAN_KAPITAL[bulan] || ''} ${tahun} <small style="font-weight:400;opacity:.7">(${data.length} form · ${nLengkap} lengkap · ${data.length - nLengkap} menunggu tanda tangan)</small></h2>
     <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Data diambil langsung dari Produksi setiap halaman dibuka, jadi tanda tangan yang baru masuk di Produksi otomatis ikut ter-update di sini dan di hasil cetak.</div>
-    <div style="overflow-x:auto"><table class="table-mantis tb-all" id="tabelLaporan" data-paginasi="mati"><thead><tr><th style="background:#FFFBEA !important;color:#9a6b00 !important;text-align:center;width:4%">No.</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;width:18%">Tanggal / No. FPP</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;">Mesin / Pemohon</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;width:28%">Tanda tangan</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;text-align:center;width:8%">Cetak</th></tr></thead><tbody>${baris}</tbody></table></div>
+    <div style="overflow-x:auto"><table class="table-mantis tb-all" id="tabelLaporan" data-paginasi="mati" style="width:100%;min-width:0"><thead><tr><th style="background:#FFFBEA !important;color:#9a6b00 !important;text-align:center;width:4%">No.</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;text-align:center;width:7%">Cetak</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;width:18%">Tanggal / No. FPP</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;">Mesin / Pemohon</th><th style="background:#FFFBEA !important;color:#9a6b00 !important;width:28%">Tanda tangan</th></tr></thead><tbody>${baris}</tbody></table></div>
   </div>
 </div>`;
   return htmlRes(await halaman({ req, sesi, judul: 'Form Permintaan Perbaikan (FPP)', head: '<link rel="stylesheet" href="/assets/css/hal/laporan.css?v=1">', isi }));

@@ -64,18 +64,18 @@ export async function GET(req) {
   const opsiTtd = [['', 'Semua status tanda tangan'], ['lengkap', 'Tanda tangan LENGKAP'], ['belum', 'Belum lengkap']]
     .concat((data.length ? peranAda : [['kabid_peminta', 'Kabid Peminta'], ['kabid_penerima', 'Kabid Penerima'], ['management', 'Management']]).filter(([p]) => p !== 'pemohon').map(([p, j]) => ['belum:' + p, 'Belum TTD: ' + j]))
     .map(([v, l]) => `<option value="${h(v)}" ${ttd === v ? 'selected' : ''}>${h(l)}</option>`).join('');
-  const ikon = (s) => `<span title="${h(s.label)}${sudah(s) ? ' — ' + h(s.namaPejabat || s.nama || '') + ' · ' + h(s.tanggal || '') : ' — belum'}" style="display:inline-flex;align-items:center;gap:4px;margin:1px 4px 1px 0;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:700;background:${sudah(s) ? 'rgba(16,185,129,.18)' : 'rgba(148,163,184,.2)'};color:${sudah(s) ? '#10b981' : '#94a3b8'}"><i class="fa-solid ${sudah(s) ? 'fa-circle-check' : 'fa-circle'}"></i>${h(s.jabatan || s.peran)}</span>`;
+  const ikon = (s) => `<span title="${h(s.label)}${sudah(s) ? ' — ' + h(s.namaPejabat || s.nama || '') + ' · ' + h(s.tanggal || '') : ' — belum'}" style="display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;font-size:11.5px;font-weight:700;line-height:1.2;background:${sudah(s) ? 'rgba(16,185,129,.16)' : 'rgba(148,163,184,.18)'};color:${sudah(s) ? '#059669' : '#64748b'}"><i class="fa-solid ${sudah(s) ? 'fa-circle-check' : 'fa-circle-minus'}"></i>${h(s.jabatan || s.peran)}</span>`;
+  const bar = (lb, v) => (v ? `<div style="margin-bottom:5px"><span style="display:block;font-size:10.5px;font-weight:800;letter-spacing:.3px;color:#9a7400;text-transform:uppercase">${lb}</span>${nl(v)}</div>` : '');
   const baris = data.length ? data.map((f, i) => {
     const kurang = lewat(f).length;
     return `<tr>
-      <td style="text-align:center">${i + 1}</td><td style="text-align:center">${dmy(f.tanggal)}</td>
-      <td style="text-align:center;white-space:nowrap">${h(f.nomor)}</td>
-      <td><b>${h(f.mesin)}</b><div style="font-size:10px;color:var(--text-muted)">${h(f.jenis)} · ${h(f.line || '')}</div></td>
-      <td>${nl(f.permintaan)}</td><td>${nl(f.uraianKerusakan)}</td><td>${nl(f.tindakanPerbaikan)}</td>
-      <td>${h(f.pemohon)}<div style="font-size:10px;color:var(--text-muted)">${h(f.bagian)}</div></td>
-      <td>${(f.signatures || []).map(ikon).join('')}<div style="font-size:10.5px;margin-top:3px;font-weight:700;color:${kurang ? '#f59e0b' : '#10b981'}">${kurang ? 'Menunggu ' + kurang + ' TTD' : 'Lengkap'}</div></td>
-      <td style="text-align:center"><a href="/laporan-2-fpp?bulan=${bulan}&tahun=${tahun}&cetak=${encodeURIComponent(f.id)}" target="_blank" class="btn-action" style="padding:6px 10px;font-size:12px"><i class="fa-solid fa-print"></i> Cetak</a></td></tr>`;
-  }).join('') : `<tr><td colspan="10" style="text-align:center;padding:30px">${galat ? 'Data dari Produksi belum bisa dibaca: ' + h(galat) : 'Tidak ada FPP untuk filter ini.'}</td></tr>`;
+      <td style="text-align:center;font-weight:700">${i + 1}</td>
+      <td style="white-space:nowrap"><b>${dmy(f.tanggal)}</b><div style="font-size:11.5px;color:var(--text-muted);margin-top:3px">${h(f.nomor)}</div></td>
+      <td><b style="font-size:14px">${h(f.mesin)}</b><div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">${h(f.jenis)} · ${h(f.line || '')}</div><div style="font-size:11.5px;margin-top:6px">${h(f.pemohon || '-')}<br><span style="color:var(--text-muted)">${h(f.bagian || '')}</span></div></td>
+      <td style="min-width:300px;line-height:1.45">${bar('Permintaan', f.permintaan)}${bar('Penyebab / uraian kerusakan', f.uraianKerusakan)}${bar('Tindakan perbaikan', f.tindakanPerbaikan)}${bar('Tindakan pencegahan', f.tindakanPencegahan)}</td>
+      <td style="min-width:180px"><div style="display:flex;flex-direction:column;gap:4px">${(f.signatures || []).map(ikon).join('')}</div><div style="font-size:12px;margin-top:6px;font-weight:800;color:${kurang ? '#d97706' : '#059669'}">${kurang ? 'Menunggu ' + kurang + ' tanda tangan' : 'Tanda tangan lengkap'}</div></td>
+      <td style="text-align:center"><a href="/laporan-2-fpp?bulan=${bulan}&tahun=${tahun}&cetak=${encodeURIComponent(f.id)}" target="_blank" class="btn-action" style="padding:8px 14px;font-size:13px"><i class="fa-solid fa-print"></i> Cetak</a></td></tr>`;
+  }).join('') : `<tr><td colspan="6" style="text-align:center;padding:30px">${galat ? 'Data dari Produksi belum bisa dibaca: ' + h(galat) : 'Tidak ada FPP untuk filter ini.'}</td></tr>`;
   const nLengkap = data.filter((f) => !lewat(f).length).length;
 
   const isi = `${kepala(sesi, 'Form Permintaan Perbaikan (FPP)')}
@@ -93,9 +93,7 @@ export async function GET(req) {
   <div class="panel">
     <h2 style="font-size:16px;color:#fff;margin:0 0 6px"><i class="fa-solid fa-file-signature" style="color:var(--sky)"></i> FPP ${BULAN_KAPITAL[bulan] || ''} ${tahun} <small style="font-weight:400;opacity:.7">(${data.length} form · ${nLengkap} lengkap · ${data.length - nLengkap} menunggu tanda tangan)</small></h2>
     <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Data diambil langsung dari Produksi setiap halaman dibuka, jadi tanda tangan yang baru masuk di Produksi otomatis ikut ter-update di sini dan di hasil cetak.</div>
-    <div style="overflow-x:auto"><table class="table-mantis" data-paginasi="mati"><thead><tr>
-      <th>No.</th><th>Tanggal</th><th>No. FPP</th><th>Mesin / Tooling</th><th>Permintaan</th><th>Uraian Kerusakan</th><th>Tindakan Perbaikan</th><th>Pemohon</th><th>Tanda Tangan</th><th>Cetak</th>
-    </tr></thead><tbody>${baris}</tbody></table></div>
+    <div style="overflow-x:auto"><table class="table-mantis" data-paginasi="mati" style="width:100%"><thead><tr><th style="background:#FFF4C2;color:#5c4400;font-weight:800;font-size:12.5px;padding:12px 10px;text-align:left;">No.</th><th style="background:#FFF4C2;color:#5c4400;font-weight:800;font-size:12.5px;padding:12px 10px;text-align:left;">Tanggal / No. FPP</th><th style="background:#FFF4C2;color:#5c4400;font-weight:800;font-size:12.5px;padding:12px 10px;text-align:left;">Mesin / Pemohon</th><th style="background:#FFF4C2;color:#5c4400;font-weight:800;font-size:12.5px;padding:12px 10px;text-align:left;">Rincian Permintaan</th><th style="background:#FFF4C2;color:#5c4400;font-weight:800;font-size:12.5px;padding:12px 10px;text-align:left;">Tanda Tangan</th><th style="background:#FFF4C2;color:#5c4400;font-weight:800;font-size:12.5px;padding:12px 10px;text-align:left;">Cetak</th></tr></thead><tbody>${baris}</tbody></table></div>
   </div>
 </div>`;
   return htmlRes(await halaman({ req, sesi, judul: 'Form Permintaan Perbaikan (FPP)', head: '<link rel="stylesheet" href="/assets/css/hal/laporan.css?v=1">', isi }));

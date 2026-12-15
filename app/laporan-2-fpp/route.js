@@ -108,7 +108,7 @@ function cetak(f, mode = 'digital', urlDasar = '') {
     // Digital: gambar tanda tangan tercetak bila peran itu sudah menandatangani di Produksi. Basah: ruang dikosongkan untuk dicoret manual.
     const isi = ok && mode === 'digital' ? (img ? '<img src="' + img + '" alt="tanda tangan" class="ttdimg">' : '<div class="sah">✔ ditandatangani digital</div>') : '';
     const nama = ok ? (s.namaPejabat || s.nama) : (peran === 'pemohon' ? s.nama : '');
-    return `<td><div class="lb">${label}</div><div class="ruang">${isi}</div><div style="font-weight:700;min-height:15px">${h(nama || '')}</div><div style="font-size:10.5px;min-height:13px">${ok ? h(s.tanggal || dmy(s.signedAt)) : ''}</div><i>${bawah}</i></td>`;
+    return `<td><div class="lb">${label}</div><div class="ruang">${isi}</div><div style="font-weight:700;height:17px">${h(nama || '')}</div><div style="font-size:10.5px;height:14px">${ok ? h(s.tanggal || dmy(s.signedAt)) : ''}</div><i>${bawah}</i></td>`;
   };
   const jp = String(f.jenisPermintaan || '').toLowerCase();
   const kotak = (on) => '<span class="kt">' + (on ? '✔' : '') + '</span>';
@@ -118,18 +118,18 @@ function cetak(f, mode = 'digital', urlDasar = '') {
 table{border-collapse:collapse}
 .hd{width:100%;border:0;border-bottom:1px solid #000}.hd td{border:1px solid #000;vertical-align:middle}
 .hd .lg{width:13%;text-align:center;height:72px}.hd .jd{text-align:center;font-weight:800;font-size:19px;letter-spacing:.5px}
-.hd .dk{width:17%;padding:0}.dk table{width:100%}.dk td{border:0;border-bottom:1px solid #000;font-size:11px;padding:0 4px;line-height:1.4}.dk tr:last-child td{border-bottom:0}
+.hd .dk{width:22%;padding:0}.dk table{width:100%}.dk td{white-space:nowrap;border:0;border-bottom:1px solid #000;font-size:11px;padding:0 4px;line-height:1.4}.dk tr:last-child td{border-bottom:0}
 .nm{display:flex;justify-content:space-between;padding:14px 10px 0 18px}.nm .pt{line-height:1.4}.nm .no{width:60%;padding-top:2px}
 .ket{display:flex;justify-content:space-between;padding:6px 18px 0 22px}.ket td{padding:3px 6px 3px 0;vertical-align:top}.gr{display:inline-block;width:380px;border-bottom:1px solid #000;font-weight:700;min-height:14px}
 .cb{display:flex;gap:90px;align-items:flex-start;padding-top:6px;margin-right:30px}.kt{display:inline-block;width:18px;height:18px;border:1px solid #000;text-align:center;line-height:16px;font-weight:800;vertical-align:middle;margin-right:14px}
 .dr{padding:2px 22px 10px;line-height:1.7}.dr div span{display:inline-block;width:80px}
-table.mt{width:calc(100% - 20px);margin:0 10px;border:1px solid #000;table-layout:fixed}table.mt th{border:1px solid #000;padding:8px 2px;font-weight:800;font-size:14px}table.mt td{border-left:1px solid #000;border-right:1px solid #000;padding:8px;vertical-align:top}
+table.mt{width:calc(100% - 20px);margin:0 10px;border:1px solid #000;table-layout:fixed}table.mt th{border:1px solid #000;padding:8px 2px;font-weight:800;font-size:12.5px}table.mt td{border-left:1px solid #000;border-right:1px solid #000;padding:8px;vertical-align:top}
 .tt{width:100%;text-align:center;margin-top:10px}.tt td{width:25%;vertical-align:top}.lb{margin-bottom:4px}.ttdimg{max-height:70px;max-width:150px;mix-blend-mode:multiply;filter:contrast(1.7) brightness(1.12)}.ruang{height:78px;display:flex;align-items:center;justify-content:center}.sah{font-size:11px;color:#047857;line-height:1.35}
 .cat{width:62%;border:1px solid #000;height:74px;padding:4px 6px;margin:6px 0 0 10px;font-weight:700}
 .note{font-size:12px;margin:6px 0 4px 10px;line-height:1.45}
-.noprint{padding:8px;text-align:center}@media print{.noprint{display:none}}</style></head><body>
+.noprint{padding:10px;text-align:center}@media screen{body{background:#cbd5e1}.noprint{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.15)}.sheet{width:1062px;margin:16px auto 30px;background:#fff;padding:0;box-shadow:0 4px 18px rgba(0,0,0,.25)}}@media print{.noprint{display:none}.sheet{width:auto;padding:0}}</style></head><body>
 <div class="noprint"><button onclick="window.print()" style="padding:8px 18px;font-weight:700">Cetak</button> &nbsp; Tanda tangan: <a href="${urlDasar}&ttd=digital" style="font-weight:${mode === 'digital' ? 800 : 400}">Digital (gambar)</a> | <a href="${urlDasar}&ttd=basah" style="font-weight:${mode === 'basah' ? 800 : 400}">Basah (kosong, dicoret manual)</a> <small>(kertas A4, mendatar / landscape)</small></div>
-<div class="frame"><table class="hd"><tr><td class="lg">${LOGO}</td><td class="jd">FORM PERMINTAAN PERBAIKAN MESIN &amp; TOOLING</td><td class="dk"><table>
+<div class="sheet"><div class="frame"><table class="hd"><tr><td class="lg">${LOGO}</td><td class="jd">FORM PERMINTAAN PERBAIKAN MESIN &amp; TOOLING</td><td class="dk"><table>
 <tr><td>No. Dok.</td><td>: FR-ENG-PS05-01</td></tr><tr><td>Tgl. Pembuatan</td><td>: 18-Mei-22</td></tr><tr><td>Revisi</td><td>: 03</td></tr><tr><td>Tgl. Revisi</td><td>: 08-Okt-2024</td></tr><tr><td>Halaman</td><td>: 1 dari 1</td></tr></table></td></tr></table>
 <div class="nm"><div class="pt"><b>PT. MAJUPERKASA INDONESIA</b><br>Jl. Raya Bentok Kampung, Kec Bati-Bati</div><div class="no">No. ${noFpp}</div></div>
 <div class="ket"><table>
@@ -143,6 +143,6 @@ table.mt{width:calc(100% - 20px);margin:0 10px;border:1px solid #000;table-layou
  <tbody><tr><td style="text-align:center">1</td><td><b>${h(f.mesin)}</b><br>${nl(f.permintaan)}</td><td style="text-align:center">${h(f.qty ?? '')}</td><td>${nl(f.uraianKerusakan)}</td><td>${nl(f.tindakanPerbaikan)}</td><td>${nl(f.tindakanPencegahan)}</td><td>${nl(f.keterangan)}</td></tr></tbody></table></div>
 <table class="tt"><tr>${ttd('pemohon', 'Dibuat Oleh,', '(Operator / User)')}${ttd('kabid_peminta', 'Disetujui Oleh,', '(Kabid Peminta)')}${ttd('kabid_penerima', 'Diterima Oleh,', '(Kabid Penerima)')}${ttd('management', 'Diketahui,', '(Management)')}</tr></table>
 <div class="cat">Catatan :</div>
-<div class="note">Note :<br>Pada kolom Permintaan, Penyebab Masalah dan Qty diisi oleh User<br>Pada kolom Tindakan Perbaikan &amp; Tindakan Pencegahan diisi oleh Tim Engineering-Maintenance</div></div>
+<div class="note">Note :<br>Pada kolom Permintaan, Penyebab Masalah dan Qty diisi oleh User<br>Pada kolom Tindakan Perbaikan &amp; Tindakan Pencegahan diisi oleh Tim Engineering-Maintenance</div></div></div>
 </body></html>`;
 }

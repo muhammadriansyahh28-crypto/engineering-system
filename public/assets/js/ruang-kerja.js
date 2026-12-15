@@ -41,6 +41,7 @@ nav.innerHTML = MENU.map(m => {
 function tampilPanel(idModul) {
     const m = MENU.find(x => x.id === idModul); if (!m) return;
     modulDipilih = idModul;
+    try { localStorage.setItem(KUNCI + '_grup', idModul); } catch (e) {}   // ingat grup menu terakhir yang dibuka
     const urlAktif = (tabs.find(t => t.id === aktifId) || {}).url || '';
     document.querySelectorAll('.ax-grup').forEach(g => g.classList.toggle('buka', g.dataset.modul === idModul && m.sub.length > 0));
     document.querySelectorAll('.ax-sub .menu-sub').forEach(a => {
@@ -170,4 +171,12 @@ window.addEventListener('beforeunload', e => { if (tabs.some(t => t.kotor)) { e.
     }
     if (awal && /^\/[a-z0-9\-]+(\?.*)?$/i.test(awal)) bukaTab(awal);
     if (!tabs.length) bukaTab('/dashboard-utama');
+    // Setelah refresh: tab aktif (mis. Dashboard Utama) tidak punya grup menu, jadi semua submenu tertutup dan terlihat "hilang".
+    // Buka kembali grup menu yang terakhir dipakai.
+    try {
+        if (!document.querySelector('.ax-grup.buka')) {
+            const g = localStorage.getItem(KUNCI + '_grup'), m = MENU.find((x) => x.id === g);
+            if (m && m.sub.length) { const el = document.querySelector('.ax-grup[data-modul="' + g + '"]'); if (el) el.classList.add('buka'); }
+        }
+    } catch (e) {}
 })();

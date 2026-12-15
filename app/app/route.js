@@ -7,7 +7,7 @@ import { htmlHeaderUser, NOTIF_MODAL, selesaikan } from '@/lib/kerangka';
 import { NAMA_SISTEM } from '@/lib/nama';
 
 export const dynamic = 'force-dynamic';
-const V = '20261212a';
+const V = '20261216a';
 
 const MENU = [
   { id: 'dashboard', label: 'Dashboard', judul: 'Dashboard Utama', ikon: 'fa-house', url: '/dashboard-utama', sub: [] },

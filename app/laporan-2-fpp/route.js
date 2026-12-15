@@ -91,6 +91,7 @@ export async function GET(req) {
 }
 
 // Surat cetak FPP — tata letak MENIRU persis form FR-ENG-PS05-01 (A4 mendatar). Isi dari Produksi; tanda tangan terisi bila sudah.
+const LOGO = '<svg viewBox="-4 -4 104 96" width="64" height="58" style="transform:rotate(-90deg)"><polygon points="25,0 75,0 100,43.5 75,87 25,87 0,43.5" fill="#333"/><g fill="none" stroke="#fff" stroke-width="6"><path d="M72,27 H38 V60 H72"/><path d="M0,43.5 H38"/><path d="M72,27 L84,2"/><path d="M72,60 L84,85"/><path d="M72,43.5 H100" stroke-width="0"/></g><path d="M72,27 L72,60" stroke="#fff" stroke-width="0"/><polygon points="72,31 96,43.5 72,56" fill="#fff"/></svg>';
 function cetak(f) {
   const KODE = ['PRODQ', 'ENG', 'FG', 'MS', 'HET', 'LOG', 'HRGA', 'MORTAR'];
   const daftar = (pil) => KODE.map((k) => (k === String(pil || '').toUpperCase() ? '<b><u>' + k + '</u></b>' : k)).join('/');
@@ -100,22 +101,22 @@ function cetak(f) {
   const kotak = (on) => '<span class="kt">' + (on ? '✔' : '') + '</span>';
   const noFpp = f.fppNo ? h(f.fppNo) : '......... /FPP/.........../........../ 20';
   return `<!doctype html><html><head><meta charset="utf-8"><title>FPP ${h(f.fppNo || f.mesin)}</title><style>
-@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#000;margin:0}
+@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;font-size:13.5px;color:#000;margin:0}.frame{border:2px solid #000;height:732px;display:flex;flex-direction:column;padding:0}.grow{flex:1;display:flex;flex-direction:column}.grow table.mt{flex:1;height:100%}
 table{border-collapse:collapse}
-.hd{width:100%;border:1px solid #000}.hd td{border:1px solid #000;vertical-align:middle}
-.hd .lg{width:13%;text-align:center;font-size:38px;height:56px}.hd .jd{text-align:center;font-weight:800;font-size:15px;letter-spacing:.5px}
-.hd .dk{width:17%;padding:0}.dk table{width:100%}.dk td{border:0;border-bottom:1px solid #000;font-size:9px;padding:0 4px;line-height:1.35}.dk tr:last-child td{border-bottom:0}
+.hd{width:100%;border:0;border-bottom:1px solid #000}.hd td{border:1px solid #000;vertical-align:middle}
+.hd .lg{width:13%;text-align:center;height:72px}.hd .jd{text-align:center;font-weight:800;font-size:19px;letter-spacing:.5px}
+.hd .dk{width:17%;padding:0}.dk table{width:100%}.dk td{border:0;border-bottom:1px solid #000;font-size:11px;padding:0 4px;line-height:1.4}.dk tr:last-child td{border-bottom:0}
 .nm{display:flex;justify-content:space-between;padding:14px 10px 0 18px}.nm .pt{line-height:1.4}.nm .no{width:60%;padding-top:2px}
-.ket{display:flex;justify-content:space-between;padding:6px 18px 0 22px}.ket td{padding:3px 6px 3px 0;vertical-align:top}.gr{display:inline-block;width:340px;border-bottom:1px solid #000;font-weight:700;min-height:14px}
+.ket{display:flex;justify-content:space-between;padding:6px 18px 0 22px}.ket td{padding:3px 6px 3px 0;vertical-align:top}.gr{display:inline-block;width:380px;border-bottom:1px solid #000;font-weight:700;min-height:14px}
 .cb{display:flex;gap:90px;align-items:flex-start;padding-top:6px;margin-right:30px}.kt{display:inline-block;width:18px;height:18px;border:1px solid #000;text-align:center;line-height:16px;font-weight:800;vertical-align:middle;margin-right:14px}
-.dr{padding:2px 22px 8px;line-height:1.6}.dr div span{display:inline-block;width:80px}
-table.mt{width:100%;border:1px solid #000;table-layout:fixed}table.mt th{border:1px solid #000;padding:6px 2px;font-weight:800;font-size:11.5px}table.mt td{border-left:1px solid #000;border-right:1px solid #000;padding:6px;vertical-align:top;height:150px}
-.tt{width:100%;text-align:center;margin-top:12px}.tt td{width:25%;vertical-align:top}.lb{margin-bottom:4px}.ruang{height:64px;display:flex;align-items:center;justify-content:center}.sah{font-size:9px;color:#047857;line-height:1.35}
-.cat{width:62%;border:1px solid #000;height:68px;padding:4px 6px;margin-top:6px;font-weight:700}
-.note{font-size:9.5px;margin-top:6px;line-height:1.45}
+.dr{padding:2px 22px 10px;line-height:1.7}.dr div span{display:inline-block;width:80px}
+table.mt{width:calc(100% - 20px);margin:0 10px;border:1px solid #000;table-layout:fixed}table.mt th{border:1px solid #000;padding:8px 2px;font-weight:800;font-size:14px}table.mt td{border-left:1px solid #000;border-right:1px solid #000;padding:8px;vertical-align:top}
+.tt{width:100%;text-align:center;margin-top:10px}.tt td{width:25%;vertical-align:top}.lb{margin-bottom:4px}.ruang{height:78px;display:flex;align-items:center;justify-content:center}.sah{font-size:11px;color:#047857;line-height:1.35}
+.cat{width:62%;border:1px solid #000;height:74px;padding:4px 6px;margin:6px 0 0 10px;font-weight:700}
+.note{font-size:12px;margin:6px 0 4px 10px;line-height:1.45}
 .noprint{padding:8px;text-align:center}@media print{.noprint{display:none}}</style></head><body>
 <div class="noprint"><button onclick="window.print()" style="padding:8px 18px;font-weight:700">Cetak</button> <small>(kertas A4, mendatar / landscape)</small></div>
-<table class="hd"><tr><td class="lg">⬢</td><td class="jd">FORM PERMINTAAN PERBAIKAN MESIN &amp; TOOLING</td><td class="dk"><table>
+<div class="frame"><table class="hd"><tr><td class="lg">${LOGO}</td><td class="jd">FORM PERMINTAAN PERBAIKAN MESIN &amp; TOOLING</td><td class="dk"><table>
 <tr><td>No. Dok.</td><td>: FR-ENG-PS05-01</td></tr><tr><td>Tgl. Pembuatan</td><td>: 18-Mei-22</td></tr><tr><td>Revisi</td><td>: 03</td></tr><tr><td>Tgl. Revisi</td><td>: 08-Okt-2024</td></tr><tr><td>Halaman</td><td>: 1 dari 1</td></tr></table></td></tr></table>
 <div class="nm"><div class="pt"><b>PT. MAJUPERKASA INDONESIA</b><br>Jl. Raya Bentok Kampung, Kec Bati-Bati</div><div class="no">No. ${noFpp}</div></div>
 <div class="ket"><table>
@@ -124,11 +125,11 @@ table.mt{width:100%;border:1px solid #000;table-layout:fixed}table.mt th{border:
  <tr><td colspan="3">(Dari Peminta)</td></tr></table>
  <div class="cb"><div>${kotak(jp.startsWith('perbaikan'))}Perbaikan</div><div>${kotak(jp.startsWith('pembuatan'))}Pembuatan</div></div></div>
 <div class="dr"><div><span>Dari</span>: ${daftar(f.dari)}</div><div><span>Ditujukan</span>: ${daftar(f.ditujukan)}</div></div>
-<table class="mt"><colgroup><col style="width:4%"><col style="width:20%"><col style="width:5%"><col style="width:16%"><col style="width:18%"><col style="width:19%"><col></colgroup>
+<div class="grow"><table class="mt"><colgroup><col style="width:4%"><col style="width:20%"><col style="width:5%"><col style="width:16%"><col style="width:18%"><col style="width:19%"><col></colgroup>
  <thead><tr><th>No.</th><th>PERMINTAAN</th><th>QTY</th><th>PENYEBAB MASALAH</th><th>TINDAKAN PERBAIKAN</th><th>TINDAKAN PENCEGAHAN</th><th>KETERANGAN</th></tr></thead>
- <tbody><tr><td style="text-align:center">1</td><td><b>${h(f.mesin)}</b><br>${nl(f.permintaan)}</td><td style="text-align:center">${h(f.qty ?? '')}</td><td>${nl(f.uraianKerusakan)}</td><td>${nl(f.tindakanPerbaikan)}</td><td>${nl(f.tindakanPencegahan)}</td><td>${nl(f.keterangan)}</td></tr></tbody></table>
+ <tbody><tr><td style="text-align:center">1</td><td><b>${h(f.mesin)}</b><br>${nl(f.permintaan)}</td><td style="text-align:center">${h(f.qty ?? '')}</td><td>${nl(f.uraianKerusakan)}</td><td>${nl(f.tindakanPerbaikan)}</td><td>${nl(f.tindakanPencegahan)}</td><td>${nl(f.keterangan)}</td></tr></tbody></table></div>
 <table class="tt"><tr>${ttd('pemohon', 'Dibuat Oleh,', '(Operator / User)')}${ttd('kabid_peminta', 'Disetujui Oleh,', '(Kabid Peminta)')}${ttd('kabid_penerima', 'Diterima Oleh,', '(Kabid Penerima)')}${ttd('management', 'Diketahui,', '(Management)')}</tr></table>
 <div class="cat">Catatan :</div>
-<div class="note">Note :<br>Pada kolom Permintaan, Penyebab Masalah dan Qty diisi oleh User<br>Pada kolom Tindakan Perbaikan &amp; Tindakan Pencegahan diisi oleh Tim Engineering-Maintenance</div>
+<div class="note">Note :<br>Pada kolom Permintaan, Penyebab Masalah dan Qty diisi oleh User<br>Pada kolom Tindakan Perbaikan &amp; Tindakan Pencegahan diisi oleh Tim Engineering-Maintenance</div></div>
 </body></html>`;
 }

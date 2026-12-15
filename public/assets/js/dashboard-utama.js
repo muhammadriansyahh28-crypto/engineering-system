@@ -183,12 +183,48 @@ window.mantisSiap = window.mantisSiap || function (fn) { if (window.__mantisSuda
             muatSlide(i);
         }
         function muatSlide(i) {
+            if (p3dSlides[i] && p3dSlides[i].dataset.axel === '1') { muatAxel(i); return; }
             const frame = p3dSlides[i] && p3dSlides[i].querySelector('iframe[data-src]');
             if (frame && !frame.getAttribute('src') && p3dSlides[i].dataset.aktif === '1') {
                 frame.addEventListener('load', () => siapkanIframe3d(frame), { once: true });
                 frame.setAttribute('src', frame.dataset.src);
             }
         }
+
+        /* ===== PABRIK 3D LINE 1 dari AXEL Produksi (iframe + token; kunci API hanya di server) ===== */
+        let axelOrigin = '';
+        async function mintaTokenAxel() {
+            const r = await fetch('/api/production/embed-token', { method: 'POST', credentials: 'same-origin' });
+            const j = await r.json().catch(() => null);
+            if (!r.ok || !j || !j.ok || !j.token) throw new Error((j && j.error) || 'Gagal meminta token 3D.');
+            axelOrigin = j.origin; return j;
+        }
+        async function muatAxel(i) {
+            const slide = p3dSlides[i], frame = slide.querySelector('iframe[data-axel]'), info = slide.querySelector('.p3d-loading');
+            if (!frame || frame.getAttribute('src')) return;
+            try {
+                const j = await mintaTokenAxel();
+                const url = j.origin + '/embed/pabrik#t=' + j.token;
+                frame.addEventListener('load', () => {
+                    const atur = () => { frame.style.height = Math.max(560, Math.min(860, window.innerHeight - 110)) + 'px'; if (p3dSlides[p3dIdx] === slide) aturTinggiViewport(); };
+                    atur(); window.addEventListener('resize', atur);
+                    frame.classList.add('siap'); slide.classList.add('siap'); aturTinggiViewport();
+                }, { once: true });
+                frame.setAttribute('src', url);
+                slide.dataset.file = url;
+                if (p3dSlides[p3dIdx] === slide) { const full = document.getElementById('p3dFull'); full.href = url; }
+            } catch (e) {
+                if (info) info.innerHTML = '<div style="text-align:center;color:#fca5a5"><i class="fa-solid fa-triangle-exclamation"></i> ' + escH(e.message) + '<br><button type="button" class="btn-action" style="margin-top:10px;cursor:pointer" onclick="mulai3d(' + i + ')"><i class="fa-solid fa-rotate"></i> Coba lagi</button></div>';
+            }
+        }
+        // Token habis -> iframe meminta yang baru lewat postMessage (origin dicek persis)
+        window.addEventListener('message', async (e) => {
+            if (!axelOrigin || e.origin !== axelOrigin || !e.data || e.data.type !== 'axel-embed-expired') return;
+            try {
+                const { token } = await mintaTokenAxel();
+                if (e.source) e.source.postMessage({ type: 'axel-embed-token', token }, axelOrigin);
+            } catch (err) { /* gagal: iframe tetap menampilkan status tokennya sendiri; dicoba lagi saat iframe meminta ulang */ }
+        });
 
         function aturTinggiViewport() {
             const slide = p3dSlides[p3dIdx];
@@ -206,7 +242,7 @@ window.mantisSiap = window.mantisSiap || function (fn) { if (window.__mantisSuda
 
             const slide = p3dSlides[p3dIdx];
             const full  = document.getElementById('p3dFull');
-            if (slide.dataset.ada === '1') {
+            if (slide.dataset.ada === '1' && !(slide.dataset.axel === '1' && !/^https/.test(slide.dataset.file))) {
                 full.href = slide.dataset.file;
                 full.style.display = '';
             } else {
@@ -248,6 +284,54 @@ window.mantisSiap = window.mantisSiap || function (fn) { if (window.__mantisSuda
         }
 
         window.addEventListener('resize', aturTinggiViewport);
+
+        /* ===== RINGKASAN PRODUKSI & DOWNTIME LINE 1 (langsung dari AXEL, tiap 30 detik saat tab terlihat) ===== */
+        (function () {
+            const card = document.getElementById('p3dCard'); if (!card) return;
+            const box = document.createElement('div');
+            box.id = 'axelLive'; box.style.cssText = 'margin:16px 0;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#111827';
+            card.insertAdjacentElement('afterend', box);
+            const BELUM = '<span style="color:#9ca3af;font-style:italic;font-weight:500">Belum tercatat</span>';
+            const ada = (v) => v !== null && v !== undefined && v !== '';
+            const n = (v, suf) => (ada(v) ? escH(String(v)) + (suf || '') : BELUM);
+            const jam = (iso) => (iso ? new Date(iso).toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hour12: false }).replace('.', ':') + ' WITA' : '');
+            const tile = (judul, isi) => '<div style="flex:1;min-width:150px;background:#f9fafb;border:1px solid #eef0f3;border-radius:12px;padding:12px"><div style="font-size:11.5px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.3px">' + judul + '</div><div style="font-size:22px;font-weight:800;margin-top:4px">' + isi + '</div></div>';
+            const bagian = (b, fn) => (b && b.available !== false ? fn(b) : BELUM);
+            function gambar(r) {
+                const d = r.data || {}, pr = d.production, co = d.coal, dt = d.downtime;
+                const tgl = ada(d.productionDate) ? escH(d.productionDate) : '';
+                const ins = (dt && dt.available !== false && Array.isArray(dt.incidents) ? dt.incidents : []).slice(0, 6).map((x) =>
+                    '<tr><td style="padding:6px 8px"><b>' + escH(x.machine || '-') + '</b></td><td style="padding:6px 8px">' + escH(jam(x.stoppedAt)) + '</td><td style="padding:6px 8px">' + (x.resumedAt ? escH(jam(x.resumedAt)) : '<b style="color:#dc2626">Masih berhenti</b>') + '</td><td style="padding:6px 8px">' + n(x.downtimeMin, ' mnt') + '</td><td style="padding:6px 8px">' + (ada(x.fppStatus) ? escH(String(x.fppStatus).replace(/_/g, ' ')) : BELUM) + (x.stale ? ' <span style="color:#d97706;font-weight:700">· belum diperbarui</span>' : '') + '</td></tr>').join('');
+                box.innerHTML = '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px"><b style="font-size:15px"><i class="fa-solid fa-industry" style="color:#FFC800"></i> Produksi &amp; Downtime Line 1 — langsung dari AXEL Produksi' + (tgl ? ' <span style="font-weight:500;color:#6b7280">(' + tgl + ')</span>' : '') + '</b>' +
+                    '<span style="font-size:12px;color:#6b7280">Diperbarui ' + escH(jam(new Date(r.berhasilPada).toISOString())) + ' · otomatis tiap 30 detik</span></div>' +
+                    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+                    tile('Mould hari ini', bagian(pr, (x) => n(x.mould) + ' <span style="font-size:13px;font-weight:600;color:#6b7280">/ ' + n(x.targetMould) + '</span>')) +
+                    tile('Pencapaian', bagian(pr, (x) => n(x.achievementPct, '%'))) +
+                    tile('Batubara', bagian(co, (x) => n(x.coalKg, ' kg'))) +
+                    tile('AC keluar', bagian(co, (x) => n(x.acOut))) +
+                    tile('Downtime hari ini', bagian(dt, (x) => n(x.todayMin, ' mnt'))) +
+                    tile('FPP menunggu', bagian(dt, (x) => n(x.fppWaiting))) + '</div>' +
+                    (ins ? '<div style="overflow-x:auto;margin-top:12px"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#FFF4C2;color:#5c4400;text-align:left"><th style="padding:6px 8px">Mesin berhenti</th><th style="padding:6px 8px">Berhenti</th><th style="padding:6px 8px">Jalan lagi</th><th style="padding:6px 8px">Downtime</th><th style="padding:6px 8px">Status FPP</th></tr></thead><tbody>' + ins + '</tbody></table></div>' : '');
+            }
+            function gagal(r) {
+                box.innerHTML = '<div style="color:#b91c1c"><b><i class="fa-solid fa-triangle-exclamation"></i> Data langsung Produksi gagal diambil.</b> ' + escH((r && r.error) || 'Tidak ada jawaban.') +
+                    '<div style="font-size:12.5px;color:#6b7280;margin-top:4px">' + (r && r.berhasilPada ? 'Terakhir berhasil: ' + escH(jam(new Date(r.berhasilPada).toISOString())) + '. Angka lama tidak ditampilkan karena mungkin sudah tidak berlaku.' : 'Belum pernah berhasil sejak halaman dibuka.') + ' Mencoba lagi otomatis.</div></div>';
+            }
+            let jalan = false;
+            async function muat() {
+                if (jalan || document.visibilityState !== 'visible') return;
+                jalan = true;
+                try {
+                    const res = await fetch('/api/production/live', { credentials: 'same-origin', cache: 'no-store' });
+                    const r = await res.json().catch(() => null);
+                    if (res.ok && r && r.ok) gambar(r); else gagal(r);
+                } catch (e) { gagal({ error: 'Jaringan terputus.' }); }
+                jalan = false;
+            }
+            box.innerHTML = '<span style="color:#6b7280"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data langsung Produksi…</span>';
+            muat(); setInterval(muat, 30000);
+            document.addEventListener('visibilitychange', muat);
+        })();
 
         window.mantisSiap(function () {
             let awal = 0;

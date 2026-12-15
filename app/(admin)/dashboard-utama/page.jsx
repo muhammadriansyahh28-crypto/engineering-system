@@ -9,7 +9,7 @@ import { angka, namaBulan, sekarangWita, tglPendek } from '@/lib/format';
 export const metadata = { title: 'Dashboard Utama - DIGITAL-ENGINEERING' };
 
 const PABRIK_3D = [
-  { nama: 'Pabrik AAC – LINE 1', file: 'pabrik-3d.html', line: 'LINE 1' },
+  { nama: 'Pabrik AAC – LINE 1', file: 'pabrik-3d.html', line: 'LINE 1', axel: true },
   { nama: 'Pabrik AAC – LINE 2', file: 'pabrik-3d-line2.html', line: 'LINE 2' },
   { nama: 'Pabrik Mortar', file: 'pabrik-3d-mortar.html', line: 'PABRIK MORTAR' },
 ];
@@ -20,8 +20,8 @@ const potong = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0,
 function htmlPanel3d() {
   const ada = PABRIK_3D.map((p) => p.ada !== false); // file 3D ada di folder public
   const tab = PABRIK_3D.map((p, i) => `<button type="button" class="p3d-tab" data-idx="${i}" onclick="geserPabrik(${i})"><span class="dot ${ada[i] ? '' : 'kosong'}"></span> ${esc(p.nama)}</button>`).join('');
-  const slide = PABRIK_3D.map((p, i) => `<div class="p3d-slide" data-line="${esc(p.line)}" data-file="/${esc(p.file)}" data-ada="${ada[i] ? 1 : 0}">` + (ada[i]
-    ? `<div class="p3d-loading"><button type="button" class="btn-action p3d-mulai" onclick="mulai3d(${i})" style="cursor:pointer"><i class="fa-solid fa-cube"></i> Tampilkan 3D ${esc(p.nama)}</button></div><iframe class="p3d-frame" data-src="/${esc(p.file)}" title="3D ${esc(p.nama)}" allowfullscreen></iframe>`
+  const slide = PABRIK_3D.map((p, i) => `<div class="p3d-slide" data-line="${esc(p.line)}" data-file="/${esc(p.file)}" data-ada="${ada[i] ? 1 : 0}"${p.axel ? ' data-axel="1"' : ''}>` + (ada[i]
+    ? `<div class="p3d-loading"><button type="button" class="btn-action p3d-mulai" onclick="mulai3d(${i})" style="cursor:pointer"><i class="fa-solid fa-cube"></i> Tampilkan 3D ${esc(p.nama)}</button></div>${p.axel ? `<iframe class="p3d-frame" data-axel="1" title="Pabrik Line 1" allow="fullscreen" allowfullscreen></iframe>` : `<iframe class="p3d-frame" data-src="/${esc(p.file)}" title="3D ${esc(p.nama)}" allowfullscreen></iframe>`}`
     : `<div class="p3d-kosong"><i class="fa-solid fa-industry"></i><div style="font-size:15px;font-weight:700;color:#e2e8f0">${esc(p.nama)}</div><div>Tampilan 3D belum tersedia.</div><div>Letakkan file <strong>${esc(p.file)}</strong> di folder <b>public</b>.</div></div>`) + '</div>').join('');
   const titik = PABRIK_3D.map((p, i) => `<button type="button" onclick="geserPabrik(${i})" title="${esc(p.nama)}"></button>`).join('');
   return `<div class="p3d-card" id="p3dCard"><div class="p3d-head"><div class="p3d-title"><i class="fa-solid fa-cubes" style="color:#FFC800"></i> Tampilan 3D Pabrik</div>

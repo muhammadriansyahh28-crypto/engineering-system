@@ -90,27 +90,47 @@ export async function GET(req) {
   return htmlRes(await halaman({ req, sesi, judul: 'Form Permintaan Perbaikan (FPP)', head: '<link rel="stylesheet" href="/assets/css/hal/laporan.css?v=1">', isi }));
 }
 
-// Surat cetak FPP (A4). Kolom tanda tangan: nama + tanggal bila sudah, kosong bila belum.
+// Surat cetak FPP — meniru form FR-ENG-PS05-01 (A4 mendatar). Tanda tangan: nama + tanggal bila sudah, kosong bila belum.
 function cetak(f) {
-  const sg = (f.signatures || []).map((s) => `<td class="tt"><div class="lb">${h(s.label)}</div><div class="ruang">${sudah(s) ? `<div class="sah">✔ Ditandatangani digital</div>` : ''}</div>
-    <div class="nm">${h((sudah(s) ? (s.namaPejabat || s.nama) : (s.peran === 'pemohon' ? s.nama : '')) || '')}</div><div class="jb">${h(s.jabatan || '')}</div><div class="tg">${sudah(s) ? 'Tgl: ' + h(s.tanggal || dmy(s.signedAt)) : 'Tgl: ........'}</div></td>`).join('');
-  const rw = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+  const KODE = ['PRODQ', 'ENG', 'FG', 'MS', 'HET', 'LOG', 'HRGA', 'MORTAR'];
+  const daftar = (pil) => KODE.map((k) => (k === String(pil || '').toUpperCase() ? '<b class="pil">' + k + '</b>' : k)).join('/');
+  const kt = (peran) => (f.signatures || []).find((x) => x.peran === peran) || {};
+  const ttd = (peran, label, bawah) => { const s = kt(peran), ok = sudah(s); return `<td class="tt"><div>${label}</div><div class="ruang">${ok ? '<div class="sah">✔ Ditandatangani digital<br>' + h(s.tanggal || dmy(s.signedAt)) + '</div>' : ''}</div>
+    <div class="nm">${h((ok ? (s.namaPejabat || s.nama) : (peran === 'pemohon' ? s.nama : '')) || '')}</div><div>${bawah}</div></td>`; };
+  const jp = String(f.jenisPermintaan || '').toLowerCase();
+  const kotak = (on) => '<span class="kt">' + (on ? '✔' : '') + '</span>';
+  const noFpp = f.fppNo ? h(f.fppNo) : '........ /FPP/........./........../ 20';
   return `<!doctype html><html><head><meta charset="utf-8"><title>FPP ${h(f.fppNo || f.mesin)}</title><style>
-@page{size:A4;margin:12mm}body{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000;margin:0}
-.kop{display:flex;justify-content:space-between;align-items:center;border:2px solid #000;padding:8px 12px}.kop h1{font-size:16px;margin:0;text-align:center;flex:1}.kop small{font-size:10px}
-table.d{width:100%;border-collapse:collapse;margin-top:8px}table.d th,table.d td{border:1px solid #000;padding:6px 8px;vertical-align:top;text-align:left}table.d th{width:28%;background:#f2f2f2}
-table.t{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}table.t td{border:1px solid #000;text-align:center;vertical-align:top;padding:6px}
-.ruang{height:70px;display:flex;align-items:center;justify-content:center}.sah{color:#047857;font-size:10px;font-weight:700}.lb{font-weight:700;font-size:11px;min-height:28px}.nm{font-weight:700;border-top:1px solid #000;padding-top:4px}.jb,.tg{font-size:10.5px}
-.noprint{padding:10px;text-align:center}@media print{.noprint{display:none}}</style></head><body>
-<div class="noprint"><button onclick="window.print()" style="padding:8px 18px;font-weight:700">Cetak</button></div>
-<div class="kop"><small>PT. MAJUPERKASA INDONESIA<br>BATA RINGAN AXEL</small><h1>FORM PERMINTAAN PERBAIKAN<br>MESIN &amp; TOOLING</h1><small>No. FPP: <b>${h(f.fppNo || '-')}</b><br>Tgl: ${dmy(f.tanggal)}</small></div>
-<table class="d">
-${rw('Tanggal / Jam', h(f.tanggalText || dmy(f.tanggal) + ' ' + jamWita(f.tanggal)))}${rw('Dari → Ditujukan', h((f.dari || '-') + ' → ' + (f.ditujukan || '-')))}
-${rw('Pemohon / Bagian', h((f.pemohon || '-') + ' / ' + (f.bagian || '-')))}${rw('Jenis', h(f.jenis) + ' — ' + h(f.jenisPermintaan || ''))}
-${rw('Mesin / Tooling', h(f.mesin) + (f.area ? ' (' + h(f.area) + ')' : '') + (f.line ? ' · ' + h(f.line) : ''))}${rw('Qty / Prioritas', h(f.qty ?? '-') + ' / ' + h(f.prioritas || '-'))}
-${rw('Permintaan', nl(f.permintaan))}${rw('Uraian Kerusakan', nl(f.uraianKerusakan))}${rw('Tindakan Perbaikan', nl(f.tindakanPerbaikan))}${rw('Tindakan Pencegahan', nl(f.tindakanPencegahan))}
-${rw('Estimasi Selesai', f.estimasiSelesai ? dmy(f.estimasiSelesai) + ' ' + jamWita(f.estimasiSelesai) : '-')}${rw('Keterangan', nl(f.keterangan))}
-</table>
-<table class="t"><tr>${sg}</tr></table>
-</body></html>`;
+@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#000;margin:0}
+.bingkai{border:1.5px solid #000;padding:0}
+.kop{display:flex;border-bottom:1.5px solid #000}.kop .lg{width:70px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.kop .pt{flex:1;padding:6px 8px;line-height:1.35}.kop .jd{flex:1.6;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;letter-spacing:1px;border-left:1.5px solid #000;border-right:1.5px solid #000;padding:6px}
+.kop table{font-size:10px;border-collapse:collapse}.kop td{padding:1px 6px;border:1px solid #000}
+.isi{padding:8px 12px}.no{text-align:right;margin-bottom:4px}
+.dua{display:flex;justify-content:space-between}.ket td{padding:2px 4px 2px 0;vertical-align:top}.gr{display:inline-block;min-width:260px;border-bottom:1px solid #000;padding:0 4px;font-weight:700}
+.pil{border:1px solid #000;border-radius:4px;padding:0 3px;background:#e5e7eb}.kt{display:inline-block;width:20px;height:20px;border:1.5px solid #000;text-align:center;line-height:18px;font-weight:800;vertical-align:middle;margin-right:6px}
+table.mt{width:100%;border-collapse:collapse;margin-top:8px}table.mt th,table.mt td{border:1px solid #000;padding:6px;vertical-align:top}table.mt th{text-align:center;font-weight:800}
+table.mt td.b{height:150px}
+table.ttd{width:100%;border-collapse:collapse;margin-top:0}table.ttd td{border:1px solid #000;text-align:center;vertical-align:top;padding:4px;width:20%}
+.ruang{height:62px;display:flex;align-items:center;justify-content:center}.sah{color:#047857;font-size:9px;font-weight:700}.nm{font-weight:700;min-height:14px}
+.cat{border:1px solid #000;padding:4px 6px;height:100%;text-align:left}
+.catatan{margin-top:6px;font-size:10px;line-height:1.4}
+.noprint{padding:8px;text-align:center}@media print{.noprint{display:none}}</style></head><body>
+<div class="noprint"><button onclick="window.print()" style="padding:8px 18px;font-weight:700">Cetak</button> <small>(pilih kertas A4, mendatar / landscape)</small></div>
+<div class="bingkai">
+ <div class="kop"><div class="lg">⬢</div><div class="pt"><b>PT. MAJUPERKASA INDONESIA</b><br>Jl. Raya Bentok Kampung, Kec Bati-Bati</div>
+  <div class="jd">FORM PERMINTAAN PERBAIKAN MESIN &amp; TOOLING</div>
+  <table><tr><td>No. Dok.</td><td>: FR-ENG-PS05-01</td></tr><tr><td>Tgl. Pembuatan</td><td>: 18-Mei-22</td></tr><tr><td>Revisi</td><td>: 03</td></tr><tr><td>Tgl. Revisi</td><td>: 08-Okt-2024</td></tr><tr><td>Halaman</td><td>: 1 dari 1</td></tr></table></div>
+ <div class="isi">
+  <div class="no">No. ${noFpp}</div>
+  <div class="dua"><table class="ket">
+    <tr><td>Tanggal Permintaan</td><td>:</td><td><span class="gr">${f.tanggalText ? h(f.tanggalText) : dmy(f.tanggal)}</span></td></tr>
+    <tr><td>Estimasi Selesai<br>(Dari Peminta)</td><td>:</td><td><span class="gr">${f.estimasiSelesai ? dmy(f.estimasiSelesai) + ' ' + jamWita(f.estimasiSelesai) : ''}</span></td></tr>
+    <tr><td>Dari</td><td>:</td><td>${daftar(f.dari)}</td></tr><tr><td>Ditujukan</td><td>:</td><td>${daftar(f.ditujukan)}</td></tr></table>
+   <div style="display:flex;flex-direction:column;gap:30px;margin-top:6px"><div>${kotak(jp.startsWith('perbaikan'))}Perbaikan</div><div>${kotak(jp.startsWith('pembuatan'))}Pembuatan</div></div></div>
+  <table class="mt"><thead><tr><th style="width:4%">No.</th><th style="width:20%">PERMINTAAN</th><th style="width:5%">QTY</th><th style="width:18%">PENYEBAB MASALAH</th><th style="width:18%">TINDAKAN PERBAIKAN</th><th style="width:18%">TINDAKAN PENCEGAHAN</th><th>KETERANGAN</th></tr></thead>
+   <tbody><tr><td class="b" style="text-align:center">1</td><td class="b"><b>${h(f.mesin)}</b><br>${nl(f.permintaan)}</td><td class="b" style="text-align:center">${h(f.qty ?? '')}</td><td class="b">${nl(f.uraianKerusakan)}</td><td class="b">${nl(f.tindakanPerbaikan)}</td><td class="b">${nl(f.tindakanPencegahan)}</td><td class="b">${nl(f.keterangan)}</td></tr></tbody></table>
+  <table class="ttd"><tr>${ttd('pemohon', 'Dibuat Oleh,', '(Operator / User)')}${ttd('kabid_peminta', 'Disetujui Oleh,', '(Kabid Peminta)')}${ttd('kabid_penerima', 'Diterima Oleh,', '(Kabid Penerima)')}${ttd('management', 'Diketahui,', '(Management)')}<td><div class="cat"><b>Catatan :</b></div></td></tr></table>
+  <div class="catatan">Note :<br>Pada kolom Permintaan, Penyebab Masalah dan Qty diisi oleh User<br>Pada kolom Tindakan Perbaikan &amp; Tindakan Pencegahan diisi oleh Tim Engineering-Maintenance</div>
+ </div></div></body></html>`;
 }

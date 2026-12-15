@@ -14,10 +14,21 @@ const jamWita = (iso) => (iso ? new Date(Date.parse(iso) + 8 * 3600000).toISOStr
 const sudah = (s) => !!s.signedAt;
 const lewat = (f) => (f.signatures || []).filter((s) => !sudah(s));
 
+const ROMAWI = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+/** Nomor FPP otomatis: NNN/FPP/<DARI>/<BULAN ROMAWI>/<TAHUN>. Urutan mulai 001 lagi setiap awal bulan (berdasarkan tanggal permintaan). */
+function beriNomor(daftar) {
+  const cnt = {};
+  for (const f of [...daftar].sort((x, y) => String(x.tanggal).localeCompare(String(y.tanggal)) || String(x.id).localeCompare(String(y.id)))) {
+    const t = tglWita(f.tanggal), k = t.slice(0, 7);
+    cnt[k] = (cnt[k] || 0) + 1;
+    f.nomor = String(cnt[k]).padStart(3, '0') + '/FPP/' + (f.dari || '-') + '/' + ROMAWI[parseInt(t.slice(5, 7), 10)] + '/' + t.slice(0, 4);
+  }
+  return daftar;
+}
 async function ambil(bulan, tahun) {
   const akhir = String(new Date(Date.UTC(tahun, parseInt(bulan, 10), 0)).getUTCDate()).padStart(2, '0');
   const d = await fppProduksi(`${tahun}-${bulan}-01`, `${tahun}-${bulan}-${akhir}`);
-  return [...(d.fpp ?? [])].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)));
+  return beriNomor([...(d.fpp ?? [])].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal))));
 }
 
 export async function GET(req) {
@@ -58,7 +69,7 @@ export async function GET(req) {
     const kurang = lewat(f).length;
     return `<tr>
       <td style="text-align:center">${i + 1}</td><td style="text-align:center">${dmy(f.tanggal)}</td>
-      <td style="text-align:center">${h(f.fppNo || '-')}</td>
+      <td style="text-align:center;white-space:nowrap">${h(f.nomor)}</td>
       <td><b>${h(f.mesin)}</b><div style="font-size:10px;color:var(--text-muted)">${h(f.jenis)} · ${h(f.line || '')}</div></td>
       <td>${nl(f.permintaan)}</td><td>${nl(f.uraianKerusakan)}</td><td>${nl(f.tindakanPerbaikan)}</td>
       <td>${h(f.pemohon)}<div style="font-size:10px;color:var(--text-muted)">${h(f.bagian)}</div></td>
@@ -91,7 +102,7 @@ export async function GET(req) {
 }
 
 // Surat cetak FPP — tata letak MENIRU persis form FR-ENG-PS05-01 (A4 mendatar). Isi dari Produksi; tanda tangan terisi bila sudah.
-const LOGO = '<svg viewBox="-4 -4 104 96" width="64" height="58" style="transform:rotate(-90deg)"><polygon points="25,0 75,0 100,43.5 75,87 25,87 0,43.5" fill="#333"/><g fill="none" stroke="#fff" stroke-width="6"><path d="M72,27 H38 V60 H72"/><path d="M0,43.5 H38"/><path d="M72,27 L84,2"/><path d="M72,60 L84,85"/><path d="M72,43.5 H100" stroke-width="0"/></g><path d="M72,27 L72,60" stroke="#fff" stroke-width="0"/><polygon points="72,31 96,43.5 72,56" fill="#fff"/></svg>';
+const LOGO = '<img src="/assets/img/logo-axel-fpp.png" alt="AXEL" style="height:62px;width:auto">';
 function cetak(f) {
   const KODE = ['PRODQ', 'ENG', 'FG', 'MS', 'HET', 'LOG', 'HRGA', 'MORTAR'];
   const daftar = (pil) => KODE.map((k) => (k === String(pil || '').toUpperCase() ? '<b><u>' + k + '</u></b>' : k)).join('/');
@@ -99,7 +110,7 @@ function cetak(f) {
   const ttd = (peran, label, bawah) => { const s = kt(peran), ok = sudah(s); return `<td><div class="lb">${label}</div><div class="ruang">${ok ? '<div class="sah">✔ ditandatangani digital<br><b>' + h(s.namaPejabat || s.nama || '') + '</b><br>' + h(s.tanggal || dmy(s.signedAt)) + '</div>' : (peran === 'pemohon' && s.nama ? '<div class="sah" style="color:#000"><b>' + h(s.nama) + '</b></div>' : '')}</div><i>${bawah}</i></td>`; };
   const jp = String(f.jenisPermintaan || '').toLowerCase();
   const kotak = (on) => '<span class="kt">' + (on ? '✔' : '') + '</span>';
-  const noFpp = f.fppNo ? h(f.fppNo) : '......... /FPP/.........../........../ 20';
+  const noFpp = h(f.nomor || f.fppNo || '');
   return `<!doctype html><html><head><meta charset="utf-8"><title>FPP ${h(f.fppNo || f.mesin)}</title><style>
 @page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;font-size:13.5px;color:#000;margin:0}.frame{border:2px solid #000;height:732px;display:flex;flex-direction:column;padding:0}.grow{flex:1;display:flex;flex-direction:column}.grow table.mt{flex:1;height:100%}
 table{border-collapse:collapse}

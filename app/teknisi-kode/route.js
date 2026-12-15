@@ -71,7 +71,6 @@ export async function GET(req) {
   <div class="judul-kecil">REKAM JEJAK PER HARI</div>
   <div class="tl">${jejak}${berikut}</div>
   ${lain}
-  ${bulanIni ? `<a class="btn" href="/teknisi-lanjutan?kode=${encodeURIComponent(kode)}" style="padding:17px;font-size:17px;background:linear-gradient(135deg,#1f2937,#374151)"><i class="fa-solid fa-play"></i> ${sel ? 'Tambah jam lanjutan (melebihi target)' : 'Lanjutan'}</a>` : ''}
   ${bisaHapus ? `<button type="button" class="btn" style="background:#fee2e2;color:#b91c1c;margin-top:10px;padding:14px;font-size:15px" onclick='mintaHapus(${tkE(js(kode))}, ${tkE(js(last.jenis_pekerjaan))}, ${tkE(js(bln))}, ${thn}, ${rows.length}, ${akum})'><i class="fa-solid fa-trash-can"></i> Hapus pekerjaan ini</button>` : ''}
   <a class="btn abu" href="${kembali}" style="margin-top:10px"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
 </div>

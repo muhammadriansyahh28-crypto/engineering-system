@@ -41,8 +41,6 @@ export async function GET(req) {
     ${tkBannerIngat(ingat, BATAS_HARI)}
     <a class="btn-besar o" href="/teknisi-baru"><i class="fa-solid fa-circle-plus"></i><b>PEKERJAAN BARU</b><small>Kerjaan yang belum pernah dicatat</small></a>
     <a class="btn-besar b" href="/teknisi-lanjutan">${tertunda ? `<span class="bdg">${tertunda}</span>` : ''}<i class="fa-solid fa-play"></i><b>PEKERJAAN LANJUTAN</b><small>Meneruskan kerjaan sebelumnya</small></a>
-    <div class="card" style="text-align:center;font-size:16px">Tersimpan hari ini: <b>${Number(s.n)} pekerjaan</b> · <b>${Number(s.jam)} jam</b></div>
-    ${list.map((h) => `<div class="item"><div class="ic"><i class="fa-solid fa-${h.keterangan === 'Selesai' ? 'circle-check' : 'gears'}"></i></div><div style="flex:1;min-width:0"><b style="font-size:14px">[${tkE(h.kode_pekerjaan)}] ${tkE(h.jenis_pekerjaan)}</b><div class="mut">+${+h.waktu_progres || 0} jam${h.tgl !== now.tanggal ? ' · untuk ' + tkE(tkTglPanjang(h.tgl)) : ' hari ini'}</div></div><span class="tag ${h.keterangan === 'Selesai' ? '' : 'y'}">${tkE(h.keterangan)}</span></div>`).join('')}
   </div>
 </div>
 ` + tkNav('beranda');

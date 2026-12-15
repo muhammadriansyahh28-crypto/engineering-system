@@ -54,7 +54,7 @@ export async function GET(req) {
     <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
     <link rel="stylesheet" href="/assets/css/mantis-tema.css?v=${V}">
     <script>try{if(window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('app-admin');if(window.matchMedia('(max-width:900px)').matches)document.documentElement.classList.add('tema-terang','hp-terang')}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/axel.css?v=20261214b">
+<link rel="stylesheet" href="/assets/css/axel.css?v=20261216a">
     <script src="/assets/js/axel.js?v=20261215" defer></script>
     <link rel="stylesheet" href="/assets/css/ruang-kerja.css?v=${V}">
 </head>

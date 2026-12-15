@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="/assets/vendor/inter/inter.css" />
         <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
-        <link rel="stylesheet" href="/assets/css/style.css?v=20261216b" />
+        <link rel="stylesheet" href="/assets/css/style.css?v=20261216c" />
         <link rel="stylesheet" href="/assets/css/mantis-tema.css" />
         <link rel="stylesheet" href="/assets/css/axel.css?v=20261214b" />
         <script dangerouslySetInnerHTML={{ __html: "try{if(window.top!==window.self&&window.top.MANTIS_SHELL)document.documentElement.classList.add('dalam-tab')}catch(e){}try{if(window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('app-admin');if(window.matchMedia('(max-width:900px)').matches)document.documentElement.classList.add('tema-terang','hp-terang')}catch(e){}" }} />

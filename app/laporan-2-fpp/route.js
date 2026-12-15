@@ -50,10 +50,8 @@ export async function GET(req) {
 
   // Filter tanda tangan: lengkap | belum | belum:<peran>
   const ttd = String(g.ttd ?? '');
-  const peranAda = [...new Set(data.flatMap((f) => (f.signatures || []).map((s) => [s.peran, s.jabatan])).map((x) => x.join('|')))].map((x) => x.split('|'));
   if (ttd === 'lengkap') data = data.filter((f) => !lewat(f).length);
-  else if (ttd === 'belum') data = data.filter((f) => lewat(f).length);
-  else if (ttd.startsWith('belum:')) data = data.filter((f) => lewat(f).some((s) => s.peran === ttd.slice(6)));
+  else if (ttd) data = data.filter((f) => (f.signatures || []).some((s) => s.peran === ttd && sudah(s)));   // yang SUDAH tanda tangan pada peran itu
   const jenis = ['Mesin', 'Tooling'].includes(g.jenis) ? g.jenis : '';
   if (jenis) data = data.filter((f) => String(f.jenis) === jenis);
   const q = String(g.q ?? '').trim().toLowerCase();
@@ -61,8 +59,7 @@ export async function GET(req) {
 
   const opsiBulan = Object.entries(BULAN_KAPITAL).map(([k, n]) => `<option value="${k}" ${bulan === k ? 'selected' : ''}>${n}</option>`).join('');
   let opsiTahun = ''; for (let y = now.tahun; y >= 2024; y--) opsiTahun += `<option value="${y}" ${tahun === y ? 'selected' : ''}>${y}</option>`;
-  const opsiTtd = [['', 'Semua status tanda tangan'], ['lengkap', 'Tanda tangan LENGKAP'], ['belum', 'Belum lengkap']]
-    .concat((data.length ? peranAda : [['kabid_peminta', 'Kabid Peminta'], ['kabid_penerima', 'Kabid Penerima'], ['management', 'Management']]).filter(([p]) => p !== 'pemohon').map(([p, j]) => ['belum:' + p, 'Belum TTD: ' + j]))
+  const opsiTtd = [['', 'Semua status tanda tangan'], ['pemohon', 'Operator'], ['kabid_peminta', 'Kabid Produksi'], ['kabid_penerima', 'Kabid Engineering'], ['management', 'Management'], ['lengkap', 'Lengkap']]
     .map(([v, l]) => `<option value="${h(v)}" ${ttd === v ? 'selected' : ''}>${h(l)}</option>`).join('');
   const INISIAL = { pemohon: 'OP', kabid_peminta: 'KP', kabid_penerima: 'KE', management: 'MG' };
   const bulat = (s) => `<span title="${h(s.label || s.jabatan || s.peran)}${sudah(s) ? ' — ' + h(s.namaPejabat || s.nama || '') + ' · ' + h(s.tanggal || '') : ' — belum'}" style="width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:${sudah(s) ? 'rgba(16,185,129,.2)' : 'rgba(148,163,184,.22)'};color:${sudah(s) ? '#10b981' : '#94a3b8'}">${h(INISIAL[s.peran] || String(s.jabatan || s.peran).slice(0, 2).toUpperCase())}</span>`;

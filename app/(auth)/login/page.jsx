@@ -34,7 +34,6 @@ export default async function HalamanLogin({ searchParams }) {
       <div className="hero">
         <div className="eyebrow">DIGITAL-ENGINEERING</div>
         <h1>PT. Majuperkasa<br />Indonesia</h1>
-        <p>Membangun Masa Depan Bersama <b>AXEL</b></p>
       </div>
 
       <div className="kartu">

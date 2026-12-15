@@ -23,6 +23,8 @@ export async function GET(req) {
   const tglSelesai = rows.find((r) => r.keterangan === 'Selesai')?.tgl;
   const catatan = await qp(`SELECT aksi, target_lama, TO_CHAR(dibuat_pada, 'DD/MM HH24:MI') AS waktu FROM log_ketukan_workshop
       WHERE kode_pekerjaan = ? AND id_pembuat = ? AND aksi IN ('selesai','target') AND dibatalkan = 0 AND tanggal >= ? ORDER BY id_log ASC`, [kode, idK, `${thn}-${bln}-01`]);
+  let ubahLog = [];
+  try { ubahLog = await qp(`SELECT id_workshop, perubahan, TO_CHAR(waktu, 'DD/MM HH24:MI') AS waktu FROM ubah_workshop_log WHERE id_workshop = ANY(?) ORDER BY id DESC`, [rows.map((r) => +r.id_workshop)]); } catch (e) { /* tabel dibuat saat edit pertama */ }
   const kembali = `/teknisi-riwayat?bulan=${bln}&tahun=${thn}`;
 
   let no = 0;
@@ -36,7 +38,8 @@ export async function GET(req) {
       <div class="mut" style="margin:4px 0">Total ${a > t ? `<b style="color:#dc2626">${a} jam (lebih ${a - t})</b>` : `${a} jam`} · <span class="${rs ? 'st-s' : 'st-p'}">${rs ? 'SELESAI ✓' : 'PROSES'}</span></div>
       <div style="font-size:15px;line-height:1.4">${tkE(r.uraian_pekerjaan)}</div>
       ${r.teknisi ? `<div class="mut" style="margin-top:6px"><i class="fa-solid fa-user"></i> ${tkE(r.teknisi)}</div>` : ''}
-      ${r.bisa_edit ? `<div style="margin-top:8px"><a class="edit" style="float:none;font-size:14px" href="/teknisi-workshop?id=${+r.id_workshop}"><i class="fa-solid fa-pen"></i> Ubah</a></div>` : ''}
+      ${ubahLog.filter((l) => +l.id_workshop === +r.id_workshop).slice(0, 3).map((l) => `<div style="margin-top:6px;font-size:12px;color:#b45309;background:#FFF7E0;border-radius:8px;padding:5px 8px"><i class="fa-solid fa-pen"></i> Diubah ${tkE(l.waktu)} · ${tkE(l.perubahan)}</div>`).join('')}
+      ${true ? `<div style="margin-top:8px"><a class="edit" style="float:none;font-size:14px" href="/teknisi-workshop?id=${+r.id_workshop}"><i class="fa-solid fa-pen"></i> Ubah</a></div>` : ''}
     </div></div>`;
   }).join('');
   let berikut = '';

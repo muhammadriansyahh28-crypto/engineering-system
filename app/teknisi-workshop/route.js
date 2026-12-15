@@ -1,5 +1,5 @@
 // FORM LENGKAP INPUT / UBAH LAPORAN WORKSHOP (HP teknisi) — terjemahan teknisi-workshop.php
-import { qp, qp1 } from '@/lib/db';
+import { q, qp, qp1 } from '@/lib/db';
 import { htmlRes, alihkan, jsonRes, bacaPost } from '@/lib/php';
 import { sesiTeknisi, sinkronKode } from '@/lib/ws-teknisi';
 import { tkHead, tkNav, tkBar, tkE, BATAS_EDIT_TEKNISI_JAM } from '@/lib/teknisi-ui';
@@ -29,7 +29,7 @@ async function proses(req, isPost) {
     data = await qp1(`SELECT *, tanggal::text AS tanggal, (dibuat_pada IS NOT NULL AND dibuat_pada > (LOCALTIMESTAMP - INTERVAL '${batas} hours')) AS bisa_edit
         FROM laporan_workshop WHERE id_workshop = ? AND id_pembuat = ?`, [idEdit, idK]);
     if (!data) return alihkan(req, '/teknisi-riwayat');
-    if (!data.bisa_edit) galat = `Laporan ini sudah lewat ${batas} jam dan hanya bisa diubah oleh admin.`;
+    data.bisa_edit = true;   // Kasie Workshop boleh mengoreksi laporannya kapan saja; setiap perubahan dicatat (nilai lama → baru)
   }
   if (isPost && !galat) {
     const tanggal = String(post.tanggal ?? ''), kode = String(post.kode_pekerjaan ?? '').trim().toUpperCase(), jenis = String(post.jenis_pekerjaan ?? '').trim();
@@ -44,6 +44,10 @@ async function proses(req, isPost) {
       const [y, m] = tanggal.split('-');
       if (idEdit) {
         const [yl, ml] = data.tanggal.split('-');
+        await q(`CREATE TABLE IF NOT EXISTS ubah_workshop_log (id serial PRIMARY KEY, id_workshop int, kode_pekerjaan text, diubah_oleh text, perubahan text, waktu timestamp DEFAULT LOCALTIMESTAMP(0))`);
+        const beda = [['Tanggal', data.tanggal, tanggal], ['Kode', data.kode_pekerjaan, kode], ['Jenis', data.jenis_pekerjaan, jenis], ['Target', data.target_jam, target], ['Jam', data.waktu_progres, progres], ['Uraian', data.uraian_pekerjaan, uraian]]
+          .filter(([, a, b]) => String(a ?? '').trim() !== String(b ?? '').trim()).map(([k, a, b]) => `${k}: ${String(a ?? '').trim() || '-'} → ${String(b).trim() || '-'}`);
+        if (beda.length) await qp('INSERT INTO ubah_workshop_log (id_workshop, kode_pekerjaan, diubah_oleh, perubahan) VALUES (?,?,?,?)', [idEdit, data.kode_pekerjaan, namaT, beda.join(' | ')]);
         await qp('UPDATE laporan_workshop SET tanggal=?, kode_pekerjaan=?, jenis_pekerjaan=?, target_jam=?, waktu_progres=?, uraian_pekerjaan=? WHERE id_workshop=? AND id_pembuat=?',
           [tanggal, kode, jenis, target, progres, uraian, idEdit, idK]);
         await sinkronKode(data.kode_pekerjaan, ml, yl);
@@ -72,7 +76,7 @@ async function proses(req, isPost) {
   ${tkBar(idEdit ? 'Ubah Laporan' : 'Input Laporan Pekerjaan', `${namaT} · ${d}/${m}/${y}`)}
   ${sp.get('msg') === 'tersimpan' ? '<div class="pesan"><i class="fa-solid fa-circle-check"></i> Data berhasil disimpan. Form sudah dikosongkan.</div>' : ''}
   ${galat ? `<div class="pesan err">${tkE(galat)}</div>` : ''}
-  ${idEdit && data?.bisa_edit ? `<div class="mut" style="margin-bottom:6px">Laporan ini masih bisa diubah (batas ${batas} jam sejak diinput).</div>` : ''}
+  ${idEdit && data?.bisa_edit ? `<div class="mut" style="margin-bottom:6px">Koreksi data di sini. Setiap perubahan dicatat (nilai lama → nilai baru) beserta waktunya.</div>` : ''}
   <form method="post" id="f" autocomplete="off">
     ${idEdit ? `<input type="hidden" name="id_edit" value="${idEdit}">` : ''}
     <label class="lbl">Tanggal Pekerjaan</label>

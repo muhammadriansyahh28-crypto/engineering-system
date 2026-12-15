@@ -41,7 +41,7 @@ export async function GET(req) {
     <select name="bulan" onchange="this.form.submit()">${Object.entries(BULAN_NAMA).map(([k, n]) => `<option value="${k}" ${k === bln ? 'selected' : ''}>${n}</option>`).join('')}</select>
     <select name="tahun" onchange="this.form.submit()">${Array.from({ length: now.tahun - 2023 }, (_, i) => now.tahun - i).map((y) => `<option ${y === thn ? 'selected' : ''}>${y}</option>`).join('')}</select>
   </form>
-  <div class="mut" style="margin-bottom:10px">Ketuk satu pekerjaan untuk melihat detail tiap harinya.</div>
+  <div class="mut" style="margin-bottom:10px">Ketuk satu pekerjaan, lalu pakai tombol <b>Ubah</b> pada hari yang salah untuk mengoreksi (jam, target, uraian, tanggal). Setiap koreksi tercatat.</div>
   ${pekerjaan.length ? '' : '<div class="card mut">Tidak ada pekerjaan pada bulan ini.</div>'}
   ${kartu}
 </div>

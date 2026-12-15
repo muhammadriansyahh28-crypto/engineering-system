@@ -133,6 +133,7 @@ html:not(.tema-terang) .ax-banner h2,html:not(.tema-terang) .ax-judul{color:#fff
 .ax-side:hover .ax-lipat{display:block}
 body.panel-terlipat .ax-side{width:78px}
 body.panel-terlipat .ax-side .tx,body.panel-terlipat .ax-side .cv,body.panel-terlipat .ax-side .ax-sub,body.panel-terlipat .ax-side .ax-promo,body.panel-terlipat .ax-side .ax-copy,body.panel-terlipat .ax-side .ax-logo b,body.panel-terlipat .ax-side .ax-sis{display:none}
+body.panel-terlipat .ax-item .bdg{position:absolute;top:5px;left:calc(50% + 7px);padding:1px 5px;font-size:9px}
 body.panel-terlipat .ax-side .ax-logo img{width:46px}body.panel-terlipat .ax-item{justify-content:center;padding:13px 0}
 body.panel-terlipat .ax-lipat{display:block;right:auto;left:26px;top:auto;bottom:14px}
 .area{left:276px!important;transition:left .2s}

@@ -99,9 +99,9 @@ export default async function DashboardUtama() {
 
         {/* PERINGATAN SPAREPART */}
         {alertSp.length > 0 && (
-          <div style={{ background: 'rgba(16, 23, 38, 0.92)', border: '1px solid rgba(239, 68, 68, 0.45)', borderRadius: 14, padding: '18px 22px', marginBottom: 24, boxShadow: '0 8px 24px rgba(239, 68, 68, 0.12)' }}>
+          <div style={{ background: '#FFFFFF', border: '1.5px solid #FFC800', borderRadius: 14, padding: '18px 22px', marginBottom: 24, boxShadow: '0 8px 24px rgba(255, 200, 0, 0.18)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 10 }}>
-              <div style={{ fontSize: 14.5, fontWeight: 700, color: '#f87171', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ fontSize: 14.5, fontWeight: 800, color: '#8A6800', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <i className="fa-solid fa-bell" /> PERINGATAN BATAS UMUR SPAREPART MESIN ({alertSp.length} ITEM)
               </div>
               <a href="/monitoring-sparepart" className="btn-action" style={{ padding: '6px 12px', fontSize: 12 }}>Buka Monitoring Sparepart <i className="fa-solid fa-arrow-right" /></a>
@@ -111,10 +111,10 @@ export default async function DashboardUtama() {
                 const sisa = Number(al.sisa_hari), t2 = sisa <= 2;
                 const lbl = t2 ? `PERINGATAN 2 (H-2) • ${sisa < 0 ? `Lewat ${Math.abs(sisa)} hari!` : sisa === 0 ? 'Habis hari ini!' : `Sisa ${sisa} hari`}` : `PERINGATAN 1 (H-7) • Sisa ${sisa} hari`;
                 return (
-                  <div key={al.id_sparepart} style={{ background: t2 ? 'rgba(239, 68, 68, 0.12)' : 'rgba(245, 158, 11, 0.12)', border: `1px solid ${t2 ? 'rgba(239, 68, 68, 0.5)' : 'rgba(245, 158, 11, 0.5)'}`, borderRadius: 10, padding: '11px 14px' }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: t2 ? '#f87171' : '#fbbf24', marginBottom: 4 }}>{lbl}</div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>{al.nama_unit} <span style={{ fontSize: 11, fontWeight: 500, color: '#94a3b8' }}>({al.lokasi_line})</span></div>
-                    <div style={{ fontSize: 12, color: '#e2e8f0', marginTop: 2 }}>Sparepart: <strong>{al.nama_sparepart}</strong> (Exp: {tglPendek(al.tanggal_expired)})</div>
+                  <div key={al.id_sparepart} style={{ background: t2 ? '#FFF1B8' : '#FFFBEA', border: `1px solid ${t2 ? '#FFC800' : '#FFE08A'}`, borderRadius: 10, padding: '11px 14px' }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: t2 ? '#B45309' : '#8A6800', marginBottom: 4 }}>{lbl}</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: '#172033' }}>{al.nama_unit} <span style={{ fontSize: 11, fontWeight: 500, color: '#6b7280' }}>({al.lokasi_line})</span></div>
+                    <div style={{ fontSize: 12, color: '#374151', marginTop: 2 }}>Sparepart: <strong>{al.nama_sparepart}</strong> (Exp: {tglPendek(al.tanggal_expired)})</div>
                   </div>
                 );
               })}

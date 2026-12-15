@@ -97,6 +97,7 @@ async function tampil(req, sesi, g, post, galatInput) {
   const line = lineBaku(g.line || '');
   const fBerkas = ['ada', 'belum'].includes(g.berkas) ? g.berkas : '';
   const fBelum = !!g.belum;
+  const urut = ['terbaru', 'input'].includes(g.urut) ? g.urut : '';   // '' = tanggal lama→baru; terbaru = tanggal terbaru dulu; input = terakhir di-input dulu
 
   let sql = 'SELECT r.*, m.nama_unit, m.type_mesin, m.jenis, m.id_mesin as idm FROM riwayat_perbaikan r JOIN mesin m ON r.id_mesin = m.id_mesin WHERE EXTRACT(MONTH FROM r.tanggal_mulai) = ? AND EXTRACT(YEAR FROM r.tanggal_mulai) = ?';
   let params = [parseInt(bulan, 10), parseInt(tahun, 10)];
@@ -104,7 +105,7 @@ async function tampil(req, sesi, g, post, galatInput) {
   if (fBelum) sql += " AND m.jenis = 'LOKASI' AND TRIM(COALESCE(r.line_perbaikan,'')) = ''";
   if (fBerkas === 'ada') sql += ' AND r.ada_berkas_dokumen = 1';
   if (fBerkas === 'belum') sql += ' AND r.ada_berkas_dokumen = 0';
-  sql += ' ORDER BY r.tanggal_mulai ASC, r.waktu_mulai ASC NULLS FIRST, r.id_perbaikan ASC';
+  sql += urut === 'input' ? ' ORDER BY r.id_perbaikan DESC' : urut === 'terbaru' ? ' ORDER BY r.tanggal_mulai DESC, r.waktu_mulai DESC NULLS LAST, r.id_perbaikan DESC' : ' ORDER BY r.tanggal_mulai ASC, r.waktu_mulai ASC NULLS FIRST, r.id_perbaikan ASC';
   let laporan = await qp(sql, params);
 
   const qCari = String(g.q ?? '').trim();
@@ -117,7 +118,7 @@ async function tampil(req, sesi, g, post, galatInput) {
   const hal = Math.min(Math.max(1, parseInt(g.hal || 1, 10) || 1), totHal);
   if (!semua) laporan = laporan.slice((hal - 1) * perHal, hal * perHal);
   const noAwal = semua ? 1 : (hal - 1) * perHal + 1;
-  const qsPg = qs(Object.fromEntries(Object.entries({ bulan, tahun, line, berkas: fBerkas, belum: fBelum ? 1 : '', q: qCari }).filter(([, v]) => v !== '' && v !== null)));
+  const qsPg = qs(Object.fromEntries(Object.entries({ bulan, tahun, line, berkas: fBerkas, belum: fBelum ? 1 : '', q: qCari, urut }).filter(([, v]) => v !== '' && v !== null)));
   const jmlBelumJurnal = Number(await qpNilai("SELECT COUNT(*) FROM riwayat_perbaikan r JOIN mesin m ON r.id_mesin = m.id_mesin WHERE m.jenis = 'LOKASI' AND TRIM(COALESCE(r.line_perbaikan,'')) = '' AND EXTRACT(MONTH FROM r.tanggal_mulai) = ? AND EXTRACT(YEAR FROM r.tanggal_mulai) = ?", [parseInt(bulan, 10), parseInt(tahun, 10)]));
   const jmlBerkas = laporan.filter((x) => Number(x.ada_berkas_dokumen) === 1).length;
   const daftarMesin = await q("SELECT id_mesin, nama_unit, lokasi_line FROM mesin WHERE COALESCE(jenis,'MESIN')='MESIN' ORDER BY nama_unit ASC");
@@ -185,6 +186,11 @@ async function tampil(req, sesi, g, post, galatInput) {
         <option value="">Semua (berkas &amp; tanpa berkas)</option>
         <option value="ada" ${sl(fBerkas, 'ada')}>Sudah ada berkas</option>
         <option value="belum" ${sl(fBerkas, 'belum')}>Belum ada berkas</option>
+      </select>
+      <select name="urut" class="form-control" style="width: auto;" title="Urutan tampilan data">
+        <option value="">Urut: Tanggal (lama → baru)</option>
+        <option value="terbaru" ${sl(urut, 'terbaru')}>Urut: Tanggal terbaru dulu</option>
+        <option value="input" ${sl(urut, 'input')}>Urut: Terakhir di-input dulu</option>
       </select>
       <button type="submit" class="btn-action"><i class="fa-solid fa-filter"></i> Filter</button>
     </form>

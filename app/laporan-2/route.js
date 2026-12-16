@@ -13,6 +13,7 @@ import { produksiTersambung } from '@/lib/clients/production';
 import { ambilLaporanProduksi, simpanPerubahan, setBerkas, kembalikanKeProduksi, DAFTAR_STATUS_EDIT, STATUS_GANGGU, STATUS_TIDAK } from '@/lib/produksi-laporan';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;   // beri waktu bila Produksi lambat (dicoba 2x @ 8 detik)
 const MODUL = { modul: 'Laporan Kerusakan Mesin 2', halaman: 'laporan-2' };
 const nl = (s) => h(s ?? '').replace(/\r?\n/g, '<br>');
 const jamOk = (v) => (/^\d{2}:\d{2}$/.test(v) ? v : '');

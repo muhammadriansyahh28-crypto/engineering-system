@@ -7,6 +7,7 @@ import { sekarangWita } from '@/lib/format';
 import { produksiTersambung, fppProduksi } from '@/lib/clients/production';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
 const nl = (s) => h(s ?? '').replace(/\r?\n/g, '<br>');
 const tglWita = (iso) => (iso ? new Date(Date.parse(iso) + 8 * 3600000).toISOString().slice(0, 10) : '');
 const dmy = (iso) => { const t = tglWita(iso); return t ? t.split('-').reverse().join('/') : ''; };

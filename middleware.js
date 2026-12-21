@@ -23,7 +23,7 @@ export async function middleware(req) {
   };
 
   if (pathname === '/login') {
-    if (sesi) return NextResponse.redirect(new URL(sesi.role === 'teknisi' ? '/teknisi-beranda' : '/app', req.url));
+    if (sesi) return NextResponse.redirect(new URL(sesi.role === 'teknisi' ? '/teknisi-beranda' : '/laporan', req.url));
     return NextResponse.next();
   }
 
@@ -43,7 +43,7 @@ export async function middleware(req) {
   if (sesi.wajibGanti && !['/ganti-password', '/logout'].includes(pathname)) {
     return NextResponse.redirect(new URL('/ganti-password?wajib=1', req.url));
   }
-  if (pathname === '/') return NextResponse.redirect(new URL(sesi.role === 'teknisi' ? '/teknisi-beranda' : '/app', req.url));
+  if (pathname === '/') return NextResponse.redirect(new URL(sesi.role === 'teknisi' ? '/teknisi-beranda' : '/laporan', req.url));
 
   // Perbarui waktu aktivitas terakhir
   const res = NextResponse.next();

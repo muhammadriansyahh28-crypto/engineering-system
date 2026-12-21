@@ -65,7 +65,7 @@ export async function prosesLogin(_awal, form) {
     await simpanSesi(sesi);
     await q('DELETE FROM login_gagal WHERE ip = $1 OR username = $2', [ip, username]).catch(() => {});
     await catatLog(sesi, { aksi: 'LOGIN', keterangan: 'Masuk ke sistem', ...MODUL });
-    redirect(wajibGanti ? '/ganti-password?wajib=1' : next || '/app');
+    redirect(wajibGanti ? '/ganti-password?wajib=1' : next || '/laporan');
   }
 
   await q('INSERT INTO login_gagal (ip, username) VALUES ($1, $2)', [ip, username.slice(0, 100)]).catch(() => {});

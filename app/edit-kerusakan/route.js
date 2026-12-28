@@ -1,8 +1,8 @@
 // EDIT LAPORAN KERUSAKAN (terjemahan edit-kerusakan.php)
-import { qp, qp1 } from '@/lib/db';
+import { q, qp, qp1 } from '@/lib/db';
 import { h, js, bacaPost, htmlRes, alihkan } from '@/lib/php';
 import { halaman, kepala } from '@/lib/kerangka';
-import { sesiAdmin, daftarTeknisi, updateTercatat, lineBaku } from '@/lib/fungsi';
+import { sesiAdmin, daftarTeknisi, updateTercatat, lineBaku, cariAtauBuatLokasi } from '@/lib/fungsi';
 import { catatLog } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +24,16 @@ async function proses(req, isPost) {
   let pesan = '';
   if (isPost) {
     const { post } = await bacaPost(req);
+    const namaBaru = String(post.nama_mesin ?? '').replace(/\s+/g, ' ').trim();
+    if (namaBaru && namaBaru.toLowerCase() !== String(data.nama_unit).toLowerCase()) {
+      let tujuan = await qp1('SELECT id_mesin, jenis, lokasi_line FROM mesin WHERE LOWER(nama_unit) = LOWER(?) ORDER BY id_mesin LIMIT 1', [namaBaru]);
+      if (!tujuan) tujuan = { id_mesin: await cariAtauBuatLokasi(namaBaru.toUpperCase()), jenis: 'LOKASI', lokasi_line: '' };
+      const jadiMesin = (tujuan.jenis ?? 'MESIN') === 'MESIN', lineMesin = lineBaku(tujuan.lokasi_line ?? '');
+      await updateTercatat(sesi, 'riwayat_perbaikan', 'id_perbaikan', id, 'UPDATE riwayat_perbaikan SET id_mesin = ?, masuk_downtime = ?, line_perbaikan = CASE WHEN ? <> \'\' THEN ? ELSE line_perbaikan END WHERE id_perbaikan = ?',
+        [tujuan.id_mesin, jadiMesin ? 1 : 0, jadiMesin ? lineMesin : '', jadiMesin ? lineMesin : '', id]);
+      await catatLog(sesi, { aksi: 'UBAH', keterangan: `Ganti mesin/lokasi laporan: ${data.nama_unit} → ${namaBaru}`, idData: id, modul: 'Laporan Kerusakan Mesin', halaman: 'edit-kerusakan' });
+      data = await qp1(SQL_AMBIL, [id]);
+    }
     if (data.jenis === 'LOKASI' && post.jurnal_line !== undefined) {
       const jr = lineBaku(post.jurnal_line);
       if (['LINE 1', 'LINE 2', 'PABRIK MORTAR'].includes(jr)) await updateTercatat(sesi, 'riwayat_perbaikan', 'id_perbaikan', id, 'UPDATE riwayat_perbaikan SET line_perbaikan = ? WHERE id_perbaikan = ?', [jr, id]);
@@ -40,11 +50,15 @@ async function proses(req, isPost) {
   const lbl = 'display: block; font-size: 11px; font-weight: 650; color: var(--text-muted); margin-bottom: 5px;';
   const jrNow = lineBaku(data.line_perbaikan ?? '');
   const teknisi = await daftarTeknisi();
+  const semuaMesin = await q('SELECT nama_unit FROM mesin ORDER BY nama_unit');
   const isi = `${kepala(sesi, 'Edit Laporan Kerusakan Mesin')}
 <div class="content-body"><div class="panel" style="max-width: 800px; margin: 0 auto;">
   <h2 style="font-size: 18px; margin-bottom: 15px; color: #fff;"><i class="fa-solid fa-pen-to-square" style="color: var(--sky);"></i> Form Edit: ${h(data.nama_unit)}</h2>
   ${pesan ? `<div style="background-color: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #10b981; padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; font-weight: 600;"><i class="fa-solid fa-circle-check"></i> ${pesan}</div>` : ''}
   <form action="" method="POST">
+    <div style="margin-bottom: 18px;"><label style="${lbl}">Mesin / Lokasi (ketik untuk mengganti; nama baru otomatis jadi lokasi baru)</label>
+      <input type="text" name="nama_mesin" class="form-control" list="listMesinEd" value="${h(data.nama_unit)}" required autocomplete="off">
+      <datalist id="listMesinEd">${semuaMesin.map((m) => `<option value="${h(m.nama_unit)}">`).join('')}</datalist></div>
     ${data.jenis === 'LOKASI' ? `<div style="margin-bottom: 18px;"><label style="${lbl}">Masuk Buku Jurnal (laporan lokasi dicatat di jurnal pabrik teknisi yang mengerjakan)</label>
       <select name="jurnal_line" class="form-control" required><option value="">-- Pilih jurnal --</option>
       ${Object.entries({ 'LINE 1': 'Jurnal PABRIK LINE 1', 'LINE 2': 'Jurnal PABRIK LINE 2', 'PABRIK MORTAR': 'Jurnal PABRIK MORTAR' }).map(([kv, kl]) => `<option value="${kv}" ${jrNow === kv ? 'selected' : ''}>${kl}</option>`).join('')}

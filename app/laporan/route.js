@@ -198,6 +198,7 @@ async function tampil(req, sesi, g, post, galatInput) {
       <input type="text" id="searchInput" class="form-control" style="width: 170px;" placeholder="🔍 Cari mesin / trouble / teknisi..." value="${h(qCari)}" onkeyup="cariLaporanServer(event)">
       <button type="button" class="btn-action" id="btnInputLap" style="background: linear-gradient(135deg, #f59e0b, #f97316); color: #1a1200; font-weight: 800;"><i class="fa-solid fa-plus"></i> Input Laporan</button>
       <a href="/upload-kerusakan" class="btn-action" style="background: linear-gradient(135deg, #B38600, #B38600);"><i class="fa-solid fa-file-arrow-up"></i> Upload Excel / CSV</a>
+      <a href="/upload-gambar-ai" class="btn-action" style="background: linear-gradient(135deg, #B38600, #B38600);"><i class="fa-solid fa-camera"></i> Upload Foto (AI)</a>
       <a href="/laporan?${qs({ export: 'excel', bulan, tahun, line })}" class="btn-action" style="background: linear-gradient(135deg, #059669, #10b981);"><i class="fa-solid fa-file-excel"></i> Ekspor Excel</a>
       <a href="/laporan?${qs({ export: 'excel_all_sheets', tahun, line })}" class="btn-action" style="background: linear-gradient(135deg, #0d9488, #14b8a6);" title="Download 1 File Excel (.xlsx) berisi Sheet terpisah per Bulan & Line"><i class="fa-solid fa-layer-group"></i> Ekspor Semua Bulan (Multi-Sheet)</a>
       <button onclick="cetakSemuaLaporan()" class="btn-action" style="background: linear-gradient(135deg, #dc2626, #ef4444);"><i class="fa-solid fa-file-pdf"></i> Cetak PDF</button>

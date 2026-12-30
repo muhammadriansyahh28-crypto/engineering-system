@@ -6,6 +6,7 @@ import { sesiAdmin, arsipHapus } from '@/lib/fungsi';
 import { catatLog } from '@/lib/log';
 import { sekarangWita } from '@/lib/format';
 import { ambilWorkshopBulan, sinkronisasiBulanWorkshop, pekerjaanAktif, simpanWorkshop, jenisSaranWorkshop } from '@/lib/workshop';
+import { bacaPesanWorkshop } from '@/lib/workshop-teks';
 import { tplLapWorkshop } from '@/lib/hal/tpl-lap-workshop';
 
 export const dynamic = 'force-dynamic';
@@ -19,6 +20,24 @@ async function proses(req, isPost) {
   const sp = new URL(req.url).searchParams, now = sekarangWita();
   if (sp.has('get_aktif')) return jsonRes(await pekerjaanAktif(sp.get('tanggal') || now.tanggal));
   const post = isPost ? (await bacaPost(req)).post : {};
+  if (isPost && (post.aksi === 'tempel_pratinjau' || post.aksi === 'tempel_simpan')) {
+    const hs = bacaPesanWorkshop(post.pesan);
+    for (const it of hs.items) {
+      it.ada = hs.tanggal ? !!(await qp('SELECT 1 FROM laporan_workshop WHERE tanggal = ? AND UPPER(kode_pekerjaan) = ? LIMIT 1', [hs.tanggal, it.kode]))[0] : false;
+    }
+    if (post.aksi === 'tempel_pratinjau') return jsonRes({ ok: true, ...hs });
+    const teknisi = String(post.teknisi ?? '').trim();
+    if (!teknisi) return jsonRes({ ok: false, pesan: 'Isi nama teknisi dulu.' });
+    if (!hs.tanggal) return jsonRes({ ok: false, pesan: hs.catatan[0] || 'Tanggal tidak terbaca.' });
+    let n = 0, lewat = 0, bulan2 = '', tahun2 = '';
+    for (const it of hs.items) {
+      if (it.ada || it.masalah.length) { lewat++; continue; }
+      const sv = await simpanWorkshop({ tanggal: hs.tanggal, status_pekerjaan: it.status, kode_pekerjaan: it.kode, jenis_pekerjaan: it.jenis, target_jam: it.target, waktu_progres: it.waktu, uraian_pekerjaan: it.uraian, teknisi });
+      await catatLog(sesi, { aksi: 'TAMBAH', keterangan: `Input workshop (tempel pesan) [${it.kode}] ${it.jenis}`, idData: sv.id, ...MODUL });
+      n++; bulan2 = sv.bulan; tahun2 = sv.tahun;
+    }
+    return jsonRes({ ok: true, tersimpan: n, dilewati: lewat, bulan: bulan2, tahun: tahun2 });
+  }
   if (isPost && post.kode_pekerjaan !== undefined) {
     const r = await simpanWorkshop(post);
     await catatLog(sesi, { aksi: 'TAMBAH', keterangan: `Input workshop [${String(post.kode_pekerjaan).trim().toUpperCase()}] ${post.jenis_pekerjaan ?? ''}`, idData: r.id, ...MODUL });
